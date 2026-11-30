@@ -25,6 +25,9 @@ if(RC_ON){
   for(const f of fs.readdirSync('android-src/java')) fs.copyFileSync('android-src/java/'+f, jdir+'/'+f);
   const cp=(src,dst)=>{for(const e of fs.readdirSync(src,{withFileTypes:true})){const a=src+'/'+e.name,b=dst+'/'+e.name;if(e.isDirectory()){fs.mkdirSync(b,{recursive:true});cp(a,b)}else fs.copyFileSync(a,b)}};
   cp('android-src/res','android/app/src/main/res');
+  // ฟอนต์ของวิดเจ็ต: IBM Plex Sans Thai (ชุดเดียวกับในแอป)
+  fs.mkdirSync('android/app/src/main/res/font',{recursive:true});
+  for(const [src,dst] of [['IBMPlexSansThai-Medium.ttf','rc_plex_medium.ttf'],['IBMPlexSansThai-SemiBold.ttf','rc_plex_semibold.ttf']]) fs.copyFileSync('fonts-src/'+src,'android/app/src/main/res/font/'+dst);
   console.log('เพิ่มวิดเจ็ต Rain Check + ปลั๊กอิน RainCheck แล้ว →',jdir);
 }else console.log('::warning::ข้ามวิดเจ็ต Rain Check (DISABLE_RC_WIDGET=1)');
 const gf='android/app/build.gradle';

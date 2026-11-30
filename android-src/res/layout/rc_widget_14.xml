@@ -1,49 +1,49 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Rain Check widget (สร้างโดย Bedtime project) -->
+<!-- Rain Check widget v1.3.1 — ฟอนต์ IBM Plex Sans Thai, ขนาดตัวอักษรปรับเองไม่ให้ล้น -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/rc_root" android:layout_width="match_parent" android:layout_height="match_parent">
   <ImageView android:id="@+id/rc_bg" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/rc_round" android:scaleType="fitXY" />
-  <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="12dp" android:paddingEnd="10dp" android:paddingTop="8dp" android:paddingBottom="8dp">
-    <LinearLayout android:layout_width="78dp" android:layout_height="wrap_content" android:orientation="vertical">
-      <TextView android:id="@+id/rc_q" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ฝนตกไหม?" android:textSize="13sp" android:textStyle="bold" android:maxLines="1" />
-      <TextView android:id="@+id/rc_loc" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="11sp" android:maxLines="1" android:ellipsize="end" android:text="Daily Report" />
-      <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal">
-        <TextView android:id="@+id/rc_streak" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="11sp" android:textStyle="bold" />
-        <TextView android:id="@+id/rc_level" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:textSize="11sp" android:textStyle="bold" />
+  <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="14dp" android:paddingEnd="8dp" android:paddingTop="8dp" android:paddingBottom="8dp">
+    <LinearLayout android:layout_width="76dp" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center_vertical">
+      <TextView android:id="@+id/rc_q" android:layout_width="match_parent" android:layout_height="0dp" android:text="ฝนตกไหม?" android:fontFamily="@font/rc_plex_semibold" android:gravity="center_vertical|start" android:maxLines="1" android:textSize="15sp" android:autoSizeTextType="uniform" android:autoSizeMinTextSize="10sp" android:autoSizeMaxTextSize="15sp" android:autoSizeStepGranularity="1sp" android:layout_weight="1.2"/>
+      <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal" android:gravity="center_vertical">
+        <TextView android:id="@+id/rc_streak" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="" android:fontFamily="@font/rc_plex_semibold" android:gravity="center_vertical|start" android:maxLines="1" android:textSize="11sp"/>
+        <TextView android:id="@+id/rc_level" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="" android:fontFamily="@font/rc_plex_semibold" android:gravity="center_vertical|start" android:maxLines="1" android:textSize="11sp" android:layout_marginStart="4dp"/>
       </LinearLayout>
+      <TextView android:id="@+id/rc_loc" android:layout_width="match_parent" android:layout_height="0dp" android:text="" android:fontFamily="@font/rc_plex_medium" android:gravity="center_vertical|start" android:maxLines="1" android:textSize="8sp" android:autoSizeTextType="uniform" android:autoSizeMinTextSize="8sp" android:autoSizeMaxTextSize="8sp" android:autoSizeStepGranularity="1sp" android:visibility="gone"/>
     </LinearLayout>
-    <LinearLayout android:id="@+id/rc_ask" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="8dp" android:orientation="horizontal">
-      <FrameLayout android:id="@+id/rc_b_sun" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+    <LinearLayout android:id="@+id/rc_ask" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="6dp" android:orientation="horizontal">
+      <FrameLayout android:id="@+id/rc_b_sun" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" >
         <ImageView android:id="@+id/rc_b_sun_bg" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/rc_round_btn" android:scaleType="fitXY" />
-        <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center">
-          <ImageView android:id="@+id/rc_i_sun" android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/rc_ic_sun" />
-          <TextView android:id="@+id/rc_t_sun" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="ไม่ตก" android:textSize="12sp" android:textStyle="bold" android:maxLines="1" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="horizontal" android:gravity="center" android:paddingStart="6dp" android:paddingEnd="6dp">
+          <ImageView android:id="@+id/rc_i_sun" android:layout_width="18dp" android:layout_height="18dp" android:scaleType="fitCenter" android:src="@drawable/rc_ic_sun" />
+          <TextView android:id="@+id/rc_t_sun" android:layout_width="0dp" android:layout_height="match_parent" android:text="ไม่ตก" android:fontFamily="@font/rc_plex_semibold" android:gravity="center" android:maxLines="1" android:textSize="13sp" android:autoSizeTextType="uniform" android:autoSizeMinTextSize="8sp" android:autoSizeMaxTextSize="13sp" android:autoSizeStepGranularity="1sp" android:layout_weight="1" android:layout_marginStart="4dp"/>
         </LinearLayout>
-      </FrameLayout><FrameLayout android:layout_width="6dp" android:layout_height="0dp" /><FrameLayout android:id="@+id/rc_b_drz" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+      </FrameLayout>
+      <FrameLayout android:id="@+id/rc_b_drz" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="6dp">
         <ImageView android:id="@+id/rc_b_drz_bg" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/rc_round_btn" android:scaleType="fitXY" />
-        <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center">
-          <ImageView android:id="@+id/rc_i_drz" android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/rc_ic_drizzle" />
-          <TextView android:id="@+id/rc_t_drz" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="ปรอย ๆ" android:textSize="12sp" android:textStyle="bold" android:maxLines="1" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="horizontal" android:gravity="center" android:paddingStart="6dp" android:paddingEnd="6dp">
+          <ImageView android:id="@+id/rc_i_drz" android:layout_width="18dp" android:layout_height="18dp" android:scaleType="fitCenter" android:src="@drawable/rc_ic_drizzle" />
+          <TextView android:id="@+id/rc_t_drz" android:layout_width="0dp" android:layout_height="match_parent" android:text="ปรอย ๆ" android:fontFamily="@font/rc_plex_semibold" android:gravity="center" android:maxLines="1" android:textSize="13sp" android:autoSizeTextType="uniform" android:autoSizeMinTextSize="8sp" android:autoSizeMaxTextSize="13sp" android:autoSizeStepGranularity="1sp" android:layout_weight="1" android:layout_marginStart="4dp"/>
         </LinearLayout>
-      </FrameLayout><FrameLayout android:layout_width="6dp" android:layout_height="0dp" /><FrameLayout android:id="@+id/rc_b_hvy" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+      </FrameLayout>
+      <FrameLayout android:id="@+id/rc_b_hvy" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="6dp">
         <ImageView android:id="@+id/rc_b_hvy_bg" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/rc_round_btn" android:scaleType="fitXY" />
-        <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center">
-          <ImageView android:id="@+id/rc_i_hvy" android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/rc_ic_heavy" />
-          <TextView android:id="@+id/rc_t_hvy" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="ตกหนัก" android:textSize="12sp" android:textStyle="bold" android:maxLines="1" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="horizontal" android:gravity="center" android:paddingStart="6dp" android:paddingEnd="6dp">
+          <ImageView android:id="@+id/rc_i_hvy" android:layout_width="18dp" android:layout_height="18dp" android:scaleType="fitCenter" android:src="@drawable/rc_ic_heavy" />
+          <TextView android:id="@+id/rc_t_hvy" android:layout_width="0dp" android:layout_height="match_parent" android:text="ตกหนัก" android:fontFamily="@font/rc_plex_semibold" android:gravity="center" android:maxLines="1" android:textSize="13sp" android:autoSizeTextType="uniform" android:autoSizeMinTextSize="8sp" android:autoSizeMaxTextSize="13sp" android:autoSizeStepGranularity="1sp" android:layout_weight="1" android:layout_marginStart="4dp"/>
         </LinearLayout>
       </FrameLayout>
     </LinearLayout>
-    <LinearLayout android:id="@+id/rc_done" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="8dp" android:orientation="horizontal" android:visibility="gone">
-      <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
-        <ImageView android:id="@+id/rc_d_bg" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/rc_round_btn" android:scaleType="fitXY" />
-        <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="horizontal" android:gravity="center">
-          <TextView android:id="@+id/rc_d_big" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="OK" android:textSize="18sp" android:textStyle="bold" />
-          <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:orientation="vertical">
-            <TextView android:id="@+id/rc_d_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12sp" android:textStyle="bold" android:maxLines="1" />
-            <TextView android:id="@+id/rc_d_sub" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="11sp" android:maxLines="1" />
-          </LinearLayout>
+    <FrameLayout android:id="@+id/rc_done" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="6dp" android:visibility="gone">
+      <ImageView android:id="@+id/rc_d_bg" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/rc_round_btn" android:scaleType="fitXY" />
+      <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="horizontal" android:gravity="center" android:paddingStart="10dp" android:paddingEnd="10dp">
+        <TextView android:id="@+id/rc_d_big" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="OK" android:fontFamily="@font/rc_plex_semibold" android:gravity="center_vertical|start" android:maxLines="1" android:textSize="18sp"/>
+        <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="10dp" android:orientation="vertical" android:gravity="center_vertical">
+          <TextView android:id="@+id/rc_d_title" android:layout_width="match_parent" android:layout_height="0dp" android:text="" android:fontFamily="@font/rc_plex_semibold" android:gravity="center_vertical|start" android:maxLines="1" android:textSize="13sp" android:autoSizeTextType="uniform" android:autoSizeMinTextSize="8sp" android:autoSizeMaxTextSize="13sp" android:autoSizeStepGranularity="1sp" android:layout_weight="1"/>
+          <TextView android:id="@+id/rc_d_sub" android:layout_width="match_parent" android:layout_height="0dp" android:text="" android:fontFamily="@font/rc_plex_medium" android:gravity="center_vertical|start" android:maxLines="1" android:textSize="11sp" android:autoSizeTextType="uniform" android:autoSizeMinTextSize="8sp" android:autoSizeMaxTextSize="11sp" android:autoSizeStepGranularity="1sp" android:layout_weight="1"/>
         </LinearLayout>
-      </FrameLayout>
-    </LinearLayout>
+      </LinearLayout>
+    </FrameLayout>
     <LinearLayout android:id="@+id/rc_foot" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone">
       <ProgressBar android:id="@+id/rc_xp" style="?android:attr/progressBarStyleHorizontal" android:layout_width="0dp" android:layout_height="0dp" />
       <TextView android:id="@+id/rc_mission" android:layout_width="0dp" android:layout_height="0dp" />

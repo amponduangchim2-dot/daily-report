@@ -1,6 +1,6 @@
 # APP_PROFILE — Daily Report (บันทึกควบคุมงานประจำวัน)
 
-อัปเดตล่าสุด: 1 ธ.ค. 2569 · เวอร์ชัน 1.3 (Bedtime project)
+อัปเดตล่าสุด: 1 ธ.ค. 2569 · เวอร์ชัน 1.3.1 (Bedtime project)
 
 ## ไฟล์และการ build
 - ไฟล์หลัก: `src/daily-report.html` (HTML ไฟล์เดียว)
@@ -26,7 +26,7 @@
 ## แพลตฟอร์ม
 - HTML (Chrome) · APK (Capacitor 6, appId `th.ac.nstru.dailyreport`) · EXE (Electron)
 - targetSdk: ตามค่าเริ่มต้นของ Capacitor 6 (ตรวจอีกครั้งก่อนขึ้น Play)
-- วิดเจ็ต Rain Check มีเฉพาะ APK · ปิดได้ด้วย env `DISABLE_RC_WIDGET=1` ในขั้น Patch Android
+- วิดเจ็ต Rain Check มีเฉพาะ APK · ฟอนต์ IBM Plex Sans Thai (คัดลอกจาก `fonts-src/` เป็น `res/font/rc_plex_*.ttf`) · ตัวอักษรใช้ autoSize ไม่ล้นช่อง · ปิดได้ด้วย env `DISABLE_RC_WIDGET=1` ในขั้น Patch Android
 
 ## เวอร์ชัน
 - `version.json` → `version` (เช่น 1.3) + `notes`
