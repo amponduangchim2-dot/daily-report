@@ -91,26 +91,46 @@ public abstract class RainCheckWidget extends AppWidgetProvider {
         return PendingIntent.getActivity(c, 90, i, flags());
     }
 
+    /** ขนาดตัวอักษร (sp) ตามดีไซน์ ของแต่ละขนาดวิดเจ็ต */
+    private static final class Sz {
+        final float loc, chip, q, btn, mission, big, title, sub;
+        final String question;
+        Sz(float loc, float chip, float q, float btn, float mission, float big, float title, float sub, String question) {
+            this.loc = loc; this.chip = chip; this.q = q; this.btn = btn; this.mission = mission; this.big = big; this.title = title; this.sub = sub; this.question = question;
+        }
+    }
+
+    private static Sz sizes(Class<?> k) {
+        if (k == RainCheckWidget22.class) return new Sz(12, 11, 15, 13, 11, 26, 12, 11, "ฝนตกไหม?");
+        if (k == RainCheckWidget14.class) return new Sz(11, 11, 15, 13, 11, 18, 13, 11, "ฝนตกไหม?");
+        return new Sz(13, 12, 17, 14, 12, 22, 16, 13, "ตอนนี้ฝนตกไหม?");
+    }
+
+    private static void txt(Context c, RemoteViews rv, int id, String text, float sp, int color, boolean bold) {
+        try {
+            rv.setImageViewBitmap(id, RainCheckText.render(c, text, sp, color, bold));
+            rv.setContentDescription(id, text);
+        } catch (Exception ignored) {
+        }
+    }
+
     static RemoteViews build(Context c, int lay, Class<?> k) {
         JSONObject s = RainCheckStore.state(c);
+        Sz z = sizes(k);
         RemoteViews rv = new RemoteViews(c.getPackageName(), lay);
         int bg = col(s, "bg", "#1E2024"), tx = col(s, "text", "#F2F3F5"), sub = col(s, "sub", "#C9CDD3"), flame = col(s, "flame", "#FFB259"), accent = col(s, "accent", "#8EC1FF");
         boolean game = s.optBoolean("game", true);
 
         rv.setInt(R.id.rc_bg, "setColorFilter", bg);
-        rv.setTextViewText(R.id.rc_loc, s.optString("loc", "Daily Report"));
-        rv.setTextColor(R.id.rc_loc, sub);
-        rv.setTextColor(R.id.rc_q, tx);
-        rv.setTextViewText(R.id.rc_streak, game ? s.optInt("streak", 0) + " วัน" : "");
-        rv.setTextColor(R.id.rc_streak, flame);
-        rv.setTextViewText(R.id.rc_level, game ? "Lv." + s.optInt("level", 1) : "");
-        rv.setTextColor(R.id.rc_level, accent);
+        txt(c, rv, R.id.rc_loc, s.optString("loc", "Daily Report"), z.loc, sub, false);
+        txt(c, rv, R.id.rc_q, z.question, z.q, tx, true);
+        txt(c, rv, R.id.rc_streak, s.optInt("streak", 0) + " วัน", z.chip, flame, true);
+        txt(c, rv, R.id.rc_level, "Lv." + s.optInt("level", 1), z.chip, accent, true);
         rv.setViewVisibility(R.id.rc_streak, game ? View.VISIBLE : View.GONE);
         rv.setViewVisibility(R.id.rc_level, game ? View.VISIBLE : View.GONE);
         rv.setViewVisibility(R.id.rc_foot, game ? View.VISIBLE : View.GONE);
         rv.setProgressBar(R.id.rc_xp, 100, Math.max(0, Math.min(100, s.optInt("pct", 0))), false);
-        rv.setTextViewText(R.id.rc_mission, Math.min(4, s.optInt("mission", 0)) + "/4 วันนี้");
-        rv.setTextColor(R.id.rc_mission, sub);
+        txt(c, rv, R.id.rc_mission, Math.min(4, s.optInt("mission", 0)) + "/4 วันนี้", z.mission, sub, false);
 
         String[] vs = {"sun", "drizzle", "heavy"};
         int[] bgId = {R.id.rc_b_sun_bg, R.id.rc_b_drz_bg, R.id.rc_b_hvy_bg};
@@ -123,7 +143,8 @@ public abstract class RainCheckWidget extends AppWidgetProvider {
             int b = col(s, cs[n][0], cs[n][1]), f = col(s, cs[n][2], cs[n][3]);
             rv.setInt(bgId[n], "setColorFilter", b);
             rv.setInt(icId[n], "setColorFilter", f);
-            rv.setTextColor(txId[n], f);
+            txt(c, rv, txId[n], label(vs[n]), z.btn, f, true);
+            rv.setContentDescription(btId[n], "ตอบ: " + label(vs[n]));
             rv.setOnClickPendingIntent(btId[n], answer(c, k, vs[n], 10 + base + n));
         }
 
@@ -131,8 +152,8 @@ public abstract class RainCheckWidget extends AppWidgetProvider {
         long now = System.currentTimeMillis();
         boolean answered = lastT > 0 && lastT / 1800000L == now / 1800000L;
         rv.setViewVisibility(R.id.rc_ask, answered ? View.GONE : View.VISIBLE);
-        rv.setViewVisibility(R.id.rc_q, answered ? View.GONE : View.VISIBLE);
         rv.setViewVisibility(R.id.rc_done, answered ? View.VISIBLE : View.GONE);
+        if (k != RainCheckWidget14.class) rv.setViewVisibility(R.id.rc_q, answered ? View.GONE : View.VISIBLE);
         if (answered) {
             String v = RainCheckStore.lastV(c);
             int n = "drizzle".equals(v) ? 1 : "heavy".equals(v) ? 2 : 0;
@@ -140,13 +161,11 @@ public abstract class RainCheckWidget extends AppWidgetProvider {
             Calendar next = Calendar.getInstance();
             next.setTimeInMillis((now / 1800000L + 1) * 1800000L);
             String hm = String.format(java.util.Locale.US, "%02d:%02d", next.get(Calendar.HOUR_OF_DAY), next.get(Calendar.MINUTE));
+            boolean outside = k == RainCheckWidget24.class;
             rv.setInt(R.id.rc_d_bg, "setColorFilter", b);
-            rv.setTextViewText(R.id.rc_d_big, "OK");
-            rv.setTextColor(R.id.rc_d_big, f);
-            rv.setTextViewText(R.id.rc_d_title, "บันทึกแล้ว · " + label(v));
-            rv.setTextColor(R.id.rc_d_title, k == RainCheckWidget24.class ? tx : f);
-            rv.setTextViewText(R.id.rc_d_sub, "ถามใหม่ " + hm + " น.");
-            rv.setTextColor(R.id.rc_d_sub, k == RainCheckWidget24.class ? sub : f);
+            txt(c, rv, R.id.rc_d_big, "OK", z.big, f, true);
+            txt(c, rv, R.id.rc_d_title, "บันทึกแล้ว · " + label(v), z.title, outside ? tx : f, true);
+            txt(c, rv, R.id.rc_d_sub, "ถามใหม่ " + hm + " น.", z.sub, outside ? sub : f, false);
             rv.setOnClickPendingIntent(R.id.rc_done, openApp(c));
         }
         rv.setOnClickPendingIntent(R.id.rc_loc, openApp(c));
