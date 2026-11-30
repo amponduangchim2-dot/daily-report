@@ -144,7 +144,9 @@ rep("if((PF().pdfMode||'auto')==='print'||!window.jspdf){", "if(((PF().pdfMode||
 
 // นโยบายความปลอดภัยของหน้า (CSP) + สะพาน Android
 const SYNC_HOSTS = 'https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://api.github.com';
-const CSP = "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob: https://cdn.jsdelivr.net https://tessdata.projectnaptha.com " + SYNC_HOSTS + "; object-src 'none'; base-uri 'none'; form-action 'none'";
+// v1.3: บันทึกสภาพอากาศอัตโนมัติ (Open-Meteo + กรมอุตุนิยมวิทยา)
+const WX_HOSTS = 'https://api.open-meteo.com https://data.tmd.go.th';
+const CSP = "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob: https://cdn.jsdelivr.net https://tessdata.projectnaptha.com " + SYNC_HOSTS + " " + WX_HOSTS + "; object-src 'none'; base-uri 'none'; form-action 'none'";
 rep(/<meta http-equiv="Content-Security-Policy"[^>]*>/, `<meta http-equiv="Content-Security-Policy" content="${CSP}">\n<script src="native-bridge.js"></script>`);
 
 fs.writeFileSync(P('www/index.html'), h);

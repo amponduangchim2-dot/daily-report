@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Rain Check widget (สร้างโดย Bedtime project) -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/rc_root" android:layout_width="match_parent" android:layout_height="match_parent">
+  <ImageView android:id="@+id/rc_bg" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/rc_round" android:scaleType="fitXY" />
+  <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="12dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+      <TextView android:id="@+id/rc_loc" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textSize="13sp" android:maxLines="1" android:ellipsize="end" android:text="Daily Report" />
+      <TextView android:id="@+id/rc_streak" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:textSize="12sp" android:textStyle="bold" />
+      <TextView android:id="@+id/rc_level" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:textSize="12sp" android:textStyle="bold" />
+    </LinearLayout>
+    <TextView android:id="@+id/rc_q" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="ฝนตกไหม?" android:textSize="15sp" android:textStyle="bold" android:maxLines="1" />
+    <LinearLayout android:id="@+id/rc_ask" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="6dp" android:orientation="vertical">
+      <FrameLayout android:id="@+id/rc_b_sun" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <ImageView android:id="@+id/rc_b_sun_bg" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/rc_round_btn" android:scaleType="fitXY" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="horizontal" android:gravity="center">
+          <ImageView android:id="@+id/rc_i_sun" android:layout_width="16dp" android:layout_height="16dp" android:src="@drawable/rc_ic_sun" android:layout_marginEnd="6dp" />
+          <TextView android:id="@+id/rc_t_sun" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ไม่ตก" android:textSize="13sp" android:textStyle="bold" android:maxLines="1" />
+        </LinearLayout>
+      </FrameLayout><FrameLayout android:layout_width="0dp" android:layout_height="5dp" /><FrameLayout android:id="@+id/rc_b_drz" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <ImageView android:id="@+id/rc_b_drz_bg" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/rc_round_btn" android:scaleType="fitXY" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="horizontal" android:gravity="center">
+          <ImageView android:id="@+id/rc_i_drz" android:layout_width="16dp" android:layout_height="16dp" android:src="@drawable/rc_ic_drizzle" android:layout_marginEnd="6dp" />
+          <TextView android:id="@+id/rc_t_drz" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ปรอย ๆ" android:textSize="13sp" android:textStyle="bold" android:maxLines="1" />
+        </LinearLayout>
+      </FrameLayout><FrameLayout android:layout_width="0dp" android:layout_height="5dp" /><FrameLayout android:id="@+id/rc_b_hvy" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <ImageView android:id="@+id/rc_b_hvy_bg" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/rc_round_btn" android:scaleType="fitXY" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="horizontal" android:gravity="center">
+          <ImageView android:id="@+id/rc_i_hvy" android:layout_width="16dp" android:layout_height="16dp" android:src="@drawable/rc_ic_heavy" android:layout_marginEnd="6dp" />
+          <TextView android:id="@+id/rc_t_hvy" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ตกหนัก" android:textSize="13sp" android:textStyle="bold" android:maxLines="1" />
+        </LinearLayout>
+      </FrameLayout>
+    </LinearLayout>
+    <LinearLayout android:id="@+id/rc_done" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="6dp" android:orientation="vertical" android:visibility="gone">
+      <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
+        <ImageView android:id="@+id/rc_d_bg" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/rc_round_btn" android:scaleType="fitXY" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center">
+          <TextView android:id="@+id/rc_d_big" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="OK" android:textSize="26sp" android:textStyle="bold" />
+          <TextView android:id="@+id/rc_d_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12sp" android:textStyle="bold" android:maxLines="1" />
+          <TextView android:id="@+id/rc_d_sub" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="11sp" android:maxLines="1" />
+        </LinearLayout>
+      </FrameLayout>
+    </LinearLayout>
+    <LinearLayout android:id="@+id/rc_foot" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone">
+      <ProgressBar android:id="@+id/rc_xp" style="?android:attr/progressBarStyleHorizontal" android:layout_width="0dp" android:layout_height="0dp" />
+      <TextView android:id="@+id/rc_mission" android:layout_width="0dp" android:layout_height="0dp" />
+    </LinearLayout>
+  </LinearLayout>
+</FrameLayout>

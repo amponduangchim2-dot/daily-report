@@ -616,6 +616,24 @@ body.printing .sheets>:last-child{page-break-after:auto;break-after:auto}
 .pg,.cpg,.measure,.cmeasure,.sheets{--ink:#16191a;--muted:#6b7478;--faint:#8a9397;--line:#e4e7e8;--line2:#cfd5d7;--bg:#f6f7f7;--card:#fff;--surface:#fff;--surface2:#fafbfb;--accent:#0e5a6b;--accent-soft:#e8f1f3;--accent-line:#a9cbd3;--done:#1f8a4c;--done-soft:#e5f4ea;--warn:#b8641c;--warn-soft:#fbeede;--fast:#2b6cb0;--fast-soft:#e6eefa;--danger:#b3261e;color:#16191a}
 
 /* ---------- สภาพอากาศส่วนกลาง ---------- */
+.wxa{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;margin:0 0 12px;border:1px solid var(--line2);border-radius:14px;font-size:var(--fs-1);line-height:1.5;cursor:pointer}
+.wxa.on{border-color:var(--accent);background:var(--accent-soft)}.wxa input{margin-top:3px;width:18px;height:18px;flex:none;accent-color:var(--accent)}.wxa small{color:var(--muted)}
+.wgrid.wlock .wopt[disabled],.sub .chip[disabled]{cursor:default;opacity:.85}.wgrid.wlock .wopt:not(.on)[disabled]{opacity:.45}
+.rchome{margin:0 0 16px}.rcw{box-sizing:border-box;border-radius:24px;display:flex;font-family:inherit}.rcw .ico,.rcw svg{width:22px;height:22px}
+.rcw.s24{flex-direction:column;gap:10px;padding:14px 16px;min-height:196px;max-width:520px}.rcw.s22{flex-direction:column;gap:8px;padding:12px;width:186px;height:186px}.rcw.s14{align-items:center;gap:10px;padding:10px 12px;min-height:84px;max-width:520px}
+.rch{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px}.rch>span:first-child{display:flex;align-items:center;gap:6px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rch .ico,.rch svg{width:14px;height:14px}
+.rccs{display:flex;gap:6px;flex:none}.rcc{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600}.rcc .ico,.rcc svg{width:12px;height:12px}
+.rcq{font-size:18px;line-height:1.2}.s22 .rcq{font-size:16px}.rcg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;flex:1}.rcv{display:flex;flex-direction:column;gap:6px;flex:1}
+.rcb{border:0;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-weight:700;font-family:inherit;cursor:pointer;min-width:0}.rcv .rcb{flex-direction:row;gap:6px;border-radius:12px}.rcb:active{transform:scale(.97)}.rcb[disabled]{opacity:.6}
+.rcdot{width:8px;height:8px;border-radius:50%;background:currentColor;display:inline-block}.s14 .rcb{border-radius:14px}.rcl{width:76px;flex:none;display:flex;flex-direction:column;gap:2px;line-height:1.25}.rcl b{font-size:13px}.rcl small{font-size:11px}.s14 .rcg{gap:6px}
+.rcd{border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:rcpop .45s cubic-bezier(.2,1.6,.4,1)}.rcd small{font-size:12px;font-weight:700}.rcn{font-size:26px;line-height:1}.rcd.big{flex:1;border-radius:18px;gap:2px}.rcd.big .rcn{font-size:32px}
+.rcd.row{flex:1;flex-direction:row;gap:10px;height:60px;border-radius:14px;font-size:13px;font-weight:700}.rcd.row .rcn{font-size:20px}.rcd2{flex:1;display:flex;align-items:center;gap:14px}.rcd2 .rcd{width:84px;height:84px;flex:none}.rct{display:flex;flex-direction:column;gap:4px}.rct b{font-size:17px}.rct small{font-size:13px}
+.rcf{display:flex;align-items:center;gap:10px;font-size:12px}.rcbar{flex:1;height:8px;border-radius:999px;overflow:hidden}.rcbar i{display:block;height:100%;border-radius:999px}
+@keyframes rcpop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+.rcskins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.rcsk{display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:14px;border:2px solid var(--line);background:var(--surface2);color:var(--ink);font:inherit;font-size:12px;font-weight:600;cursor:pointer;text-align:left}.rcsk.on{border-color:var(--accent)}
+.rcsk .sw{display:flex;align-items:flex-end;gap:4px;height:40px;border-radius:10px;padding:6px;box-sizing:border-box}.rcsk .sw i{flex:1;height:14px;border-radius:4px}
+.rcprev{display:flex;flex-direction:column;gap:12px;margin:12px 0}.rcprev2{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.rcprev2>div:last-child{flex:1 1 260px;min-width:0}
+@media (max-width:420px){.rcw.s22{width:100%;max-width:186px}}
 .wxs{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;margin:0 0 12px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);font-size:var(--fs-1);line-height:1.5}
 .wxs>span{flex:1 1 200px}
 .wxs>svg,.wxs>.ico{flex:none}
@@ -872,7 +890,7 @@ let app=null;
 const R=()=>app.reports[app.cur], PF=()=>app.profile, PR=()=>app.projects[R().projectId];
 const vis=k=>app.profile.sections[k]!==false;
 
-function newProject(){return {id:uid(),name:'',client:'',contractor:'',location:'',moo:'',tambon:'',amphoe:'',province:'',contractNo:'',start:'',days:'',extra:''}}
+function newProject(){return {id:uid(),name:'',client:'',contractor:'',location:'',moo:'',tambon:'',amphoe:'',province:'',lat:'',lon:'',contractNo:'',start:'',days:'',extra:''}}
 function defaultProfile(){return {org:'',logo:'',docTitle:'บันทึกควบคุมงานประจำวัน',sections:Object.fromEntries(SECTIONS.map(s=>[s.k,s.d])),sigPos:'before',photoCols:2,
   machCatalog:DEF_MACH.map(n=>({n,custom:false})),roles:[...DEF_ROLES],sigs:{},
   sigLabels:{client:'ผู้ควบคุมงานของผู้ว่าจ้าง',contractor:'ผู้ควบคุมงานของผู้รับจ้าง'},
@@ -885,6 +903,7 @@ function makeReport(pid,date,prev){
     progress:{status:'',plan:prev?prev.progress.plan:'',actual:prev?prev.progress.actual:'',note:''},
     inspect:'',issues:'',nextplan:'',photos:[],boqProg:Object.assign({},(prev&&prev.boqProg)||{}),
     sigImg:{client:[],contractor:[]}};
+  try{if(app&&app.profile&&app.profile.widget&&app.profile.widget.autoDefault){r.wxAuto=true;wxaApply(r)}}catch(e){}
   return r;
 }
 const SIGN_MAX=3, SG_ROLES=['client','contractor'];
@@ -942,7 +961,7 @@ function buildSigOnly(r){
   return d;
 }
 function defaults(){
-  const pr=newProject(), a={profile:defaultProfile(),projects:{[pr.id]:pr},reports:{},weather:{},disasters:{},cur:null};
+  const pr=newProject(), a={profile:defaultProfile(),projects:{[pr.id]:pr},reports:{},weather:{},disasters:{},wxAuto:{},rainLog:{},cur:null};
   const r=makeReport(pr.id,todayS(),null); a.reports[r.id]=r; a.cur=r.id; return a;
 }
 const projReports=pid=>Object.values(app.reports).filter(r=>r.projectId===pid).sort((a,b)=>a.date.localeCompare(b.date)||a.created-b.created);
@@ -1057,6 +1076,8 @@ REND.project=b=>{
    '<div class="g2"><label class="fl"><span>หมู่ที่</span><input data-b="moo" class="parea" inputmode="numeric" placeholder="เช่น 4"></label><label class="fl"><span>ตำบล <small class="muted">(ใช้สภาพอากาศร่วมกัน)</small></span><input data-b="tambon" id="pTambon" class="parea" list="tambonDl" placeholder="เช่น ท่างิ้ว"></label></div>'+
    '<div class="g2"><label class="fl"><span>อำเภอ</span><input data-b="amphoe" class="parea" placeholder="เช่น เมืองนครศรีธรรมราช"></label><label class="fl"><span>จังหวัด</span><input data-b="province" class="parea" placeholder="นครศรีธรรมราช"></label></div>'+
    '<p class="sm-note" style="margin-top:-6px">หมู่ / ตำบล / อำเภอ ใช้ตรวจว่าโครงการอยู่ในเขต <b>ประกาศภัยพิบัติ</b> หรือไม่ (เมนู “ประกาศภัยพิบัติ”)</p>'+
+   '<div class="g2"><label class="fl"><span>ละติจูด <small class="muted">(ใช้ดึงสภาพอากาศ)</small></span><input data-b="lat" class="pll" inputmode="decimal" placeholder="เช่น 8.43210"></label><label class="fl"><span>ลองจิจูด</span><input data-b="lon" class="pll" inputmode="decimal" placeholder="เช่น 99.96320"></label></div>'+
+   '<div class="rowbar" style="margin-top:-4px"><span class="sm-note" style="margin:0" id="pLLInfo"></span><button class="btn ghost sm" id="pGps" type="button">'+ico('pin')+'ใช้ตำแหน่งปัจจุบัน</button></div>'+
    '<label class="fl"><span>เลขที่สัญญา</span><input data-b="contractNo"></label>'+
    '<datalist id="tambonDl">'+[...new Set(Object.values(app.projects).map(p=>String(p.tambon||'').trim()).filter(Boolean))].map(t=>'<option value="'+esc(t)+'">').join('')+'</datalist>'+
    '<label class="fl"><span>รายละเอียดเพิ่มเติมใต้ชื่อโครงการ (เช่น แหล่งงบประมาณ / ปีงบประมาณ)</span><input data-b="extra" placeholder="เช่น เงินงบประมาณแผ่นดิน ประจำปีงบประมาณ พ.ศ. 2568"></label>'+
@@ -1064,6 +1085,11 @@ REND.project=b=>{
    '<div class="rowbar"><span class="sm-note" style="margin:0" id="pBoqInfo"></span><button class="btn ghost sm" id="pBoq" type="button">'+ico('sheet')+'ปร.4 / BOQ</button></div>';
   const bqi=()=>{const q=boqOf(pr.id);$('pBoqInfo').textContent=q.items.length?'ปร.4: '+q.items.length+' รายการ · '+fmtN(contractSum(q),2)+' บาท':'ยังไม่มีข้อมูล ปร.4'};bqi();
   $('pBoq').onclick=()=>openBoq(pr.id); $('pScan').onclick=openProjScan;
+  const lli=()=>{const c=projLL(pr);$('pLLInfo').textContent=c?'พิกัดหน้างาน '+c.lat.toFixed(5)+', '+c.lon.toFixed(5):'ยังไม่มีพิกัด — ใช้ตำแหน่งปัจจุบันตอนอยู่หน้างาน'};lli();
+  b.querySelectorAll('.pll').forEach(el=>el.addEventListener('change',()=>{lli();if(projLL(pr))WxAuto.run(true)}));
+  $('pGps').onclick=async()=>{$('pGps').disabled=true;$('pLLInfo').textContent='กำลังหาตำแหน่ง…';const g=await rcGeo();$('pGps').disabled=false;
+    if(!g){lli();toast('หาตำแหน่งไม่ได้ — เปิด GPS และอนุญาตตำแหน่งให้แอป หรือพิมพ์พิกัดเอง');return}
+    pr.lat=g.lat.toFixed(5);pr.lon=g.lon.toFixed(5);b.querySelector('[data-b=lat]').value=pr.lat;b.querySelector('[data-b=lon]').value=pr.lon;save();lli();toast('บันทึกพิกัดแล้ว (คลาดเคลื่อน ~'+g.acc+' ม.)');WxAuto.run(true)};
   bind(b,pr,k=>{
     if(k==='name'){const o=b.querySelector('#projSel option[value="'+esc(pr.id)+'"]');if(o)o.textContent=pr.name||'(ยังไม่ตั้งชื่อ)';renderBar()}
     if(k==='start'||k==='days'){updDateInfo();boqSyncProgress(R());rerender('progress');rerender('boq')}
@@ -1109,13 +1135,14 @@ REND.date=b=>{
 };
 
 /* --- สภาพอากาศ --- */
-/* สภาพอากาศส่วนกลาง: โครงการที่อยู่ "ตำบล" เดียวกัน วันเดียวกัน ใช้ข้อมูลอากาศชุดเดียว (app.weather["วันที่|ตำบล"])
+/* สภาพอากาศส่วนกลาง: โครงการที่อยู่ "หมู่ + ตำบล" เดียวกัน วันเดียวกัน ใช้ข้อมูลอากาศชุดเดียว (app.weather["วันที่|ตำบล|หมู่"])
+   v1.3: โครงการที่ไม่ได้กรอกหมู่ยังใช้ระดับตำบล (app.weather["วันที่|ตำบล"]) เหมือนเดิม
    ทุกรายงานยังเก็บสำเนาใน r.weather เหมือนเดิม → PDF / ปฏิทิน / ไฟล์สำรอง ใช้ได้ตามเดิม
    r.wxOwn = true → รายงานนั้นบันทึกแยกเฉพาะโครงการ ไม่ใช้ส่วนกลาง */
 const normArea=s=>String(s||'').replace(/^\s*(ต\.|ตำบล|แขวง)\s*/,'').replace(/\s+/g,' ').trim().toLowerCase();
 const guessTambon=loc=>{const m=String(loc||'').match(/(?:ต\.|ตำบล|แขวง)\s*([^\s,]+)/);return m?m[1]:''};
 const projArea=p=>normArea(p&&p.tambon);
-const wxKey=r=>{if(!r||r.wxOwn)return '';const a=projArea(app.projects[r.projectId]);return a?r.date+'|'+a:''};
+const wxKey=r=>{if(!r||r.wxOwn)return '';const a=areaKey(app.projects[r.projectId]);return a?r.date+'|'+a:''};
 const wxCopy=w=>({sel:[...((w&&w.sel)||[])],slots:[...((w&&w.slots)||[])],intensity:(w&&w.intensity)||'',other:(w&&w.other)||'',impact:(w&&w.impact)||''});
 const wxEmpty=w=>!w||(!(w.sel||[]).length&&!String(w.other||'').trim()&&!String(w.impact||'').trim());
 const wxSame=(a,b)=>JSON.stringify(wxCopy(a))===JSON.stringify(wxCopy(b));
@@ -1151,25 +1178,29 @@ REND.weather=b=>{
   const draw=()=>{
     const r=R(), pr=PR();
     if(!r.wxOwn&&wxPull(r)) save();
-    const w=r.weather, k=wxKey(r), s=k?app.weather[k]:null, area=String(pr.tambon||'').replace(/^\s*(ต\.|ตำบล|แขวง)\s*/,'').trim();
+    if(r.wxAuto&&wxaApply(r)) save();
+    const w=r.weather, k=wxKey(r), s=k?app.weather[k]:null, area=areaLabel(pr), ak=areaKey(pr), dv=ak?wxaDerive(ak,r.date):null, lock=!!r.wxAuto;
     let h='';
     if(!area){
-      h+='<div class="wxs">'+ico('pin')+'<span>ระบุ <b>ตำบล</b> ในหัวข้อ “โครงการ” เพื่อใช้สภาพอากาศร่วมกับโครงการอื่นในตำบลเดียวกัน — บันทึกครั้งเดียวใช้ได้ทุกโครงการ</span></div>';
+      h+='<div class="wxs">'+ico('pin')+'<span>ระบุ <b>หมู่ที่</b> และ <b>ตำบล</b> ในหัวข้อ “โครงการ” เพื่อใช้สภาพอากาศร่วมกับโครงการอื่นในหมู่เดียวกัน — บันทึกครั้งเดียวใช้ได้ทุกโครงการ</span></div>';
     }else if(r.wxOwn){
-      h+='<div class="wxs">'+ico('pin')+'<span>บันทึกแยกเฉพาะโครงการนี้<br><small>ไม่ใช้สภาพอากาศส่วนกลางของ ต.'+esc(area)+'</small></span><button type="button" class="btn line sm" id="wxJoin">ใช้ส่วนกลาง</button></div>';
+      h+='<div class="wxs">'+ico('pin')+'<span>บันทึกแยกเฉพาะโครงการนี้<br><small>ไม่ใช้สภาพอากาศส่วนกลางของ '+esc(area)+'</small></span><button type="button" class="btn line sm" id="wxJoin">ใช้ส่วนกลาง</button></div>';
     }else{
-      const others=Object.values(app.projects).filter(p=>p.id!==pr.id&&projArea(p)===projArea(pr)).map(p=>esc(p.name||'(ยังไม่ตั้งชื่อ)'));
+      const others=Object.values(app.projects).filter(p=>p.id!==pr.id&&areaKey(p)===areaKey(pr)).map(p=>esc(p.name||'(ยังไม่ตั้งชื่อ)'));
       const by=s&&s.by&&s.by!==pr.id&&app.projects[s.by]?' · บันทึกโดย '+esc(app.projects[s.by].name||'โครงการอื่น'):'';
-      h+='<div class="wxs on">'+ico('cloud')+'<span><b>สภาพอากาศส่วนกลาง ต.'+esc(area)+'</b> · '+thDate(r.date,false)+by+
-         '<br><small>'+(others.length?'ใช้ร่วมกับ '+others.length+' โครงการ: '+others.join(', '):'ยังไม่มีโครงการอื่นในตำบลนี้ — โครงการที่ใส่ตำบลเดียวกันจะได้ข้อมูลนี้อัตโนมัติ')+'</small></span>'+
+      h+='<div class="wxs on">'+ico('cloud')+'<span><b>สภาพอากาศส่วนกลาง '+esc(area)+'</b> · '+thDate(r.date,false)+by+
+         '<br><small>'+(others.length?'ใช้ร่วมกับ '+others.length+' โครงการ: '+others.join(', '):'ยังไม่มีโครงการอื่นในหมู่นี้ — โครงการที่ใส่หมู่และตำบลเดียวกันจะได้ข้อมูลนี้อัตโนมัติ')+'</small></span>'+
          '<button type="button" class="btn ghost sm" id="wxOwn">แยกเฉพาะโครงการนี้</button></div>';
-      if(s&&!wxEmpty(s)&&!wxSame(w,s)) h+='<div class="wxs warn">'+ico('alert')+'<span>ข้อมูลในรายงานนี้ต่างจากส่วนกลางของ ต.'+esc(area)+'</span><button type="button" class="btn line sm" id="wxUse">ใช้ของส่วนกลาง</button><button type="button" class="btn ghost sm" id="wxMine">ใช้ของรายงานนี้</button></div>';
+      if(s&&!wxEmpty(s)&&!wxSame(w,s)) h+='<div class="wxs warn">'+ico('alert')+'<span>ข้อมูลในรายงานนี้ต่างจากส่วนกลางของ '+esc(area)+'</span><button type="button" class="btn line sm" id="wxUse">ใช้ของส่วนกลาง</button><button type="button" class="btn ghost sm" id="wxMine">ใช้ของรายงานนี้</button></div>';
     }
-    h+='<div class="wgrid">'+WEATHER.map(o=>'<button type="button" class="wopt'+(w.sel.includes(o.k)?' on':'')+'" data-k="'+o.k+'">'+ico(o.i)+'<span>'+o.n+'</span></button>').join('')+'</div>';
+    { const ll=ak?areaLL(ak):null, nAns=ak?rcAnswers(ak,r.date).length:0;
+      const info=!ak?'ต้องระบุหมู่ / ตำบลของโครงการก่อน':dv?esc(dv.txt)+'<br>แหล่ง: '+esc(dv.src.join(' + '))+(dv.fin?'':' · ข้อมูลชั่วคราว อัปเดตเมื่อซิงค์'):(!ll&&!nAns?'ยังไม่มีพิกัดของ '+esc(area)+' — กด “ใช้ตำแหน่งปัจจุบัน” ในหัวข้อโครงการ หรือกดตอบ Rain Check ที่หน้าแรก':'ยังไม่มีข้อมูลของวันนี้ — แอปจะดึงให้เมื่อซิงค์ / มีอินเทอร์เน็ต');
+      h+='<label class="chk wxa'+(lock?' on':'')+'"><input type="checkbox" id="wxAutoChk"'+(lock?' checked':'')+(ak?'':' disabled')+'><span><b>ใช้บันทึกสภาพอากาศรายวันอัตโนมัติ</b><br><small>'+info+'</small></span></label>'; }
+    h+='<div class="wgrid'+(lock?' wlock':'')+'">'+WEATHER.map(o=>'<button type="button" class="wopt'+(w.sel.includes(o.k)?' on':'')+'" data-k="'+o.k+'"'+(lock&&o.k!=='other'?' disabled':'')+'>'+ico(o.i)+'<span>'+o.n+'</span></button>').join('')+'</div>';
     if(w.sel.includes('rain')){
       h+='<div class="sub"><div class="sl-t">'+ico('rain')+'ช่วงเวลาที่ฝนตก (เลือกได้หลายช่วง)</div><div class="chips">'+
-        SLOTS.map(s=>'<button type="button" class="chip'+(w.slots.includes(s.k)?' on':'')+'" data-s="'+s.k+'">'+s.n+' <small>'+s.t+'</small></button>').join('')+'</div>'+
-        '<div class="sl-t">ปริมาณฝน</div><div class="chips">'+INTENS.map((x,i)=>'<button type="button" class="chip'+(w.intensity===x?' on':'')+'" data-i="'+i+'">'+x+'</button>').join('')+'</div></div>';
+        SLOTS.map(s=>'<button type="button" class="chip'+(w.slots.includes(s.k)?' on':'')+'" data-s="'+s.k+'"'+(lock?' disabled':'')+'>'+s.n+' <small>'+s.t+'</small></button>').join('')+'</div>'+
+        '<div class="sl-t">ปริมาณฝน</div><div class="chips">'+INTENS.map((x,i)=>'<button type="button" class="chip'+(w.intensity===x?' on':'')+'" data-i="'+i+'"'+(lock?' disabled':'')+'>'+x+'</button>').join('')+'</div></div>';
     }
     if(w.sel.includes('other')) h+='<label class="fl"><span>สภาพอากาศอื่น ๆ (ระบุ)</span><input data-b="other" placeholder="ระบุ"></label>';
     h+='<label class="fl" style="margin-top:10px"><span>ผลกระทบต่อการทำงาน (ถ้ามี)</span><input data-b="impact" placeholder="เช่น หยุดงานภายนอกอาคาร 2 ชม."></label>';
@@ -1177,9 +1208,13 @@ REND.weather=b=>{
     const share=()=>{if(wxKey(r))wxPush(r)};
     const done=()=>{share();save();draw()};
     bind(b,w,share);
-    b.querySelectorAll('.wopt').forEach(x=>x.onclick=()=>{toggleIn(w.sel,x.dataset.k);done()});
-    b.querySelectorAll('[data-s]').forEach(x=>x.onclick=()=>{toggleIn(w.slots,x.dataset.s);done()});
-    b.querySelectorAll('[data-i]').forEach(x=>x.onclick=()=>{const v=INTENS[+x.dataset.i];w.intensity=w.intensity===v?'':v;done()});
+    b.querySelectorAll('.wopt').forEach(x=>x.onclick=()=>{if(lock&&x.dataset.k!=='other')return;toggleIn(w.sel,x.dataset.k);done()});
+    { const c=b.querySelector('#wxAutoChk'); if(c) c.onchange=()=>{
+        if(c.checked){ if(!wxEmpty(r.weather)&&!confirm('แทนที่สภาพอากาศที่กรอกไว้ ด้วยข้อมูลจากบันทึกอัตโนมัติ?')){c.checked=false;return}
+          r.wxAuto=true; wxaApply(r); save(); draw(); WxAuto.run(false); toast('ใช้บันทึกสภาพอากาศอัตโนมัติแล้ว — ช่อง “ผลกระทบ” ยังพิมพ์เองได้'); }
+        else { delete r.wxAuto; save(); draw(); toast('กลับมากรอกสภาพอากาศเอง (ค่าเดิมยังอยู่ แก้ไขได้)'); } }; }
+    b.querySelectorAll('[data-s]').forEach(x=>x.onclick=()=>{if(lock)return;toggleIn(w.slots,x.dataset.s);done()});
+    b.querySelectorAll('[data-i]').forEach(x=>x.onclick=()=>{if(lock)return;const v=INTENS[+x.dataset.i];w.intensity=w.intensity===v?'':v;done()});
     const on=(id,f)=>{const e=b.querySelector('#'+id);if(e)e.onclick=f};
     on('wxOwn',()=>{r.wxOwn=true;save();draw();toast('รายงานนี้บันทึกสภาพอากาศแยก — ไม่กระทบโครงการอื่น')});
     on('wxJoin',()=>{delete r.wxOwn;const k2=wxKey(r),s2=k2&&app.weather[k2];if(s2&&!wxEmpty(s2))r.weather=wxCopy(s2);else wxPush(r);save();draw()});
@@ -1188,6 +1223,303 @@ REND.weather=b=>{
   };
   draw();
 };
+
+/* ============ บันทึกสภาพอากาศรายวันอัตโนมัติ + Rain Check (v1.3) ============
+   - ข้อมูลกลางต่อ "หมู่ + ตำบล + วันที่" : app.wxAuto["วันที่|ตำบล|หมู่"] (ซิงค์เป็น a_)
+   - คำตอบ Rain Check จากหน้างาน : app.rainLog[id] (ซิงค์เป็น k_) — ใช้แทนค่าโมเดลในช่วงเวลาที่มีคนตอบ
+   - แปลงผลเป็นช่องเดิมของแอป (sel / slots / intensity) → PDF ใช้ได้ตามเดิม
+   - r.wxAuto = true → รายงานนั้นใช้ข้อมูลอัตโนมัติ (ช่องติ๊ก) */
+const WXA_OM='https://api.open-meteo.com/v1/forecast';
+const WXA_TMD='https://data.tmd.go.th/api/WeatherToday/V2/';
+const RC_LBL={sun:'ไม่ตก',drizzle:'ปรอย ๆ',heavy:'ตกหนัก'};
+const RC_SKINS={
+  night:{n:'กลางคืน',bg:'#1E2024',text:'#F2F3F5',sub:'#C9CDD3',accent:'#8EC1FF',chip:'#2A2D33',flame:'#FFB259',track:'#2F3237',b:{sun:['#33261A','#FFB259'],drizzle:['#1C2E45','#9CCBFF'],heavy:['#2F6FE0','#FFFFFF']}},
+  day:{n:'กลางแดด',bg:'#FFFFFF',text:'#15171A',sub:'#4A4F57',accent:'#1F5FCC',chip:'#EEF1F5',flame:'#B4530A',track:'#E3E6EA',b:{sun:['#FFE6C7','#8A3E00'],drizzle:['#DCEBFF','#0F4A99'],heavy:['#1F5FCC','#FFFFFF']}},
+  concrete:{n:'คอนกรีต',bg:'#3A3D41',text:'#F4F4F2',sub:'#D2D3CF',accent:'#E8E3D6',chip:'#4A4E53',flame:'#FFC27A',track:'#52565C',b:{sun:['#5A4A33','#FFD9A3'],drizzle:['#3E5266','#CFE4FF'],heavy:['#2B5CB8','#FFFFFF']}},
+  safety:{n:'เซฟตี้',bg:'#141414',text:'#FFFFFF',sub:'#D9D9D9',accent:'#FFC400',chip:'#2B2B2B',flame:'#FFC400',track:'#333333',b:{sun:['#FFC400','#1A1400'],drizzle:['#7FB8FF','#07203F'],heavy:['#2F6FE0','#FFFFFF']}},
+  forest:{n:'ป่าฝน',bg:'#16261E',text:'#EEF6F0',sub:'#C2D8C9',accent:'#7FD6A4',chip:'#21382B',flame:'#FFB259',track:'#2A4536',b:{sun:['#3A2E16','#FFC26B'],drizzle:['#1B3A44','#9BD9EE'],heavy:['#2F6FE0','#FFFFFF']}},
+  mono:{n:'ขาวดำ',bg:'#000000',text:'#FFFFFF',sub:'#CFCFCF',accent:'#FFFFFF',chip:'#222222',flame:'#FFFFFF',track:'#333333',b:{sun:['#2A2A2A','#FFFFFF'],drizzle:['#5A5A5A','#FFFFFF'],heavy:['#FFFFFF','#000000']}}
+};
+const RC_ICO={sun:'sun',drizzle:'rain',heavy:'storm'};
+Object.assign(P,{flame:'<path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-7 0 2 1 3 2 3 0-3 0-5 1-8z"/>'});
+function wcfg(){const pf=PF();if(!pf.widget||typeof pf.widget!=='object')pf.widget={};const d={skin:'night',size:'24',game:true,autoDefault:false,om:true};Object.keys(d).forEach(k=>{if(pf.widget[k]===undefined)pf.widget[k]=d[k]});if(!RC_SKINS[pf.widget.skin])pf.widget.skin='night';if(!['24','22','14'].includes(String(pf.widget.size)))pf.widget.size='24';return pf.widget}
+const tmdKeys=()=>{try{const j=JSON.parse(localStorage.getItem('dr-tmd')||'{}');return {uid:String(j.uid||''),ukey:String(j.ukey||'')}}catch(e){return {uid:'',ukey:''}}};
+const setTmdKeys=(uid,ukey)=>{try{localStorage.setItem('dr-tmd',JSON.stringify({uid:String(uid||'').trim(),ukey:String(ukey||'').trim()}))}catch(e){}};
+const mooNum=p=>String((p&&p.moo)||'').replace(/[^\d]/g,'').replace(/^0+(?=\d)/,'');
+const areaKey=p=>{const t=normArea(p&&p.tambon);if(!t)return '';const m=mooNum(p);return m?t+'|'+m:t};
+const areaLabel=p=>{const t=String((p&&p.tambon)||'').replace(/^\s*(ต\.|ตำบล|แขวง)\s*/,'').trim();if(!t)return '';const m=mooNum(p);return (m?'ม.'+m+' ':'')+'ต.'+t};
+const numOk=v=>{const n=parseFloat(v);return isFinite(n)?n:null};
+const projLL=p=>{const a=numOk(p&&p.lat),b=numOk(p&&p.lon);return a!=null&&b!=null&&Math.abs(a)<=90&&Math.abs(b)<=180?{lat:a,lon:b}:null};
+const areaLL=ak=>{for(const p of Object.values(app.projects)){if(areaKey(p)===ak){const c=projLL(p);if(c)return c}}return null};
+const kmDist=(a,b)=>{const R6=6371,t=x=>x*Math.PI/180,dl=t(b.lat-a.lat),dn=t(b.lon-a.lon),q=Math.sin(dl/2)**2+Math.cos(t(a.lat))*Math.cos(t(b.lat))*Math.sin(dn/2)**2;return 2*R6*Math.asin(Math.sqrt(q))};
+const hourSlot=h=>h<9?'m':h<12?'a':h<16?'p':h<19?'e':'n';
+const dateOfMs=ms=>{const d=new Date(ms);return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())};
+const slot30=ms=>Math.floor(ms/1800000);
+
+/* ---------- แปลงข้อมูลกลาง + คำตอบหน้างาน → ช่องสภาพอากาศของแอป ---------- */
+function rcAnswers(ak,date){return Object.values(app.rainLog||{}).filter(x=>x&&x.a===ak&&x.d===date&&RC_LBL[x.v]).sort((a,b)=>a.t-b.t)}
+function wxaDerive(ak,date){
+  const rec=(app.wxAuto||{})[date+'|'+ak]||null, ans=rcAnswers(ak,date);
+  const om=rec&&rec.om, src=[];
+  const rainH=new Array(24).fill(null), heavyH=new Array(24).fill(false);
+  if(om&&Array.isArray(om.h)){om.h.forEach((v,h)=>{if(v!=null)rainH[h]=v>=0.2});src.push('Open-Meteo')}
+  let fieldN=0;
+  if(ans.length){
+    const base=new Date(date+'T00:00:00').getTime();
+    for(let h=0;h<24;h++){
+      const mid=base+h*3600000+1800000, latest={};
+      ans.forEach(a=>{if(a.t<=mid&&a.t+5400000>mid){const who=a.dev||'x';if(!latest[who]||latest[who].t<a.t)latest[who]=a}});
+      const vs=Object.values(latest); if(!vs.length) continue;
+      const c={sun:0,drizzle:0,heavy:0}; vs.forEach(a=>c[a.v]++);
+      let best='sun'; ['sun','drizzle','heavy'].forEach(k=>{if(c[k]>=c[best]&&c[k]>0)best=k});
+      rainH[h]=best!=='sun'; heavyH[h]=best==='heavy';
+    }
+    fieldN=ans.length; src.unshift('รายงานหน้างาน '+fieldN+' ครั้ง');
+  }
+  const tmd=rec&&rec.tmd; if(tmd&&tmd.st) src.push('TMD สถานี'+tmd.st+(tmd.km!=null?' '+tmd.km+' กม.':''));
+  if(!src.length) return null;
+  const slots=[]; rainH.forEach((v,h)=>{if(v){const s=hourSlot(h);if(!slots.includes(s))slots.push(s)}});
+  const order=SLOTS.map(s=>s.k); slots.sort((a,b)=>order.indexOf(a)-order.indexOf(b));
+  const rain=slots.length>0, sel=[];
+  let total=null;
+  if(tmd&&tmd.rain!=null) total=tmd.rain; else if(om&&Array.isArray(om.h)) total=om.h.reduce((s,v)=>s+(v||0),0);
+  let intensity='';
+  if(rain){
+    if(heavyH.some(Boolean)) intensity='ตกหนัก';
+    else if(total!=null&&total>35) intensity='ตกหนัก';
+    else if(total!=null&&total>10) intensity='ตกปานกลาง';
+    else intensity='ตกเล็กน้อย';
+    sel.push('rain');
+    if(om&&Array.isArray(om.code)&&om.code.some((c,h)=>c>=95&&h>=6&&h<=19)) sel.push('storm');
+  }else{
+    const cc=om&&Array.isArray(om.c)?om.c.slice(7,19).filter(v=>v!=null):[];
+    const avg=cc.length?cc.reduce((s,v)=>s+v,0)/cc.length:null;
+    sel.push(avg==null||avg<30?'clear':avg<70?'partly':'cloudy');
+  }
+  const wmax=om&&Array.isArray(om.w)?Math.max(...om.w.filter(v=>v!=null),0):0; if(wmax>=40) sel.push('wind');
+  const tmax=tmd&&tmd.tmax!=null?tmd.tmax:om&&om.tmax!=null?om.tmax:null; if(tmax!=null&&tmax>=40) sel.push('hot');
+  const half=(a,b)=>{const hs=[];for(let h=a;h<b;h++)if(rainH[h])hs.push(h);if(!hs.length)return rainH.slice(a,b).some(v=>v!=null)?'ไม่มีฝน':'ไม่มีข้อมูล';
+    const segs=[];hs.forEach(h=>{const l=segs[segs.length-1];if(l&&l[1]===h)l[1]=h+1;else segs.push([h,h+1])});
+    return (hs.some(h=>heavyH[h])?'ฝนตกหนัก ':'ฝนตก ')+segs.map(s=>pad2(s[0])+':00–'+pad2(s[1])+':00').join(', ')};
+  const txt='เช้า: '+half(6,12)+' · บ่าย: '+half(12,18)+(total!=null&&rain?' · ฝนรวม '+fmtN(total,1)+' มม.':'');
+  return {sel,slots,intensity,txt,src,field:fieldN,fin:!!(rec&&rec.fin)};
+}
+function wxaApply(r){ /* รายงานที่ติ๊กใช้ข้อมูลอัตโนมัติ → เติมช่องสภาพอากาศ (คงช่อง "อื่น ๆ" และ "ผลกระทบ" ที่ผู้ใช้พิมพ์เอง) */
+  if(!r||!r.wxAuto) return false;
+  const ak=areaKey(app.projects[r.projectId]); if(!ak) return false;
+  const d=wxaDerive(ak,r.date); if(!d) return false;
+  const w=r.weather||{}; const nw={sel:d.sel.concat((w.sel||[]).includes('other')?['other']:[]),slots:d.slots,intensity:d.intensity,other:w.other||'',impact:w.impact||''};
+  if(wxSame(w,nw)) return false;
+  r.weather=nw; if(wxKey(r)) wxPush(r); return true;
+}
+function wxaApplyAll(){let n=0;Object.values(app.reports).forEach(r=>{if(wxaApply(r))n++});return n}
+
+/* ---------- ดึงข้อมูล (ตอนซิงค์ / เปิดแอป) ---------- */
+const WxAuto=(()=>{
+  let busy=false, lastRun=0, lastErr='';
+  const areas=()=>{const since=addDays(todayS(),-2),m=new Map();
+    Object.values(app.reports).forEach(r=>{if(r.date<since)return;const p=app.projects[r.projectId],ak=areaKey(p);if(ak&&!m.has(ak))m.set(ak,p)});
+    const cur=app.projects[(R()||{}).projectId],ck=areaKey(cur);if(ck&&!m.has(ck))m.set(ck,cur);
+    return m};
+  async function getJ(u){const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),10000);try{const r=await fetch(u,{signal:ctl.signal,cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(t)}}
+  async function om(ll){
+    const u=WXA_OM+'?latitude='+ll.lat.toFixed(4)+'&longitude='+ll.lon.toFixed(4)+'&hourly=precipitation,weather_code,cloud_cover,wind_speed_10m&daily=temperature_2m_max&timezone=Asia%2FBangkok&past_days=2&forecast_days=1';
+    const j=await getJ(u), H=j&&j.hourly, out={};
+    if(!H||!Array.isArray(H.time)) throw new Error('รูปแบบข้อมูล Open-Meteo ไม่ถูกต้อง');
+    H.time.forEach((ts,i)=>{const d=String(ts).slice(0,10),h=parseInt(String(ts).slice(11,13),10);if(!/^\d{4}-\d\d-\d\d$/.test(d)||!(h>=0&&h<24))return;
+      const o=out[d]||(out[d]={h:new Array(24).fill(null),c:new Array(24).fill(null),code:new Array(24).fill(null),w:new Array(24).fill(null),tmax:null});
+      const g=(k)=>{const a=H[k];const v=a&&a[i];return typeof v==='number'?v:null};
+      o.h[h]=g('precipitation');o.c[h]=g('cloud_cover');o.code[h]=g('weather_code');o.w[h]=g('wind_speed_10m')});
+    const D=j.daily; if(D&&Array.isArray(D.time)) D.time.forEach((d,i)=>{if(out[d]){const v=D.temperature_2m_max&&D.temperature_2m_max[i];out[d].tmax=typeof v==='number'?v:null}});
+    return out;
+  }
+  /* TMD WeatherToday: ค่าที่วัดจริง 07:00 (ฝนสะสม 24 ชม. ถึง 07:00) — อ่านแบบไม่ยึดชื่อฟิลด์ตายตัว ต้องทดสอบกับ key จริง */
+  async function tmd(){
+    const k=tmdKeys(); if(!k.uid||!k.ukey) return null;
+    const j=await getJ(WXA_TMD+'?uid='+encodeURIComponent(k.uid)+'&ukey='+encodeURIComponent(k.ukey)+'&format=json');
+    const st=[];
+    const num=v=>{const n=parseFloat(typeof v==='object'&&v?(v.Value??v.value??v['#text']??v.text):v);return isFinite(n)?n:null};
+    const pick=(o,re)=>{for(const key of Object.keys(o)){if(re.test(key))return o[key]}return undefined};
+    const walk=(o,dep)=>{if(!o||typeof o!=='object'||dep>6)return;if(Array.isArray(o)){o.forEach(x=>walk(x,dep+1));return}
+      const la=num(pick(o,/^lat/i)),lo=num(pick(o,/^lon|^long/i));
+      if(la!=null&&lo!=null){const ob=pick(o,/^observ/i)||o;const rain=num(pick(ob,/^rain/i)),tx=num(pick(ob,/^max.*temp/i)),nm=pick(o,/name.*thai|^stationname/i);
+        st.push({lat:la,lon:lo,rain,tmax:tx,name:typeof nm==='string'?nm.trim():''});return}
+      Object.values(o).forEach(x=>walk(x,dep+1))};
+    walk(j,0); return st.length?st:null;
+  }
+  async function run(force){
+    if(busy||!app) return; if(!navigator.onLine) return;
+    const cfg=wcfg(); if(!force&&Date.now()-lastRun<30*60000) return;
+    busy=true; lastRun=Date.now(); lastErr='';
+    let changed=false;
+    try{
+      if(!app.wxAuto) app.wxAuto={};
+      let tst=null; try{tst=await tmd()}catch(e){lastErr='TMD: '+(e.message||e)}
+      for(const [ak] of areas()){
+        const ll=areaLL(ak); if(!ll) continue;
+        const ds=[todayS(),addDays(todayS(),-1),addDays(todayS(),-2)];
+        if(!force&&ds.every(d=>{const x=app.wxAuto[d+'|'+ak];return x&&x.fin})) continue;
+        let omd=null; if(cfg.om!==false){try{omd=await om(ll)}catch(e){lastErr='Open-Meteo: '+(e.message||e)}}
+        let near=null; if(tst){tst.forEach(s=>{const km=kmDist(ll,s);if(!near||km<near.km)near={...s,km}})}
+        ds.forEach((d,i)=>{
+          const key=d+'|'+ak, old=app.wxAuto[key]; if(old&&old.fin&&!force) return;
+          const rec={d,a:ak,lat:ll.lat,lon:ll.lon,at:Date.now(),om:(omd&&omd[d])||(old&&old.om)||null,tmd:(old&&old.tmd)||null,fin:false};
+          if(near&&near.km<=50&&i===1) rec.tmd={st:near.name||'',km:Math.round(near.km),rain:near.rain,tmax:near.tmax}; /* รายงาน 07:00 วันนี้ = ฝนของเมื่อวาน */
+          rec.fin=i===2&&!!rec.om;
+          if(!old||JSON.stringify({...old,at:0})!==JSON.stringify({...rec,at:0})){app.wxAuto[key]=rec;changed=true}
+        });
+      }
+      if(wxaApplyAll()) changed=true;
+      if(changed){save();rerender('weather');if(curView==='home')renderHome()}
+    }catch(e){lastErr=String(e.message||e);console.warn('wxAuto',e)}
+    finally{busy=false;RcNative.push()}
+  }
+  return {run,get err(){return lastErr},get last(){return lastRun}};
+})();
+
+/* ---------- Rain Check : คำตอบ XP สตรีก ---------- */
+const rcDev=()=>{try{let d=localStorage.getItem('dr-dev');if(!d){d=uid();localStorage.setItem('dr-dev',d)}return d}catch(e){return 'web'}};
+function rcStats(){
+  const all=Object.values(app.rainLog||{}).filter(x=>x&&RC_LBL[x.v]).sort((a,b)=>a.t-b.t);
+  let xp=0; const days=new Set(), firstOf=new Set();
+  all.forEach(x=>{
+    days.add(x.d); if(!x.a||x.noXp) return;
+    let g=10; if(!firstOf.has(x.d)){firstOf.add(x.d);g+=10}
+    if(all.some(y=>y!==x&&y.a===x.a&&y.dev!==x.dev&&y.t<x.t&&x.t-y.t<=3600000&&y.v===x.v)) g+=5;
+    xp+=g;
+  });
+  let streak=0, d=todayS(); if(!days.has(d)) d=addDays(d,-1);
+  for(let i=0;i<400;i++){const wd=new Date(d+'T00:00:00').getDay();if(days.has(d))streak++;else if(wd!==0)break;d=addDays(d,-1)}
+  const today=all.filter(x=>x.d===todayS()), me=rcDev();
+  const mine=today.filter(x=>x.dev===me), last=mine[mine.length-1]||null;
+  return {xp,level:Math.floor(xp/100)+1,pct:xp%100,streak,mission:Math.min(4,today.length),last,canAsk:!(last&&slot30(last.t)===slot30(Date.now())),todayN:today.length};
+}
+function rcGeo(){return new Promise(res=>{try{if(!navigator.geolocation)return res(null);navigator.geolocation.getCurrentPosition(p=>res({lat:p.coords.latitude,lon:p.coords.longitude,acc:Math.round(p.coords.accuracy||0)}),()=>res(null),{enableHighAccuracy:true,timeout:7000,maximumAge:600000})}catch(e){res(null)}})}
+function rcPlace(pos,quiet){ /* หาไซต์ของตำแหน่งนี้ (ห่างไม่เกิน 1 กม.) → หมู่บ้าน */
+  const cur=PR();
+  if(!pos) return {p:cur,noXp:true,why:'ไม่ได้รับตำแหน่ง GPS — ใช้หมู่ของโครงการที่เปิดอยู่ (ไม่นับ XP)'};
+  let best=null; Object.values(app.projects).forEach(p=>{const c=projLL(p);if(!c||!areaKey(p))return;const km=kmDist(pos,c);if(!best||km<best.km)best={p,km}});
+  if(best&&best.km<=1) return {p:best.p};
+  if(!projLL(cur)&&areaKey(cur)&&pos.acc<=200){cur.lat=pos.lat.toFixed(5);cur.lon=pos.lon.toFixed(5);if(!quiet)toast('บันทึกพิกัดของโครงการนี้จาก GPS แล้ว (ใช้ดึงสภาพอากาศ)');return {p:cur}}
+  return {p:null,noXp:true,why:'อยู่ห่างไซต์เกิน 1 กม. — บันทึกไว้ แต่ไม่นับเป็นสภาพอากาศของไซต์'};
+}
+function rcAdd(v,t,pos,src,quiet){
+  if(!RC_LBL[v]) return null;
+  if(!app.rainLog) app.rainLog={};
+  const pl=rcPlace(pos,quiet), p=pl.p, dev=rcDev();
+  const ak=p?areaKey(p):''; const d=dateOfMs(t);
+  const same=Object.values(app.rainLog).find(x=>x.dev===dev&&slot30(x.t)===slot30(t));
+  const e=same||{id:uid()};
+  Object.assign(e,{t,v,d,a:ak,pid:p?p.id:'',dev,src,lat:pos?+pos.lat.toFixed(5):null,lon:pos?+pos.lon.toFixed(5):null,acc:pos?pos.acc:null,noXp:!!pl.noXp||!ak});
+  app.rainLog[e.id]=e;
+  if(pl.why&&!quiet) toast(pl.why);
+  return {e,edited:!!same};
+}
+async function rcAnswer(v){
+  const btns=document.querySelectorAll('[data-rc]'); btns.forEach(b=>b.disabled=true);
+  const pos=await rcGeo();
+  const before=rcStats().xp; const res=rcAdd(v,Date.now(),pos,'app');
+  if(!res){btns.forEach(b=>b.disabled=false);return}
+  wxaApplyAll(); save();
+  const st=rcStats(), gain=st.xp-before;
+  rcFlash={v,gain,edited:res.edited,until:Date.now()+8000};
+  if(curView==='home') renderHome(); rerender('weather'); RcNative.push();
+  if(navigator.onLine) setTimeout(()=>WxAuto.run(false),500);
+}
+let rcFlash=null;
+
+/* ---------- การ์ด Rain Check (ใช้ทั้งในแอปและหน้าตั้งค่า) ---------- */
+function rcCardHTML(size,skinK,o){
+  const t=RC_SKINS[skinK]||RC_SKINS.night, cfg=wcfg(), game=o.game!==false&&cfg.game!==false, st=o.st, loc=esc(o.loc||'ยังไม่ระบุหมู่/ตำบล');
+  const ask=st.canAsk&&!o.flash, fl=o.flash, lv=fl?fl.v:(st.last&&st.last.v);
+  const btn=(k,h,fs,ic)=>'<button type="button" class="rcb" data-rc="'+k+'" style="height:'+h+'px;background:'+t.b[k][0]+';color:'+t.b[k][1]+';font-size:'+fs+'px">'+(ic?ico(RC_ICO[k]):'<i class="rcdot"></i>')+'<span>'+RC_LBL[k]+'</span></button>';
+  const done=()=>{const b=lv?t.b[lv]:[t.chip,t.text];const big=game&&fl&&fl.gain>0?'+'+fl.gain:'OK';const unit=game&&fl&&fl.gain>0?'XP':'บันทึกแล้ว';
+    return {b,big,unit,lab:lv?RC_LBL[lv]:'',next:(()=>{const n=new Date((slot30(Date.now())+1)*1800000);return pad2(n.getHours())+':'+pad2(n.getMinutes())})()}};
+  const chips=game?'<span class="rcc" style="background:'+t.chip+';color:'+t.flame+'">'+ico('flame')+st.streak+' วัน</span><span class="rcc" style="background:'+t.chip+';color:'+t.accent+'">Lv.'+st.level+'</span>':'';
+  let h='';
+  if(size==='22'){
+    h='<div class="rcw s22" style="background:'+t.bg+';color:'+t.text+'"><div class="rch"><span style="color:'+t.sub+'">'+loc+'</span>'+(game?'<b style="color:'+t.flame+'">'+st.streak+'</b>':'')+'</div>';
+    if(ask) h+='<b class="rcq">ฝนตกไหม?</b><div class="rcv">'+btn('sun',34,13)+btn('drizzle',34,13)+btn('heavy',34,13)+'</div>';
+    else{const d=done();h+='<div class="rcd big" style="background:'+d.b[0]+';color:'+d.b[1]+'"><b class="rcn">'+d.big+'</b><small>'+d.unit+(d.lab?' · '+d.lab:'')+'</small><small>ถามใหม่ '+d.next+'</small></div>'}
+    return h+'</div>';
+  }
+  if(size==='14'){
+    h='<div class="rcw s14" style="background:'+t.bg+';color:'+t.text+'"><div class="rcl"><b>ฝนตกไหม?</b><small style="color:'+t.sub+'">'+loc+'</small>'+(game?'<small style="color:'+t.flame+'">'+st.streak+' วัน · Lv.'+st.level+'</small>':'')+'</div>';
+    if(ask) h+='<div class="rcg">'+btn('sun',60,12,1)+btn('drizzle',60,12,1)+btn('heavy',60,12,1)+'</div>';
+    else{const d=done();h+='<div class="rcd row" style="background:'+d.b[0]+';color:'+d.b[1]+'"><b class="rcn">'+d.big+' '+d.unit+'</b><span>'+d.lab+' · ถามใหม่ '+d.next+'</span></div>'}
+    return h+'</div>';
+  }
+  h='<div class="rcw s24" style="background:'+t.bg+';color:'+t.text+'"><div class="rch"><span style="color:'+t.sub+'">'+ico('pin')+loc+' · GPS</span><span class="rccs">'+chips+'</span></div>';
+  if(ask) h+='<b class="rcq">ตอนนี้ฝนตกไหม?</b><div class="rcg">'+btn('sun',72,14,1)+btn('drizzle',72,14,1)+btn('heavy',72,14,1)+'</div>';
+  else{const d=done();h+='<div class="rcd2"><div class="rcd" style="background:'+d.b[0]+';color:'+d.b[1]+'"><b class="rcn">'+d.big+'</b><small>'+d.unit+'</small></div><div class="rct"><b>'+(fl&&fl.edited?'แก้คำตอบแล้ว':fl?'บันทึกแล้ว':'รายงานรอบนี้แล้ว')+'</b><small style="color:'+t.sub+'">'+d.lab+' · ถามรอบถัดไป '+d.next+' น.</small></div></div>'}
+  if(game) h+='<div class="rcf"><div class="rcbar" style="background:'+t.track+'"><i style="width:'+st.pct+'%;background:'+t.accent+'"></i></div><small style="color:'+t.sub+'">'+st.mission+'/4 วันนี้</small></div>';
+  return h+'</div>';
+}
+function rcHomeHTML(){
+  const cfg=wcfg(), pr=PR(), fl=rcFlash&&rcFlash.until>Date.now()?rcFlash:null;
+  return '<div class="rchome" id="rcHome">'+rcCardHTML(String(cfg.size),cfg.skin,{st:rcStats(),loc:areaLabel(pr),flash:fl})+'</div>';
+}
+function rcBind(root){root.querySelectorAll('[data-rc]').forEach(b=>b.onclick=()=>rcAnswer(b.dataset.rc))}
+
+/* ---------- ตั้งค่าวิดเจ็ต ---------- */
+function openWidgetSettings(){
+  openModal('ตั้งค่าวิดเจ็ต Rain Check',mb=>{
+    const cfg=wcfg(), k=tmdKeys();
+    const draw=()=>{
+      const st=rcStats(), loc=areaLabel(PR());
+      mb.innerHTML=
+       '<h4 style="margin-top:0">สกิน (โทนสี)</h4><div class="rcskins">'+Object.entries(RC_SKINS).map(([key,s])=>'<button type="button" class="rcsk'+(cfg.skin===key?' on':'')+'" data-sk="'+key+'" aria-pressed="'+(cfg.skin===key)+'"><span class="sw" style="background:'+s.bg+'"><i style="background:'+s.b.sun[0]+'"></i><i style="background:'+s.b.drizzle[0]+'"></i><i style="background:'+s.b.heavy[0]+'"></i></span><span>'+s.n+'</span></button>').join('')+'</div>'+
+       '<h4>ขนาดการ์ดในหน้าแรก (แถว × ช่อง)</h4><div class="seg" id="rcSize"><button type="button" data-v="24">2×4</button><button type="button" data-v="22">2×2</button><button type="button" data-v="14">1×4</button></div>'+
+       '<div class="rcprev"><div>'+rcCardHTML('24',cfg.skin,{st,loc})+'</div><div class="rcprev2"><div>'+rcCardHTML('22',cfg.skin,{st,loc})+'</div><div>'+rcCardHTML('14',cfg.skin,{st,loc})+'</div></div></div>'+
+       (APP_PLATFORM==='android'?'<p class="sm-note">วิดเจ็ตบนหน้าจอหลัก: กดค้างที่พื้นที่ว่าง → วิดเจ็ต → Daily Report แล้วเลือกขนาด 2×4 / 2×2 / 1×4 · สกินที่เลือกที่นี่ใช้กับวิดเจ็ตทุกอัน</p>':'<p class="sm-note">วิดเจ็ตบนหน้าจอหลักมีในแอป Android · เวอร์ชันนี้ใช้การ์ดในหน้าแรกแทน</p>')+
+       '<h4>การทำงาน</h4>'+
+       '<label class="sw"><span class="ic">'+ico('chart')+'</span><span class="tx">ระบบเกม (XP · สตรีก · คอมโบ)</span><input type="checkbox" id="rcGame"'+(cfg.game!==false?' checked':'')+'><span class="tg"></span></label>'+
+       '<label class="sw"><span class="ic">'+ico('cloud')+'</span><span class="tx">รายงานใหม่ ติ๊ก “ใช้บันทึกสภาพอากาศอัตโนมัติ” ให้เลย</span><input type="checkbox" id="rcAutoDef"'+(cfg.autoDefault?' checked':'')+'><span class="tg"></span></label>'+
+       '<label class="sw"><span class="ic">'+ico('cloudsun')+'</span><span class="tx">ดึงพยากรณ์จาก Open-Meteo<br><small class="muted">ฟรีสำหรับใช้งานไม่เชิงพาณิชย์ · ข้อมูลโดย Open-Meteo.com (CC BY 4.0)</small></span><input type="checkbox" id="rcOm"'+(cfg.om!==false?' checked':'')+'><span class="tg"></span></label>'+
+       '<h4>กรมอุตุนิยมวิทยา (ไม่บังคับ)</h4><p class="sm-note" style="margin-top:0">ใส่ uid / ukey จาก data.tmd.go.th เพื่อใช้ปริมาณฝนที่วัดจริงจากสถานีใกล้ที่สุด · เก็บไว้ในเครื่องนี้เท่านั้น ไม่ซิงค์</p>'+
+       '<div class="g2"><label class="fl"><span>uid</span><input id="rcUid" autocomplete="off" value="'+esc(k.uid)+'"></label><label class="fl"><span>ukey</span><input id="rcKey" autocomplete="off" type="password" value="'+esc(k.ukey)+'"></label></div>'+
+       '<div class="acts2"><button type="button" class="btn sm" id="rcRun">'+ico('refresh')+'ดึงข้อมูลสภาพอากาศตอนนี้</button></div><p class="sm-note" id="rcRunSt">'+(WxAuto.last?'ดึงล่าสุด '+new Date(WxAuto.last).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})+' น.':'')+(WxAuto.err?' · '+esc(WxAuto.err):'')+'</p>';
+      mb.querySelectorAll('[data-sk]').forEach(b=>b.onclick=()=>{cfg.skin=b.dataset.sk;save();draw();if(curView==='home')renderHome();RcNative.push()});
+      const sz=$('rcSize'); sz.querySelectorAll('button').forEach(b=>{b.classList.toggle('on',String(cfg.size)===b.dataset.v);b.onclick=()=>{cfg.size=b.dataset.v;save();draw();if(curView==='home')renderHome()}});
+      $('rcGame').onchange=e=>{cfg.game=e.target.checked;save();draw();if(curView==='home')renderHome();RcNative.push()};
+      $('rcAutoDef').onchange=e=>{cfg.autoDefault=e.target.checked;save()};
+      $('rcOm').onchange=e=>{cfg.om=e.target.checked;save()};
+      const keys=()=>setTmdKeys($('rcUid').value,$('rcKey').value); $('rcUid').onchange=keys; $('rcKey').onchange=keys;
+      $('rcRun').onclick=async()=>{keys();$('rcRunSt').textContent='กำลังดึงข้อมูล…';await WxAuto.run(true);const n=[...new Set(Object.values(app.projects).map(areaKey).filter(Boolean))].filter(a=>!areaLL(a)).length;
+        $('rcRunSt').textContent=(WxAuto.err?'ดึงข้อมูลไม่ครบ: '+WxAuto.err:'ดึงข้อมูลแล้ว')+(n?' · มี '+n+' หมู่ที่ยังไม่มีพิกัด (ใส่ในหัวข้อ “โครงการ”)':'')};
+    };
+    draw();
+  });
+}
+
+/* ---------- วิดเจ็ตหน้าจอหลัก Android (ปลั๊กอิน RainCheck) ---------- */
+const RcNative=(()=>{
+  let _p; const plug=()=>{if(_p!==undefined)return _p;try{const C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return _p=null;_p=C.Plugins&&C.Plugins.RainCheck?C.Plugins.RainCheck:(C.registerPlugin?C.registerPlugin('RainCheck'):null)}catch(e){_p=null}return _p};
+  async function drain(){
+    const P=plug(); if(!P||!app) return;
+    try{
+      const r=await P.drain(); let items=[]; try{items=JSON.parse((r&&r.items)||'[]')}catch(e){}
+      let n=0; items.forEach(x=>{const t=+x.t,v=String(x.v||'');if(!t||!RC_LBL[v])return;const pos=x.lat!=null&&x.lon!=null?{lat:+x.lat,lon:+x.lon,acc:+(x.acc||999)}:null;if(rcAdd(v,t,pos,'widget',true))n++});
+      if(n){wxaApplyAll();save();if(curView==='home')renderHome();rerender('weather')}
+    }catch(e){console.warn('RainCheck drain',e)}
+  }
+  async function push(){
+    const P=plug(); if(!P||!app) return;
+    try{
+      const cfg=wcfg(), t=RC_SKINS[cfg.skin]||RC_SKINS.night, st=rcStats();
+      const s={skin:cfg.skin,bg:t.bg,text:t.text,sub:t.sub,accent:t.accent,chip:t.chip,flame:t.flame,
+        sunBg:t.b.sun[0],sunFg:t.b.sun[1],drzBg:t.b.drizzle[0],drzFg:t.b.drizzle[1],hvyBg:t.b.heavy[0],hvyFg:t.b.heavy[1],
+        game:cfg.game!==false,loc:areaLabel(PR())||'Daily Report',streak:st.streak,level:st.level,pct:st.pct,mission:st.mission};
+      await P.setState({json:JSON.stringify(s)});
+    }catch(e){console.warn('RainCheck push',e)}
+  }
+  function init(){
+    if(!plug()) return;
+    drain().then(push);
+    document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')drain().then(()=>{push();WxAuto.run(false)})});
+  }
+  return {init,drain,push,get active(){return !!plug()}};
+})();
 
 /* --- กำลังคน --- */
 REND.workforce=b=>{
@@ -1421,6 +1753,7 @@ function openSettings(){
     const pf=PF();
     mb.innerHTML=
      '<h4 style="margin-top:0">บัญชีและการซิงค์</h4><button class="btn line block sy-set" id="setAcct" type="button"><span data-sync-badge></span><span>'+(Sync.user?esc(Sync.user.email):'เข้าสู่ระบบเพื่อซิงค์ข้อมูลข้ามเครื่อง')+'</span></button><p class="sm-note" data-sync-text></p>'+
+     '<h4>วิดเจ็ต Rain Check และสภาพอากาศอัตโนมัติ</h4><button class="btn line block sy-set" id="setWidget" type="button">'+ico('cloudsun')+'<span>ตั้งค่าวิดเจ็ต · สกิน '+esc((RC_SKINS[wcfg().skin]||RC_SKINS.night).n)+'</span></button>'+
      '<h4>รูปแบบหน้าจอ (Mobile UI / Desktop UI)</h4><div class="uisw" id="uiSwSet">'+uiSwHTML()+'</div><p class="sm-note">มือถือ: เมนูลอยด้านล่าง แนวตั้ง · คอมพิวเตอร์: แถบเมนูด้านข้างและแผงสรุปด้านขวา (เปิดบนมือถือจะย่อให้พอดีจอ)</p>'+
      '<h4>แบบอักษร (ใช้กับหน้าจอและ PDF)</h4><div class="seg" id="segFont"><button type="button" data-v="plex">ทันสมัย<br><small>IBM Plex Sans Thai</small></button><button type="button" data-v="sarabun">ฟอนต์ราชการ (สารบรรณ)<br><small>TH Sarabun New</small></button></div>'+
      '<p class="sm-note">ถ้าเครื่องมีฟอนต์ TH Sarabun New ติดตั้งอยู่ ระบบจะใช้ตัวนั้น ถ้าไม่มีจะใช้ Sarabun ที่โหลดจากเว็บ (หน้าตาใกล้เคียงกัน ต้องต่ออินเทอร์เน็ตครั้งแรก) ระบบขยายขนาดตัวอักษรให้อัตโนมัติเพราะฟอนต์ราชการมีขนาดเล็กกว่า</p>'+
@@ -1431,7 +1764,7 @@ function openSettings(){
      '<h4>ตำแหน่งลายเซ็นใน PDF</h4><div class="seg" id="segSig"><button type="button" data-v="before">ก่อนภาพประกอบ</button><button type="button" data-v="after">ท้ายเอกสาร</button></div>'+
      '<h4>จำนวนภาพต่อแถวใน PDF</h4><div class="seg" id="segCol"><button type="button" data-v="1">1 ภาพ</button><button type="button" data-v="2">2 ภาพ</button><button type="button" data-v="3">3 ภาพ</button></div>'+
      '<h4>เกี่ยวกับแอป</h4><button class="btn line block sy-set" id="setAbout" type="button">'+ico('info')+'<span>Daily Report '+verTxt()+'</span><span class="upd-dot" data-upd-dot hidden>มีอัปเดต</span></button>';
-    $('setAcct').onclick=openAccount; Sync.paintBadges();
+    $('setAcct').onclick=openAccount; Sync.paintBadges(); $('setWidget').onclick=openWidgetSettings;
     $('setAbout').onclick=openAbout; Upd.paint();
     mb.querySelectorAll('input[data-k]').forEach(i=>i.onchange=()=>{pf.sections[i.dataset.k]=i.checked;save();renderForm()});
     const seg=(id,get,set)=>{const w=$(id);const m=()=>w.querySelectorAll('button').forEach(b=>b.classList.toggle('on',String(get())===b.dataset.v));m();w.querySelectorAll('button').forEach(b=>b.onclick=()=>{set(b.dataset.v);save();m()})};
@@ -1573,7 +1906,7 @@ function openReports(){
         const j=cleanData(JSON.parse(await f.text())), src=j.app||j;
         if(!src.reports||!src.projects) throw new Error('bad');
         if(!confirm('นำเข้า '+Object.keys(src.reports).length+' รายงาน? (รายงานที่ id ซ้ำกันจะถูกแทนที่ ข้อมูลอื่นยังอยู่)')) return;
-        Object.assign(app.projects,src.projects); Object.assign(app.reports,src.reports); if(src.weather&&typeof src.weather==='object'){if(!app.weather)app.weather={};Object.keys(src.weather).forEach(k=>{if(!BADK.has(k)&&!app.weather[k])app.weather[k]=src.weather[k]})} if(src.disasters&&typeof src.disasters==='object'){if(!app.disasters)app.disasters={};Object.keys(src.disasters).forEach(k=>{if(!BADK.has(k)&&!app.disasters[k])app.disasters[k]=src.disasters[k]})} migrateSigners(); wxApplyAll(); dzApplyAll();
+        Object.assign(app.projects,src.projects); Object.assign(app.reports,src.reports); if(src.weather&&typeof src.weather==='object'){if(!app.weather)app.weather={};Object.keys(src.weather).forEach(k=>{if(!BADK.has(k)&&!app.weather[k])app.weather[k]=src.weather[k]})} if(src.disasters&&typeof src.disasters==='object'){if(!app.disasters)app.disasters={};Object.keys(src.disasters).forEach(k=>{if(!BADK.has(k)&&!app.disasters[k])app.disasters[k]=src.disasters[k]})} ['wxAuto','rainLog'].forEach(c=>{if(src[c]&&typeof src[c]==='object'){if(!app[c])app[c]={};Object.keys(src[c]).forEach(k=>{if(!BADK.has(k)&&!app[c][k])app[c][k]=src[c][k]})}}); migrateSigners(); wxApplyAll(); dzApplyAll(); wxaApplyAll();
         if(src.profile&&!PF().org&&!PF().logo){app.profile={...defaultProfile(),...src.profile,sections:{...defaultProfile().sections,...(src.profile.sections||{})}}}
         if(!app.reports[app.cur]) app.cur=Object.keys(app.reports)[0];
         save();closeModal();renderForm();toast('นำเข้าข้อมูลแล้ว');
@@ -3101,11 +3434,13 @@ function renderHome(){
       '<b class="hs-num">'+(a==null?'—':fmtN(a,2)+'%')+'</b>'+
       '<div class="hs-bar"><i style="width:'+Math.min(100,a||0)+'%"></i>'+(pl!=null?'<u style="left:calc('+Math.min(100,pl)+'% - 1px)"></u>':'')+'</div>'+
       '<div class="hs-stats"><div><small>แผนงานสะสม</small><b>'+(pl==null?'—':fmtN(pl,2)+'%')+'</b></div><div><small>ผลต่าง</small><b'+(d==null?'':' style="color:'+(d>=0?'var(--done)':'var(--warn)')+'"')+'>'+(d==null?'—':(d>=0?'+':'')+fmtN(d,2)+'%')+'</b></div><div><small>ระยะเวลาสัญญา</small><b>'+esc(dayTxt)+'</b>'+(dayRem?'<small>'+esc(dayRem)+'</small>':'')+'</div></div></div>'+
+    rcHomeHTML()+
     '<div class="tiles">'+cards.map(c=>'<button type="button" class="tile"><div class="tile-top"><span class="hc-i">'+ico(c.i)+'</span><span class="ar">'+ico('arrowur')+'</span></div><div><b>'+esc(c.t)+'</b><small>'+esc(c.s)+'</small></div></button>').join('')+'</div>'+
     '<div class="hhist-wrap"><div class="hhist-h"><h2>ประวัติรายงาน</h2><button type="button" id="h-all">ดูทั้งหมด</button></div><div class="hhist" id="hhist">'+histHTML()+'</div></div>'+
     '<button type="button" class="h-ver" id="h-ver">Daily Report '+esc(verTxt())+' · '+esc(PLAT_TH[APP_PLATFORM])+'<span class="upd-dot" data-upd-dot hidden>มีอัปเดต</span></button>'+
    '</div>';
   h.querySelectorAll('.tile').forEach((c,i)=>c.onclick=cards[i].f);
+  { const rc=$('rcHome'); if(rc){ rcBind(rc); if(rcFlash&&rcFlash.until>Date.now()) setTimeout(()=>{if(curView==='home'&&rcFlash&&rcFlash.until<=Date.now()+50)renderHome()},Math.max(0,rcFlash.until-Date.now()+60)); } }
   $('h-acct').onclick=openAccount; Sync.paintBadges();
   $('h-ver').onclick=openAbout; {const u=$('h-upd');if(u)u.onclick=openAbout} Upd.paint();
   $('h-menu').onclick=openSettings; $('h-date').onclick=()=>openCalendar(); $('h-all').onclick=openReports;
@@ -3395,6 +3730,8 @@ const Sync=(()=>{
     for(const id of Object.keys(app.reports)) m.set('r_'+id,app.reports[id]);
     for(const id of Object.keys(app.weather||{})) m.set('w_'+id,app.weather[id]);
     for(const id of Object.keys(app.disasters||{})) m.set('d_'+id,app.disasters[id]);
+    for(const id of Object.keys(app.wxAuto||{})) m.set('a_'+id,app.wxAuto[id]);
+    for(const id of Object.keys(app.rainLog||{})) m.set('k_'+id,app.rainLog[id]);
     return m;
   }
   function isPristine(){
@@ -3406,8 +3743,8 @@ const Sync=(()=>{
   }
   function applyRec(key,obj){
     if(key==='pf'){if(obj){const ui=PF().uiMode;app.profile=normProfile(obj,ui)}return}
-    if(!app.weather) app.weather={}; if(!app.disasters) app.disasters={};
-    const coll=key.startsWith('p_')?app.projects:key.startsWith('r_')?app.reports:key.startsWith('w_')?app.weather:key.startsWith('d_')?app.disasters:null; if(!coll) return;
+    if(!app.weather) app.weather={}; if(!app.disasters) app.disasters={}; if(!app.wxAuto) app.wxAuto={}; if(!app.rainLog) app.rainLog={};
+    const coll=key.startsWith('p_')?app.projects:key.startsWith('r_')?app.reports:key.startsWith('w_')?app.weather:key.startsWith('d_')?app.disasters:key.startsWith('a_')?app.wxAuto:key.startsWith('k_')?app.rainLog:null; if(!coll) return;
     const id=key.slice(2); if(BADK.has(id)) return;
     if(!obj){delete coll[id];return}
     if(key.startsWith('r_')){if(!obj.projectId||typeof obj.date!=='string') return; obj.id=id}
@@ -3419,7 +3756,7 @@ const Sync=(()=>{
       if(!app.projects[r.projectId]){const p=newProject();p.id=r.projectId;app.projects[p.id]=p}
     });
     Object.values(app.projects).forEach(p=>{if(p.extra==null)p.extra=''});
-    migrateSigners(); wxApplyAll(); dzApplyAll();
+    migrateSigners(); wxApplyAll(); dzApplyAll(); try{wxaApplyAll()}catch(e){}
     if(!Object.keys(app.reports).length){const pid=Object.keys(app.projects)[0]||(()=>{const p=newProject();app.projects[p.id]=p;return p.id})();const n=makeReport(pid,todayS(),null);app.reports[n.id]=n}
     if(!app.reports[app.cur]) app.cur=Object.values(app.reports).sort((a,b)=>b.date.localeCompare(a.date))[0].id;
   }
@@ -3476,7 +3813,7 @@ const Sync=(()=>{
         return {key:(f.key&&f.key.stringValue)||'',j:(f.j&&f.j.stringValue)||'',del:!!(f.del&&f.del.booleanValue),u,ms:Date.parse(u)||0}}).filter(x=>x.key);
       let maxMs=Date.parse(meta.cur)||0;
       if(fresh&&isPristine()&&rows.some(x=>x.key.startsWith('r_')&&!x.del)){
-        app.projects={};app.reports={};app.weather={};app.disasters={};dirty.clear();loc=new Map();
+        app.projects={};app.reports={};app.weather={};app.disasters={};app.wxAuto={};app.rainLog={};dirty.clear();loc=new Map();
       }
       if(fresh){rows.forEach(x=>{if(dirty.has(x.key)&&!meta.r[x.key])meta.r[x.key]={h:'',d:0}})}  // เครื่องใหม่: ถ้าชนกัน ให้ข้อมูลบนเซิร์ฟเวอร์ชนะ
       const changed=[];
@@ -3515,6 +3852,7 @@ const Sync=(()=>{
       if(needImg.size){const iw=imgWrites(needImg);const left={};iw.forEach(x=>{left[x.h]=(left[x.h]||0)+1;x.done=()=>{if(--left[x.h]===0)meta.up[x.h]=1}});await commit(iw);await saveMeta()}
       if(recW.length) await commit(recW);
       meta.last=Date.now(); await saveMeta(); errShown=false;
+      setTimeout(()=>{try{WxAuto.run(false)}catch(e){}},300);
       set('ok','ซิงค์แล้ว '+hhmm()+(recW.length||changed.length?' · ส่ง '+recW.length+' · รับ '+changed.length:''));
     }catch(e){
       (e&&e.code==='NET'?console.warn:console.error)(e); const m=thMsg(e);
@@ -3718,6 +4056,10 @@ async function init(){
   askPersist();
   Sync.start();
   Upd.auto();
+  if(!app.wxAuto) app.wxAuto={}; if(!app.rainLog) app.rainLog={};
+  try{RcNative.init()}catch(e){}
+  setTimeout(()=>{try{WxAuto.run(false)}catch(e){}},2500);
+  window.addEventListener('online',()=>{try{WxAuto.run(false)}catch(e){}});
   const n=Object.keys(app.reports).length, lb=PF().lastBackup, days=lb?dayDiff(lb,todayS()):null;
   if(((!lb&&n>=3)||(lb&&days>=7))&&!Sync.user) setTimeout(()=>toast('ยังไม่ได้สำรองข้อมูล'+(lb?' มา '+days+' วัน':'')+' — กด “รายงาน” แล้วส่งออกไฟล์ .json ไว้'),1500);
 }

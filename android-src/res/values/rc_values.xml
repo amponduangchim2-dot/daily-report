@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="rc_radius">24dp</dimen>
+    <dimen name="rc_btn_radius">16dp</dimen>
+    <string name="rc_desc_24">Rain Check 2×4 — ถามว่าฝนตกไหม พร้อมสตรีกและเลเวล</string>
+    <string name="rc_desc_22">Rain Check 2×2 — ปุ่มเรียงแนวตั้ง กินที่น้อย</string>
+    <string name="rc_desc_14">Rain Check 1×4 — แถบเดียวเต็มความกว้าง</string>
+</resources>
