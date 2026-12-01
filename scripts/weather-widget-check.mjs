@@ -60,6 +60,20 @@ for (const [w, h] of [[390, 844], [360, 640], [1366, 850]]) {
   await page.waitForTimeout(400);
   const wx = await page.evaluate(() => ({ auto: !!R().wxAuto, w: R().weather, txt: (document.querySelector('.wxa small') || {}).textContent || '' }));
   ok(`ติ๊กใช้ข้อมูลอัตโนมัติ → เติมช่องสภาพอากาศ ${w}px`, wx.auto && wx.w.sel.includes('rain') && wx.w.slots.includes('p'), JSON.stringify(wx.w));
+  // v1.3.5: แหล่ง Rain Check อย่างเดียว · ช่วงเวลา · สรุปตามเวลาที่ตั้ง (ไม่ผสมกับข้อมูลเว็บ)
+  const fld = await page.evaluate(() => {
+    const r = R(), ak = areaKey(PR()), base = new Date(todayS() + 'T00:00:00').getTime();
+    app.rainLog = {}; app.rainLog.f1 = { id: 'f1', t: base + 10 * 3600000 + 900000, v: 'heavy', d: todayS(), a: ak, dev: 'A' };
+    const cfg = wcfg(); cfg.from = 6; cfg.to = 18; cfg.sumAt = 23; r.wxAuto = 'field'; r.weather = { sel: [], slots: [], intensity: '', other: '', impact: '' };
+    const pend = !wxaApply(r) && wxaPending(r) && new Date().getHours() < 23;
+    cfg.sumAt = 0; wxaApply(r); const w1 = JSON.parse(JSON.stringify(r.weather));
+    cfg.from = 12; wxaApplyAll(); const w2 = JSON.parse(JSON.stringify(r.weather));
+    cfg.from = 6; cfg.sumAt = 17; r.wxAuto = 'web'; wxaApply(r); save(); rerender('weather');
+    return { pend, w1, w2 };
+  });
+  ok(`Rain Check อย่างเดียว: ก่อนเวลาสรุปยังไม่ลงรายงาน ${w}px`, fld.pend);
+  ok(`Rain Check อย่างเดียว: ไม่ผสมข้อมูลเว็บ ${w}px`, fld.w1.sel.includes('rain') && fld.w1.slots.join() === 'a' && fld.w1.intensity === 'ตกหนัก', JSON.stringify(fld.w1));
+  ok(`ช่วงเวลารายงาน 12:00– ตัดคำตอบ 10:15 ออก ${w}px`, !fld.w2.sel.includes('rain') && fld.w2.slots.length === 0 && fld.w2.other === 'ไม่มีรายงานฝนจากหน้างาน', JSON.stringify(fld.w2));
   await page.evaluate(() => { const e = document.querySelector('#sec-weather'); if (e) e.scrollIntoView({ block: 'start' }) });
   await page.waitForTimeout(300);
   await page.screenshot({ path: `${OUT}/weather-${w}.png` });

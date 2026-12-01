@@ -616,8 +616,8 @@ body.printing .sheets>:last-child{page-break-after:auto;break-after:auto}
 .pg,.cpg,.measure,.cmeasure,.sheets{--ink:#16191a;--muted:#6b7478;--faint:#8a9397;--line:#e4e7e8;--line2:#cfd5d7;--bg:#f6f7f7;--card:#fff;--surface:#fff;--surface2:#fafbfb;--accent:#0e5a6b;--accent-soft:#e8f1f3;--accent-line:#a9cbd3;--done:#1f8a4c;--done-soft:#e5f4ea;--warn:#b8641c;--warn-soft:#fbeede;--fast:#2b6cb0;--fast-soft:#e6eefa;--danger:#b3261e;color:#16191a}
 
 /* ---------- สภาพอากาศส่วนกลาง ---------- */
-.wxa{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;margin:0 0 12px;border:1px solid var(--line2);border-radius:14px;font-size:var(--fs-1);line-height:1.5;cursor:pointer}
-.wxa.on{border-color:var(--accent);background:var(--accent-soft)}.wxa input{margin-top:3px;width:18px;height:18px;flex:none;accent-color:var(--accent)}.wxa small{color:var(--muted)}
+.wxa{display:flex;flex-direction:column;gap:8px;padding:10px 12px;margin:0 0 12px;border:1px solid var(--line2);border-radius:14px;font-size:var(--fs-1);line-height:1.5}.wxa-l{display:flex;gap:10px;align-items:flex-start;cursor:pointer}.wxa-src{margin:0}.wxa-src button{flex:1}
+.wxa.on{border-color:var(--accent);background:var(--accent-soft)}.wxa-l input{margin-top:3px;width:18px;height:18px;flex:none;accent-color:var(--accent)}.wxa small{color:var(--muted)}
 .wgrid.wlock .wopt[disabled],.sub .chip[disabled]{cursor:default;opacity:.85}.wgrid.wlock .wopt:not(.on)[disabled]{opacity:.45}
 .rchome{margin:0 0 16px}.rcw{box-sizing:border-box;border-radius:24px;display:flex;font-family:inherit}.rcw .ico,.rcw svg{width:22px;height:22px}
 .rcw.s24{flex-direction:column;gap:10px;padding:14px 16px;min-height:196px;max-width:520px}.rcw.s22{flex-direction:column;gap:8px;padding:12px;width:186px;height:186px}.rcw.s14{align-items:center;gap:10px;padding:10px 12px;min-height:84px;max-width:520px}
@@ -903,7 +903,7 @@ function makeReport(pid,date,prev){
     progress:{status:'',plan:prev?prev.progress.plan:'',actual:prev?prev.progress.actual:'',note:''},
     inspect:'',issues:'',nextplan:'',photos:[],boqProg:Object.assign({},(prev&&prev.boqProg)||{}),
     sigImg:{client:[],contractor:[]}};
-  try{if(app&&app.profile&&app.profile.widget&&app.profile.widget.autoDefault){r.wxAuto=true;wxaApply(r)}}catch(e){}
+  try{if(app&&app.profile&&app.profile.widget&&app.profile.widget.autoDefault){r.wxAuto=app.profile.widget.src==='field'?'field':'web';wxaApply(r)}}catch(e){}
   return r;
 }
 const SIGN_MAX=3, SG_ROLES=['client','contractor'];
@@ -1179,7 +1179,8 @@ REND.weather=b=>{
     const r=R(), pr=PR();
     if(!r.wxOwn&&wxPull(r)) save();
     if(r.wxAuto&&wxaApply(r)) save();
-    const w=r.weather, k=wxKey(r), s=k?app.weather[k]:null, area=areaLabel(pr), ak=areaKey(pr), dv=ak?wxaDerive(ak,r.date):null, lock=!!r.wxAuto;
+    const w=r.weather, k=wxKey(r), s=k?app.weather[k]:null, area=areaLabel(pr), ak=areaKey(pr), mode=wxaMode(r), dv=ak?wxaDerive(ak,r.date,mode||wcfg().src):null, lock=!!mode, pend=wxaPending(r);
+    const RAINK=['rain','storm'], locked=k2=>mode==='web'?k2!=='other':mode==='field'?RAINK.includes(k2):false, lockRain=!!mode;
     let h='';
     if(!area){
       h+='<div class="wxs">'+ico('pin')+'<span>ระบุ <b>หมู่ที่</b> และ <b>ตำบล</b> ในหัวข้อ “โครงการ” เพื่อใช้สภาพอากาศร่วมกับโครงการอื่นในหมู่เดียวกัน — บันทึกครั้งเดียวใช้ได้ทุกโครงการ</span></div>';
@@ -1194,13 +1195,17 @@ REND.weather=b=>{
       if(s&&!wxEmpty(s)&&!wxSame(w,s)) h+='<div class="wxs warn">'+ico('alert')+'<span>ข้อมูลในรายงานนี้ต่างจากส่วนกลางของ '+esc(area)+'</span><button type="button" class="btn line sm" id="wxUse">ใช้ของส่วนกลาง</button><button type="button" class="btn ghost sm" id="wxMine">ใช้ของรายงานนี้</button></div>';
     }
     { const ll=ak?areaLL(ak):null, nAns=ak?rcAnswers(ak,r.date).length:0;
-      const info=!ak?'ต้องระบุหมู่ / ตำบลของโครงการก่อน':dv?esc(dv.txt)+'<br>แหล่ง: '+esc(dv.src.join(' + '))+(dv.fin?'':' · ข้อมูลชั่วคราว อัปเดตเมื่อซิงค์'):(!ll&&!nAns?'ยังไม่มีพิกัดของ '+esc(area)+' — กด “ใช้ตำแหน่งปัจจุบัน” ในหัวข้อโครงการ หรือกดตอบ Rain Check ที่หน้าแรก':'ยังไม่มีข้อมูลของวันนี้ — แอปจะดึงให้เมื่อซิงค์ / มีอินเทอร์เน็ต');
-      h+='<label class="chk wxa'+(lock?' on':'')+'"><input type="checkbox" id="wxAutoChk"'+(lock?' checked':'')+(ak?'':' disabled')+'><span><b>ใช้บันทึกสภาพอากาศรายวันอัตโนมัติ</b><br><small>'+info+'</small></span></label>'; }
-    h+='<div class="wgrid'+(lock?' wlock':'')+'">'+WEATHER.map(o=>'<button type="button" class="wopt'+(w.sel.includes(o.k)?' on':'')+'" data-k="'+o.k+'"'+(lock&&o.k!=='other'?' disabled':'')+'>'+ico(o.i)+'<span>'+o.n+'</span></button>').join('')+'</div>';
+      const cfg=wcfg(), md=mode||cfg.src, win=pad2(cfg.from)+':00–'+pad2(cfg.to)+':00 น.';
+      const info=!ak?'ต้องระบุหมู่ / ตำบลของโครงการก่อน'
+        :md==='field'?(pend?'จะสรุปคำตอบ Rain Check ลงรายงานเวลา '+pad2(cfg.sumAt)+':00 น.'+(dv?'<br>ตอนนี้: '+esc(dv.txt)+' · '+esc(dv.src.join(' + ')):'<br>ยังไม่มีคำตอบในช่วง '+win):dv?esc(dv.txt)+'<br>แหล่ง: '+esc(dv.src.join(' + '))+' · ช่วง '+win:'ไม่มีคำตอบ Rain Check ในช่วง '+win)
+        :dv?esc(dv.txt)+'<br>แหล่ง: '+esc(dv.src.join(' + '))+' · ช่วง '+win+(dv.fin?'':' · ข้อมูลชั่วคราว อัปเดตเมื่อซิงค์'):(!ll?'ยังไม่มีพิกัดของ '+esc(area)+' — กด “ใช้ตำแหน่งปัจจุบัน” ในหัวข้อโครงการ':'ยังไม่มีข้อมูลของวันนี้ — แอปจะดึงให้เมื่อซิงค์ / มีอินเทอร์เน็ต');
+      h+='<div class="wxa'+(lock?' on':'')+'"><label class="wxa-l"><input type="checkbox" id="wxAutoChk"'+(lock?' checked':'')+(ak?'':' disabled')+'><span><b>ใช้บันทึกสภาพอากาศรายวันอัตโนมัติ</b><br><small>'+info+'</small></span></label>'+
+         (lock?'<div class="seg wxa-src" id="wxaSrc"><button type="button" data-v="field"'+(mode==='field'?' class="on"':'')+'>Rain Check (หน้างาน)</button><button type="button" data-v="web"'+(mode==='web'?' class="on"':'')+'>ข้อมูลจากเว็บ</button></div>'+(mode==='field'?'<small class="muted">Rain Check ตอบเฉพาะเรื่องฝน — สภาพท้องฟ้า ลม หมอก ความร้อน เลือกเองได้</small>':''):'')+'</div>'; }
+    h+='<div class="wgrid'+(lock?' wlock':'')+'">'+WEATHER.map(o=>'<button type="button" class="wopt'+(w.sel.includes(o.k)?' on':'')+'" data-k="'+o.k+'"'+(locked(o.k)?' disabled':'')+'>'+ico(o.i)+'<span>'+o.n+'</span></button>').join('')+'</div>';
     if(w.sel.includes('rain')){
       h+='<div class="sub"><div class="sl-t">'+ico('rain')+'ช่วงเวลาที่ฝนตก (เลือกได้หลายช่วง)</div><div class="chips">'+
-        SLOTS.map(s=>'<button type="button" class="chip'+(w.slots.includes(s.k)?' on':'')+'" data-s="'+s.k+'"'+(lock?' disabled':'')+'>'+s.n+' <small>'+s.t+'</small></button>').join('')+'</div>'+
-        '<div class="sl-t">ปริมาณฝน</div><div class="chips">'+INTENS.map((x,i)=>'<button type="button" class="chip'+(w.intensity===x?' on':'')+'" data-i="'+i+'"'+(lock?' disabled':'')+'>'+x+'</button>').join('')+'</div></div>';
+        SLOTS.map(s=>'<button type="button" class="chip'+(w.slots.includes(s.k)?' on':'')+'" data-s="'+s.k+'"'+(lockRain?' disabled':'')+'>'+s.n+' <small>'+s.t+'</small></button>').join('')+'</div>'+
+        '<div class="sl-t">ปริมาณฝน</div><div class="chips">'+INTENS.map((x,i)=>'<button type="button" class="chip'+(w.intensity===x?' on':'')+'" data-i="'+i+'"'+(lockRain?' disabled':'')+'>'+x+'</button>').join('')+'</div></div>';
     }
     if(w.sel.includes('other')) h+='<label class="fl"><span>สภาพอากาศอื่น ๆ (ระบุ)</span><input data-b="other" placeholder="ระบุ"></label>';
     h+='<label class="fl" style="margin-top:10px"><span>ผลกระทบต่อการทำงาน (ถ้ามี)</span><input data-b="impact" placeholder="เช่น หยุดงานภายนอกอาคาร 2 ชม."></label>';
@@ -1208,13 +1213,14 @@ REND.weather=b=>{
     const share=()=>{if(wxKey(r))wxPush(r)};
     const done=()=>{share();save();draw()};
     bind(b,w,share);
-    b.querySelectorAll('.wopt').forEach(x=>x.onclick=()=>{if(lock&&x.dataset.k!=='other')return;toggleIn(w.sel,x.dataset.k);done()});
+    b.querySelectorAll('.wopt').forEach(x=>x.onclick=()=>{if(locked(x.dataset.k))return;toggleIn(w.sel,x.dataset.k);if(mode==='field'){wxaApply(r)}done()});
     { const c=b.querySelector('#wxAutoChk'); if(c) c.onchange=()=>{
         if(c.checked){ if(!wxEmpty(r.weather)&&!confirm('แทนที่สภาพอากาศที่กรอกไว้ ด้วยข้อมูลจากบันทึกอัตโนมัติ?')){c.checked=false;return}
-          r.wxAuto=true; wxaApply(r); save(); draw(); WxAuto.run(false); toast('ใช้บันทึกสภาพอากาศอัตโนมัติแล้ว — ช่อง “ผลกระทบ” ยังพิมพ์เองได้'); }
+          r.wxAuto=wcfg().src; wxaApply(r); save(); draw(); WxAuto.run(false); toast(r.wxAuto==='field'?'ใช้รายงานหน้างาน (Rain Check) — สรุปลงรายงานเวลา '+pad2(wcfg().sumAt)+':00 น.':'ใช้ข้อมูลสภาพอากาศจากเว็บแล้ว — ช่อง “ผลกระทบ” ยังพิมพ์เองได้'); }
         else { delete r.wxAuto; save(); draw(); toast('กลับมากรอกสภาพอากาศเอง (ค่าเดิมยังอยู่ แก้ไขได้)'); } }; }
-    b.querySelectorAll('[data-s]').forEach(x=>x.onclick=()=>{if(lock)return;toggleIn(w.slots,x.dataset.s);done()});
-    b.querySelectorAll('[data-i]').forEach(x=>x.onclick=()=>{if(lock)return;const v=INTENS[+x.dataset.i];w.intensity=w.intensity===v?'':v;done()});
+    { const sg=b.querySelector('#wxaSrc'); if(sg) sg.querySelectorAll('button').forEach(x=>x.onclick=()=>{ if(r.wxAuto===x.dataset.v) return; r.wxAuto=x.dataset.v; if(r.wxAuto==='field'&&wxaPending(r)){ r.weather.sel=(r.weather.sel||[]).filter(k=>!['rain','storm'].includes(k)); r.weather.slots=[]; r.weather.intensity=''; share(); } wxaApply(r); save(); draw(); }); }
+    b.querySelectorAll('[data-s]').forEach(x=>x.onclick=()=>{if(lockRain)return;toggleIn(w.slots,x.dataset.s);done()});
+    b.querySelectorAll('[data-i]').forEach(x=>x.onclick=()=>{if(lockRain)return;const v=INTENS[+x.dataset.i];w.intensity=w.intensity===v?'':v;done()});
     const on=(id,f)=>{const e=b.querySelector('#'+id);if(e)e.onclick=f};
     on('wxOwn',()=>{r.wxOwn=true;save();draw();toast('รายงานนี้บันทึกสภาพอากาศแยก — ไม่กระทบโครงการอื่น')});
     on('wxJoin',()=>{delete r.wxOwn;const k2=wxKey(r),s2=k2&&app.weather[k2];if(s2&&!wxEmpty(s2))r.weather=wxCopy(s2);else wxPush(r);save();draw()});
@@ -1242,7 +1248,9 @@ const RC_SKINS={
 };
 const RC_ICO={sun:'sun',drizzle:'rain',heavy:'storm'};
 Object.assign(P,{flame:'<path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-7 0 2 1 3 2 3 0-3 0-5 1-8z"/>'});
-function wcfg(){const pf=PF();if(!pf.widget||typeof pf.widget!=='object')pf.widget={};const d={skin:'night',size:'24',game:true,autoDefault:false,om:true};Object.keys(d).forEach(k=>{if(pf.widget[k]===undefined)pf.widget[k]=d[k]});if(!RC_SKINS[pf.widget.skin])pf.widget.skin='night';if(!['24','22','14'].includes(String(pf.widget.size)))pf.widget.size='24';return pf.widget}
+function wcfg(){const pf=PF();if(!pf.widget||typeof pf.widget!=='object')pf.widget={};const d={skin:'night',size:'24',game:true,autoDefault:false,om:true,src:'web',from:6,to:18,sumAt:17};Object.keys(d).forEach(k=>{if(pf.widget[k]===undefined)pf.widget[k]=d[k]});if(!RC_SKINS[pf.widget.skin])pf.widget.skin='night';if(!['24','22','14'].includes(String(pf.widget.size)))pf.widget.size='24';if(!['web','field'].includes(pf.widget.src))pf.widget.src='web';const h=(v,lo,hi,df)=>{v=parseInt(v,10);return v>=lo&&v<=hi?v:df};pf.widget.from=h(pf.widget.from,0,23,6);pf.widget.to=h(pf.widget.to,1,24,18);if(pf.widget.to<=pf.widget.from)pf.widget.to=Math.min(24,pf.widget.from+1);pf.widget.sumAt=h(pf.widget.sumAt,0,23,17);return pf.widget}
+const wxaMode=r=>r&&r.wxAuto?(r.wxAuto==='field'||r.wxAuto==='web'?r.wxAuto:'web'):''; /* v1.3.4 เก็บเป็น true = เว็บ */
+const WXA_SRC={web:'ข้อมูลจากเว็บ (Open-Meteo / กรมอุตุฯ)',field:'รายงานหน้างาน (Rain Check) เท่านั้น'};
 const tmdKeys=()=>{try{const j=JSON.parse(localStorage.getItem('dr-tmd')||'{}');return {uid:String(j.uid||''),ukey:String(j.ukey||'')}}catch(e){return {uid:'',ukey:''}}};
 const setTmdKeys=(uid,ukey)=>{try{localStorage.setItem('dr-tmd',JSON.stringify({uid:String(uid||'').trim(),ukey:String(ukey||'').trim()}))}catch(e){}};
 const mooNum=p=>String((p&&p.moo)||'').replace(/[^\d]/g,'').replace(/^0+(?=\d)/,'');
@@ -1258,15 +1266,21 @@ const slot30=ms=>Math.floor(ms/1800000);
 
 /* ---------- แปลงข้อมูลกลาง + คำตอบหน้างาน → ช่องสภาพอากาศของแอป ---------- */
 function rcAnswers(ak,date){return Object.values(app.rainLog||{}).filter(x=>x&&x.a===ak&&x.d===date&&RC_LBL[x.v]).sort((a,b)=>a.t-b.t)}
-function wxaDerive(ak,date){
-  const rec=(app.wxAuto||{})[date+'|'+ak]||null, ans=rcAnswers(ak,date);
-  const om=rec&&rec.om, src=[];
-  const rainH=new Array(24).fill(null), heavyH=new Array(24).fill(false);
-  if(om&&Array.isArray(om.h)){om.h.forEach((v,h)=>{if(v!=null)rainH[h]=v>=0.2});src.push('Open-Meteo')}
-  let fieldN=0;
-  if(ans.length){
-    const base=new Date(date+'T00:00:00').getTime();
-    for(let h=0;h<24;h++){
+function wxaDerive(ak,date,mode){
+  /* mode 'web' = Open-Meteo/TMD อย่างเดียว · 'field' = คำตอบ Rain Check อย่างเดียว — ไม่ผสมกัน */
+  mode=mode==='field'?'field':'web';
+  const cfg=wcfg(), H0=cfg.from, H1=cfg.to, inWin=h=>h>=H0&&h<H1;
+  const rainH=new Array(24).fill(null), heavyH=new Array(24).fill(false), src=[];
+  const rec=(app.wxAuto||{})[date+'|'+ak]||null, om=rec&&rec.om, tmd=rec&&rec.tmd;
+  let total=null, nAns=0;
+  if(mode==='web'){
+    if(om&&Array.isArray(om.h)){om.h.forEach((v,h)=>{if(v!=null&&inWin(h))rainH[h]=v>=0.2});src.push('Open-Meteo')}
+    if(tmd&&tmd.st&&H0===0&&H1===24) src.push('กรมอุตุฯ สถานี'+tmd.st+(tmd.km!=null?' '+tmd.km+' กม.':''));
+    if(tmd&&tmd.rain!=null&&H0===0&&H1===24) total=tmd.rain;  /* TMD = ฝน 24 ชม. ใช้ได้เมื่อเลือกทั้งวันเท่านั้น */
+    else if(om&&Array.isArray(om.h)) total=om.h.reduce((t,v,h)=>t+(inWin(h)&&v?v:0),0);
+  }else{
+    const ans=rcAnswers(ak,date), base=new Date(date+'T00:00:00').getTime();
+    for(let h=H0;h<H1;h++){
       const mid=base+h*3600000+1800000, latest={};
       ans.forEach(a=>{if(a.t<=mid&&a.t+5400000>mid){const who=a.dev||'x';if(!latest[who]||latest[who].t<a.t)latest[who]=a}});
       const vs=Object.values(latest); if(!vs.length) continue;
@@ -1274,41 +1288,49 @@ function wxaDerive(ak,date){
       let best='sun'; ['sun','drizzle','heavy'].forEach(k=>{if(c[k]>=c[best]&&c[k]>0)best=k});
       rainH[h]=best!=='sun'; heavyH[h]=best==='heavy';
     }
-    fieldN=ans.length; src.unshift('รายงานหน้างาน '+fieldN+' ครั้ง');
+    nAns=ans.filter(a=>{const h=new Date(a.t).getHours();return inWin(h)}).length;
+    if(nAns) src.push('รายงานหน้างาน '+nAns+' ครั้ง');
+    else return {sel:[],slots:[],intensity:'',txt:'ยังไม่มีคำตอบ Rain Check ในช่วงเวลารายงาน',src:['รายงานหน้างาน 0 ครั้ง'],mode,field:0,fin:date<todayS(),empty:true};
   }
-  const tmd=rec&&rec.tmd; if(tmd&&tmd.st) src.push('TMD สถานี'+tmd.st+(tmd.km!=null?' '+tmd.km+' กม.':''));
   if(!src.length) return null;
-  const slots=[]; rainH.forEach((v,h)=>{if(v){const s=hourSlot(h);if(!slots.includes(s))slots.push(s)}});
-  const order=SLOTS.map(s=>s.k); slots.sort((a,b)=>order.indexOf(a)-order.indexOf(b));
-  const rain=slots.length>0, sel=[];
-  let total=null;
-  if(tmd&&tmd.rain!=null) total=tmd.rain; else if(om&&Array.isArray(om.h)) total=om.h.reduce((s,v)=>s+(v||0),0);
-  let intensity='';
+  const order=SLOTS.map(x=>x.k), slots=[];
+  rainH.forEach((v,h)=>{if(v){const k=hourSlot(h);if(!slots.includes(k))slots.push(k)}});
+  slots.sort((a,b)=>order.indexOf(a)-order.indexOf(b));
+  const rain=slots.length>0, sel=[]; let intensity='';
   if(rain){
-    if(heavyH.some(Boolean)) intensity='ตกหนัก';
-    else if(total!=null&&total>35) intensity='ตกหนัก';
-    else if(total!=null&&total>10) intensity='ตกปานกลาง';
-    else intensity='ตกเล็กน้อย';
+    intensity=heavyH.some(Boolean)?'ตกหนัก':total!=null&&total>35?'ตกหนัก':total!=null&&total>10?'ตกปานกลาง':'ตกเล็กน้อย';
     sel.push('rain');
-    if(om&&Array.isArray(om.code)&&om.code.some((c,h)=>c>=95&&h>=6&&h<=19)) sel.push('storm');
-  }else{
-    const cc=om&&Array.isArray(om.c)?om.c.slice(7,19).filter(v=>v!=null):[];
-    const avg=cc.length?cc.reduce((s,v)=>s+v,0)/cc.length:null;
+    if(mode==='web'&&om&&Array.isArray(om.code)&&om.code.some((c,h)=>c>=95&&inWin(h))) sel.push('storm');
+  }else if(mode==='web'){
+    const cc=om&&Array.isArray(om.c)?om.c.filter((v,h)=>v!=null&&inWin(h)):[];
+    const avg=cc.length?cc.reduce((t,v)=>t+v,0)/cc.length:null;
     sel.push(avg==null||avg<30?'clear':avg<70?'partly':'cloudy');
   }
-  const wmax=om&&Array.isArray(om.w)?Math.max(...om.w.filter(v=>v!=null),0):0; if(wmax>=40) sel.push('wind');
-  const tmax=tmd&&tmd.tmax!=null?tmd.tmax:om&&om.tmax!=null?om.tmax:null; if(tmax!=null&&tmax>=40) sel.push('hot');
-  const half=(a,b)=>{const hs=[];for(let h=a;h<b;h++)if(rainH[h])hs.push(h);if(!hs.length)return rainH.slice(a,b).some(v=>v!=null)?'ไม่มีฝน':'ไม่มีข้อมูล';
-    const segs=[];hs.forEach(h=>{const l=segs[segs.length-1];if(l&&l[1]===h)l[1]=h+1;else segs.push([h,h+1])});
-    return (hs.some(h=>heavyH[h])?'ฝนตกหนัก ':'ฝนตก ')+segs.map(s=>pad2(s[0])+':00–'+pad2(s[1])+':00').join(', ')};
-  const txt='เช้า: '+half(6,12)+' · บ่าย: '+half(12,18)+(total!=null&&rain?' · ฝนรวม '+fmtN(total,1)+' มม.':'');
-  return {sel,slots,intensity,txt,src,field:fieldN,fin:!!(rec&&rec.fin)};
+  if(mode==='web'){
+    const ws=om&&Array.isArray(om.w)?om.w.filter((v,h)=>v!=null&&inWin(h)):[]; if(ws.length&&Math.max(...ws)>=40) sel.push('wind');
+    const tmax=tmd&&tmd.tmax!=null?tmd.tmax:om&&om.tmax!=null?om.tmax:null; if(tmax!=null&&tmax>=40) sel.push('hot');
+  }
+  const seg=(a,b)=>{a=Math.max(a,H0);b=Math.min(b,H1);if(a>=b)return '';const hs=[];for(let h=a;h<b;h++)if(rainH[h])hs.push(h);
+    if(!hs.length)return rainH.slice(a,b).some(v=>v!=null)?'ไม่มีฝน':'ไม่มีข้อมูล';
+    const sg=[];hs.forEach(h=>{const l=sg[sg.length-1];if(l&&l[1]===h)l[1]=h+1;else sg.push([h,h+1])});
+    return (hs.some(h=>heavyH[h])?'ฝนตกหนัก ':'ฝนตก ')+sg.map(x=>pad2(x[0])+':00–'+pad2(x[1])+':00').join(', ')};
+  const m=seg(0,12), af=seg(12,24);
+  const txt=[m&&'เช้า: '+m,af&&'บ่าย: '+af].filter(Boolean).join(' · ')+(mode==='web'&&total!=null&&rain?' · ฝนรวม '+fmtN(total,1)+' มม.':'');
+  return {sel,slots,intensity,txt,src,mode,field:nAns,fin:mode==='web'?!!(rec&&rec.fin):date<todayS()};
 }
-function wxaApply(r){ /* รายงานที่ติ๊กใช้ข้อมูลอัตโนมัติ → เติมช่องสภาพอากาศ (คงช่อง "อื่น ๆ" และ "ผลกระทบ" ที่ผู้ใช้พิมพ์เอง) */
-  if(!r||!r.wxAuto) return false;
+const wxaPending=r=>wxaMode(r)==='field'&&r.date===todayS()&&new Date().getHours()<wcfg().sumAt;
+function wxaApply(r){ /* รายงานที่ติ๊กใช้ข้อมูลอัตโนมัติ → เติมช่องสภาพอากาศตามแหล่งที่เลือก (คงช่อง "อื่น ๆ" / "ผลกระทบ") */
+  const mode=wxaMode(r); if(!mode) return false;
   const ak=areaKey(app.projects[r.projectId]); if(!ak) return false;
-  const d=wxaDerive(ak,r.date); if(!d) return false;
-  const w=r.weather||{}; const nw={sel:d.sel.concat((w.sel||[]).includes('other')?['other']:[]),slots:d.slots,intensity:d.intensity,other:w.other||'',impact:w.impact||''};
+  if(wxaPending(r)) return false;          /* Rain Check: สรุปลงรายงานตามเวลาที่ตั้ง (ค่าเริ่มต้น 17:00) */
+  const d=wxaDerive(ak,r.date,mode); if(!d) return false;
+  const w=r.weather||{}; let sel=d.sel.slice(), other=w.other||'';
+  if(mode==='field'){                      /* หน้างานตอบเฉพาะเรื่องฝน → สภาพท้องฟ้า ลม หมอก ร้อน ให้ผู้ใช้เลือกเองได้ */
+    const keep=(w.sel||[]).filter(k=>['partly','cloudy','wind','fog','hot','other'].includes(k)||(k==='clear'&&!sel.includes('rain')));
+    sel=[...new Set(sel.concat(keep))];
+    if(!sel.length){sel=['other'];if(!other||/^ไม่มี(ฝนตก|รายงานฝน)/.test(other))other=d.empty?'ไม่มีรายงานฝนจากหน้างาน':'ไม่มีฝนตก (รายงานหน้างาน)'}
+  }else if((w.sel||[]).includes('other')) sel.push('other');
+  const nw={sel,slots:d.slots,intensity:d.intensity,other,impact:w.impact||''};
   if(wxSame(w,nw)) return false;
   r.weather=nw; if(wxKey(r)) wxPush(r); return true;
 }
@@ -1465,6 +1487,8 @@ function rcBind(root){root.querySelectorAll('[data-rc]').forEach(b=>b.onclick=()
 function openWidgetSettings(){
   openModal('ตั้งค่าวิดเจ็ต Rain Check',mb=>{
     const cfg=wcfg(), k=tmdKeys();
+    const hrs=(a,b,v)=>{let o='';for(let h=a;h<=b;h++)o+='<option value="'+h+'"'+(h===v?' selected':'')+'>'+pad2(h)+':00 น.</option>';return o};
+    const reapply=()=>{save();wxaApplyAll();save();rerender('weather')};
     const draw=()=>{
       const st=rcStats(), loc=areaLabel(PR());
       mb.innerHTML=
@@ -1472,17 +1496,26 @@ function openWidgetSettings(){
        '<h4>ขนาดการ์ดในหน้าแรก (แถว × ช่อง)</h4><div class="seg" id="rcSize"><button type="button" data-v="24">2×4</button><button type="button" data-v="22">2×2</button><button type="button" data-v="14">1×4</button></div>'+
        '<div class="rcprev"><div>'+rcCardHTML('24',cfg.skin,{st,loc})+'</div><div class="rcprev2"><div>'+rcCardHTML('22',cfg.skin,{st,loc})+'</div><div>'+rcCardHTML('14',cfg.skin,{st,loc})+'</div></div></div>'+
        (APP_PLATFORM==='android'?'<p class="sm-note">วิดเจ็ตบนหน้าจอหลัก: กดค้างที่พื้นที่ว่าง → วิดเจ็ต → Daily Report แล้วเลือกขนาด 2×4 / 2×2 / 1×4 · สกินที่เลือกที่นี่ใช้กับวิดเจ็ตทุกอัน</p>':'<p class="sm-note">วิดเจ็ตบนหน้าจอหลักมีในแอป Android · เวอร์ชันนี้ใช้การ์ดในหน้าแรกแทน</p>')+
+       '<h4>บันทึกสภาพอากาศอัตโนมัติ</h4>'+
+       '<div class="sl-t">แหล่งข้อมูลเริ่มต้น (ใช้แหล่งเดียว ไม่ผสมกัน)</div><div class="seg" id="rcSrc"><button type="button" data-v="field">Rain Check (หน้างาน)</button><button type="button" data-v="web">ข้อมูลจากเว็บ</button></div>'+
+       '<div class="g2" style="margin-top:10px"><label class="fl"><span>ช่วงเวลารายงาน ตั้งแต่</span><select class="inp" id="rcFrom">'+hrs(0,23,cfg.from)+'</select></label><label class="fl"><span>ถึง</span><select class="inp" id="rcTo">'+hrs(1,24,cfg.to)+'</select></label></div>'+
+       '<label class="fl"><span>เวลาสรุป Rain Check ลงรายงานประจำวัน</span><select class="inp" id="rcSum">'+hrs(0,23,cfg.sumAt)+'</select></label>'+
+       '<p class="sm-note" style="margin-top:-4px">ใช้เฉพาะข้อมูลในช่วงเวลารายงาน · Rain Check จะลงรายงานเมื่อถึงเวลาสรุป (ถ้าแอปปิดอยู่ จะลงตอนเปิดแอปครั้งถัดไป)</p>'+
        '<h4>การทำงาน</h4>'+
        '<label class="sw"><span class="ic">'+ico('chart')+'</span><span class="tx">ระบบเกม (XP · สตรีก · คอมโบ)</span><input type="checkbox" id="rcGame"'+(cfg.game!==false?' checked':'')+'><span class="tg"></span></label>'+
-       '<label class="sw"><span class="ic">'+ico('cloud')+'</span><span class="tx">รายงานใหม่ ติ๊ก “ใช้บันทึกสภาพอากาศอัตโนมัติ” ให้เลย</span><input type="checkbox" id="rcAutoDef"'+(cfg.autoDefault?' checked':'')+'><span class="tg"></span></label>'+
+       '<label class="sw"><span class="ic">'+ico('cloud')+'</span><span class="tx">รายงานใหม่ ติ๊ก “ใช้บันทึกสภาพอากาศอัตโนมัติ” ให้เลย (ใช้แหล่งข้อมูลเริ่มต้น)</span><input type="checkbox" id="rcAutoDef"'+(cfg.autoDefault?' checked':'')+'><span class="tg"></span></label>'+
        '<label class="sw"><span class="ic">'+ico('cloudsun')+'</span><span class="tx">ดึงพยากรณ์จาก Open-Meteo<br><small class="muted">ฟรีสำหรับใช้งานไม่เชิงพาณิชย์ · ข้อมูลโดย Open-Meteo.com (CC BY 4.0)</small></span><input type="checkbox" id="rcOm"'+(cfg.om!==false?' checked':'')+'><span class="tg"></span></label>'+
        '<h4>กรมอุตุนิยมวิทยา (ไม่บังคับ)</h4><p class="sm-note" style="margin-top:0">ใส่ uid / ukey จาก data.tmd.go.th เพื่อใช้ปริมาณฝนที่วัดจริงจากสถานีใกล้ที่สุด · เก็บไว้ในเครื่องนี้เท่านั้น ไม่ซิงค์</p>'+
-       '<div class="g2"><label class="fl"><span>uid</span><input id="rcUid" autocomplete="off" value="'+esc(k.uid)+'"></label><label class="fl"><span>ukey</span><input id="rcKey" autocomplete="off" type="password" value="'+esc(k.ukey)+'"></label></div>'+
+       '<div class="g2"><label class="fl"><span>uid</span><input class="inp" id="rcUid" autocomplete="off" value="'+esc(k.uid)+'"></label><label class="fl"><span>ukey</span><input class="inp" id="rcKey" autocomplete="off" type="password" value="'+esc(k.ukey)+'"></label></div>'+
        '<div class="acts2"><button type="button" class="btn sm" id="rcRun">'+ico('refresh')+'ดึงข้อมูลสภาพอากาศตอนนี้</button></div><p class="sm-note" id="rcRunSt">'+(WxAuto.last?'ดึงล่าสุด '+new Date(WxAuto.last).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})+' น.':'')+(WxAuto.err?' · '+esc(WxAuto.err):'')+'</p>';
       mb.querySelectorAll('[data-sk]').forEach(b=>b.onclick=()=>{cfg.skin=b.dataset.sk;save();draw();if(curView==='home')renderHome();RcNative.push()});
       const sz=$('rcSize'); sz.querySelectorAll('button').forEach(b=>{b.classList.toggle('on',String(cfg.size)===b.dataset.v);b.onclick=()=>{cfg.size=b.dataset.v;save();draw();if(curView==='home')renderHome()}});
       $('rcGame').onchange=e=>{cfg.game=e.target.checked;save();draw();if(curView==='home')renderHome();RcNative.push()};
       $('rcAutoDef').onchange=e=>{cfg.autoDefault=e.target.checked;save()};
+      $('rcSrc').querySelectorAll('button').forEach(b=>{b.classList.toggle('on',cfg.src===b.dataset.v);b.onclick=()=>{cfg.src=b.dataset.v;save();draw()}});
+      $('rcFrom').onchange=e=>{cfg.from=+e.target.value;if(cfg.to<=cfg.from)cfg.to=Math.min(24,cfg.from+1);reapply();draw()};
+      $('rcTo').onchange=e=>{cfg.to=+e.target.value;if(cfg.to<=cfg.from)cfg.from=Math.max(0,cfg.to-1);reapply();draw()};
+      $('rcSum').onchange=e=>{cfg.sumAt=+e.target.value;reapply()};
       $('rcOm').onchange=e=>{cfg.om=e.target.checked;save()};
       const keys=()=>setTmdKeys($('rcUid').value,$('rcKey').value); $('rcUid').onchange=keys; $('rcKey').onchange=keys;
       $('rcRun').onclick=async()=>{keys();$('rcRunSt').textContent='กำลังดึงข้อมูล…';await WxAuto.run(true);const n=[...new Set(Object.values(app.projects).map(areaKey).filter(Boolean))].filter(a=>!areaLL(a)).length;
@@ -4058,6 +4091,8 @@ async function init(){
   Upd.auto();
   if(!app.wxAuto) app.wxAuto={}; if(!app.rainLog) app.rainLog={};
   try{RcNative.init()}catch(e){}
+  setInterval(()=>{try{if(wxaApplyAll()){save();rerender('weather');if(curView==='home')renderHome()}}catch(e){}},5*60000);
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){try{if(wxaApplyAll()){save();rerender('weather')}}catch(e){}}});
   setTimeout(()=>{try{WxAuto.run(false)}catch(e){}},2500);
   window.addEventListener('online',()=>{try{WxAuto.run(false)}catch(e){}});
   const n=Object.keys(app.reports).length, lb=PF().lastBackup, days=lb?dayDiff(lb,todayS()):null;

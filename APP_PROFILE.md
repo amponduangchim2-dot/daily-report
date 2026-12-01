@@ -1,6 +1,6 @@
 # APP_PROFILE — Daily Report (บันทึกควบคุมงานประจำวัน)
 
-อัปเดตล่าสุด: 1 ธ.ค. 2569 · เวอร์ชัน 1.3.4 (Bedtime project)
+อัปเดตล่าสุด: 1 ธ.ค. 2569 · เวอร์ชัน 1.3.5 (Bedtime project)
 
 ## ไฟล์และการ build
 - ไฟล์หลัก: `src/daily-report.html` (HTML ไฟล์เดียว)
@@ -16,8 +16,8 @@
   - `weather["วันที่|ตำบล|หมู่"]` สภาพอากาศส่วนกลาง (ไม่มีเลขหมู่ = `"วันที่|ตำบล"`)
   - `wxAuto["วันที่|ตำบล|หมู่"]` ข้อมูลอัตโนมัติ (Open-Meteo รายชั่วโมง + TMD) — v1.3
   - `rainLog[id]` คำตอบ Rain Check `{t,v,d,a,pid,dev,src,lat,lon,acc,noXp}` — v1.3
-  - `reports[id].wxAuto = true` รายงานใช้ข้อมูลอัตโนมัติ — v1.3
-  - `profile.widget` สกิน ขนาดการ์ด ระบบเกม — v1.3
+  - `reports[id].wxAuto = 'web' | 'field'` แหล่งสภาพอากาศอัตโนมัติของรายงาน (ใช้แหล่งเดียว ไม่ผสม · ค่าเก่า `true` = web) — v1.3.5
+  - `profile.widget` สกิน ขนาดการ์ด ระบบเกม · `src` แหล่งเริ่มต้น · `from`/`to` ช่วงเวลารายงาน (ชม.) · `sumAt` เวลาสรุป Rain Check (ค่าเริ่มต้น 6/18/17) — v1.3.5
 - localStorage: `dr-dev` (รหัสเครื่อง), `dr-tmd` (uid/ukey กรมอุตุฯ เก็บในเครื่องเท่านั้น), `dr-upd-*`, `dr-login-asked`
 - ซิงค์ Firestore: `users/{uid}/recs` key `pf`, `p_`, `r_`, `w_`, `d_`, `a_` (wxAuto), `k_` (rainLog) · ภาพ `users/{uid}/imgs`
 - ไฟล์สำรอง `.json` = ทั้ง `app` (ไฟล์เก่าไม่มี wxAuto/rainLog ก็นำเข้าได้)
