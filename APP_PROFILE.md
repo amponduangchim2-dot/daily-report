@@ -1,6 +1,6 @@
 # APP_PROFILE — Daily Report (บันทึกควบคุมงานประจำวัน)
 
-อัปเดตล่าสุด: 1 ธ.ค. 2569 · เวอร์ชัน 1.3.2 (Bedtime project)
+อัปเดตล่าสุด: 1 ธ.ค. 2569 · เวอร์ชัน 1.3.3 (Bedtime project)
 
 ## ไฟล์และการ build
 - ไฟล์หลัก: `src/daily-report.html` (HTML ไฟล์เดียว)

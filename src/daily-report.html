@@ -625,9 +625,9 @@ body.printing .sheets>:last-child{page-break-after:auto;break-after:auto}
 .rccs{display:flex;gap:6px;flex:none}.rcc{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600}.rcc .ico,.rcc svg{width:12px;height:12px}
 .rcq{font-size:18px;line-height:1.2}.s22 .rcq{font-size:16px}.rcg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;flex:1}.rcv{display:flex;flex-direction:column;gap:6px;flex:1}
 .rcb{border:0;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-weight:700;font-family:inherit;cursor:pointer;min-width:0}.rcv .rcb{flex-direction:row;gap:6px;border-radius:12px}.rcb:active{transform:scale(.97)}.rcb[disabled]{opacity:.6}
-.rcdot{width:8px;height:8px;border-radius:50%;background:currentColor;display:inline-block}.s14 .rcb{border-radius:14px}.rcl{width:76px;flex:none;display:flex;flex-direction:column;gap:2px;line-height:1.25}.rcl b{font-size:13px}.rcl small{font-size:11px}.s14 .rcg{gap:6px}
+.rcdot{width:8px;height:8px;border-radius:50%;background:currentColor;display:inline-block}.s14 .rcb{border-radius:14px}.rcl{width:84px;flex:none;display:flex;flex-direction:column;gap:2px;line-height:1.3;min-width:0}.rcl b{font-size:14px;white-space:nowrap}.rcl small{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.s14 .rcg{gap:6px}
 .rcd{border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:rcpop .45s cubic-bezier(.2,1.6,.4,1)}.rcd small{font-size:12px;font-weight:700}.rcn{font-size:26px;line-height:1}.rcd.big{flex:1;border-radius:18px;gap:2px}.rcd.big .rcn{font-size:32px}
-.rcd.row{flex:1;flex-direction:row;gap:10px;height:60px;border-radius:14px;font-size:13px;font-weight:700}.rcd.row .rcn{font-size:20px}.rcd2{flex:1;display:flex;align-items:center;gap:14px}.rcd2 .rcd{width:84px;height:84px;flex:none}.rct{display:flex;flex-direction:column;gap:4px}.rct b{font-size:17px}.rct small{font-size:13px}
+.rcd.row{flex:1;flex-direction:row;justify-content:flex-start;gap:12px;height:60px;padding:0 14px;border-radius:14px;min-width:0;overflow:hidden}.rcok{font-size:20px;line-height:1;flex:none;font-weight:700}.rcdt{display:flex;flex-direction:column;gap:2px;min-width:0;line-height:1.3}.rcdt b{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rcdt small{font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rcd2{flex:1;display:flex;align-items:center;gap:14px}.rcd2 .rcd{width:84px;height:84px;flex:none}.rct{display:flex;flex-direction:column;gap:4px}.rct b{font-size:17px}.rct small{font-size:13px}
 .rcf{display:flex;align-items:center;gap:10px;font-size:12px}.rcbar{flex:1;height:8px;border-radius:999px;overflow:hidden}.rcbar i{display:block;height:100%;border-radius:999px}
 @keyframes rcpop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
 .rcskins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.rcsk{display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:14px;border:2px solid var(--line);background:var(--surface2);color:var(--ink);font:inherit;font-size:12px;font-weight:600;cursor:pointer;text-align:left}.rcsk.on{border-color:var(--accent)}
@@ -1430,7 +1430,7 @@ let rcFlash=null;
 
 /* ---------- การ์ด Rain Check (ใช้ทั้งในแอปและหน้าตั้งค่า) ---------- */
 function rcCardHTML(size,skinK,o){
-  const t=RC_SKINS[skinK]||RC_SKINS.night, cfg=wcfg(), game=o.game!==false&&cfg.game!==false, st=o.st, loc=esc(o.loc||'ยังไม่ระบุหมู่/ตำบล');
+  const t=RC_SKINS[skinK]||RC_SKINS.night, cfg=wcfg(), game=o.game!==false&&cfg.game!==false, st=o.st, loc=esc(o.loc||(size==='14'?'ยังไม่ระบุหมู่':'ยังไม่ระบุหมู่/ตำบล'));
   const ask=st.canAsk&&!o.flash, fl=o.flash, lv=fl?fl.v:(st.last&&st.last.v);
   const btn=(k,h,fs,ic)=>'<button type="button" class="rcb" data-rc="'+k+'" style="height:'+h+'px;background:'+t.b[k][0]+';color:'+t.b[k][1]+';font-size:'+fs+'px">'+(ic?ico(RC_ICO[k]):'<i class="rcdot"></i>')+'<span>'+RC_LBL[k]+'</span></button>';
   const done=()=>{const b=lv?t.b[lv]:[t.chip,t.text];const big=game&&fl&&fl.gain>0?'+'+fl.gain:'OK';const unit=game&&fl&&fl.gain>0?'XP':'บันทึกแล้ว';
@@ -1446,7 +1446,7 @@ function rcCardHTML(size,skinK,o){
   if(size==='14'){
     h='<div class="rcw s14" style="background:'+t.bg+';color:'+t.text+'"><div class="rcl"><b>ฝนตกไหม?</b><small style="color:'+t.sub+'">'+loc+'</small>'+(game?'<small style="color:'+t.flame+'">'+st.streak+' วัน · Lv.'+st.level+'</small>':'')+'</div>';
     if(ask) h+='<div class="rcg">'+btn('sun',60,12,1)+btn('drizzle',60,12,1)+btn('heavy',60,12,1)+'</div>';
-    else{const d=done();h+='<div class="rcd row" style="background:'+d.b[0]+';color:'+d.b[1]+'"><b class="rcn">'+d.big+' '+d.unit+'</b><span>'+d.lab+' · ถามใหม่ '+d.next+'</span></div>'}
+    else{const d=done();h+='<div class="rcd row" style="background:'+d.b[0]+';color:'+d.b[1]+'"><b class="rcok">'+d.big+'</b><div class="rcdt"><b>'+(fl&&fl.edited?'แก้คำตอบแล้ว':'บันทึกแล้ว')+(d.lab?' · '+d.lab:'')+'</b><small>ถามใหม่ '+d.next+' น.</small></div></div>'}
     return h+'</div>';
   }
   h='<div class="rcw s24" style="background:'+t.bg+';color:'+t.text+'"><div class="rch"><span style="color:'+t.sub+'">'+ico('pin')+loc+' · GPS</span><span class="rccs">'+chips+'</span></div>';
