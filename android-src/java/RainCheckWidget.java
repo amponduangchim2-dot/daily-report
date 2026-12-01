@@ -101,9 +101,10 @@ public abstract class RainCheckWidget extends AppWidgetProvider {
     }
 
     private static Sz sizes(Class<?> k) {
-        if (k == RainCheckWidget22.class) return new Sz(12, 11, 15, 13, 11, 26, 12, 11, "ฝนตกไหม?");
-        if (k == RainCheckWidget14.class) return new Sz(11, 11, 15, 13, 11, 18, 13, 11, "ฝนตกไหม?");
-        return new Sz(13, 12, 17, 14, 12, 22, 16, 13, "ตอนนี้ฝนตกไหม?");
+        // ขนาดเดียวกับการ์ด Rain Check ในแอป (px ในแอป = dp/sp ในวิดเจ็ต)
+        if (k == RainCheckWidget22.class) return new Sz(13, 13, 16, 13, 11, 32, 12, 11, "ฝนตกไหม?");
+        if (k == RainCheckWidget14.class) return new Sz(11, 11, 14, 12, 11, 20, 13, 11, "ฝนตกไหม?");
+        return new Sz(13, 12, 18, 14, 12, 26, 17, 13, "ตอนนี้ฝนตกไหม?");
     }
 
     private static void txt(Context c, RemoteViews rv, int id, String text, float sp, int color, boolean bold) {
@@ -122,12 +123,24 @@ public abstract class RainCheckWidget extends AppWidgetProvider {
         boolean game = s.optBoolean("game", true);
 
         rv.setInt(R.id.rc_bg, "setColorFilter", bg);
-        txt(c, rv, R.id.rc_loc, s.optString("loc", "Daily Report"), z.loc, sub, false);
+        int chip = col(s, "chip", "#2A2D33");
+        String loc = s.optString("loc", "Daily Report");
+        int streak = s.optInt("streak", 0), level = s.optInt("level", 1);
+        txt(c, rv, R.id.rc_loc, k == RainCheckWidget24.class ? loc + " · GPS" : loc, z.loc, sub, false);
         txt(c, rv, R.id.rc_q, z.question, z.q, tx, true);
-        txt(c, rv, R.id.rc_streak, s.optInt("streak", 0) + " วัน", z.chip, flame, true);
-        txt(c, rv, R.id.rc_level, "Lv." + s.optInt("level", 1), z.chip, accent, true);
+        if (k == RainCheckWidget24.class) {           // ป้ายมน 2 อัน เหมือนในแอป
+            try {
+                rv.setImageViewBitmap(R.id.rc_streak, RainCheckText.pill(c, streak + " วัน", z.chip, flame, chip));
+                rv.setImageViewBitmap(R.id.rc_level, RainCheckText.pill(c, "Lv." + level, z.chip, accent, chip));
+            } catch (Exception ignored) {
+            }
+            rv.setViewVisibility(R.id.rc_level, game ? View.VISIBLE : View.GONE);
+        } else if (k == RainCheckWidget22.class) {    // ตัวเลขสตรีกอย่างเดียว
+            txt(c, rv, R.id.rc_streak, String.valueOf(streak), z.chip, flame, true);
+        } else {                                      // "1 วัน · Lv.1"
+            txt(c, rv, R.id.rc_streak, streak + " วัน · Lv." + level, z.chip, flame, false);
+        }
         rv.setViewVisibility(R.id.rc_streak, game ? View.VISIBLE : View.GONE);
-        rv.setViewVisibility(R.id.rc_level, game ? View.VISIBLE : View.GONE);
         rv.setViewVisibility(R.id.rc_foot, game ? View.VISIBLE : View.GONE);
         rv.setProgressBar(R.id.rc_xp, 100, Math.max(0, Math.min(100, s.optInt("pct", 0))), false);
         txt(c, rv, R.id.rc_mission, Math.min(4, s.optInt("mission", 0)) + "/4 วันนี้", z.mission, sub, false);
