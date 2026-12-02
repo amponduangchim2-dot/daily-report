@@ -616,7 +616,14 @@ body.printing .sheets>:last-child{page-break-after:auto;break-after:auto}
 .pg,.cpg,.measure,.cmeasure,.sheets{--ink:#16191a;--muted:#6b7478;--faint:#8a9397;--line:#e4e7e8;--line2:#cfd5d7;--bg:#f6f7f7;--card:#fff;--surface:#fff;--surface2:#fafbfb;--accent:#0e5a6b;--accent-soft:#e8f1f3;--accent-line:#a9cbd3;--done:#1f8a4c;--done-soft:#e5f4ea;--warn:#b8641c;--warn-soft:#fbeede;--fast:#2b6cb0;--fast-soft:#e6eefa;--danger:#b3261e;color:#16191a}
 
 /* ---------- สภาพอากาศส่วนกลาง ---------- */
-.wxa{display:flex;flex-direction:column;gap:8px;padding:10px 12px;margin:0 0 12px;border:1px solid var(--line2);border-radius:14px;font-size:var(--fs-1);line-height:1.5}.wxa-l{display:flex;gap:10px;align-items:flex-start;cursor:pointer}.wxa-src{margin:0}.wxa-src button{flex:1}
+.wxa{display:flex;flex-direction:column;gap:8px;padding:10px 12px;margin:0 0 12px;border:1px solid var(--line2);border-radius:14px;font-size:var(--fs-1);line-height:1.5}.wxa-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.wxo{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border:1px solid var(--line2);border-radius:12px;background:transparent;color:var(--ink);font:inherit;cursor:pointer;min-height:76px}
+.wxo svg{width:22px;height:22px;margin-bottom:2px}
+.wxo b{font-weight:500;font-size:var(--fs-2)}
+.wxo small{font-size:11px;color:var(--muted)}
+.wxo.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-ink,var(--ink))}
+.wxo:disabled{opacity:.45}
+.wxa-l{display:flex;gap:10px;align-items:flex-start;cursor:pointer}.wxa-src{margin:0}.wxa-src button{flex:1}
 .wxa.on{border-color:var(--accent);background:var(--accent-soft)}.wxa-l input{margin-top:3px;width:18px;height:18px;flex:none;accent-color:var(--accent)}.wxa small{color:var(--muted)}
 .wgrid.wlock .wopt[disabled],.sub .chip[disabled]{cursor:default;opacity:.85}.wgrid.wlock .wopt:not(.on)[disabled]{opacity:.45}
 .rchome{margin:0 0 16px}.rcw{box-sizing:border-box;border-radius:24px;display:flex;font-family:inherit}.rcw .ico,.rcw svg{width:22px;height:22px}
@@ -719,6 +726,81 @@ body.printing .sheets>:last-child{page-break-after:auto;break-after:auto}
 .ocr-tb{margin-top:-6px}
 .ocr-fac{padding:8px 12px;border:1px solid var(--accent-line);border-radius:12px;background:var(--accent-soft);color:var(--ink)}
 @media (max-width:540px){.ocr-m{grid-template-columns:28px 1fr 1fr}.ocr-m .n{grid-column:2/4}.ocr-m .q{grid-column:2}.ocr-m .u{grid-column:3}}
+
+/* ---- v1.4: ตัวอย่าง PDF · ล็อก · ถังขยะ · สำรองข้อมูล ---- */
+.wxs.warn{border-style:solid;border-color:var(--warn);background:var(--warn-soft);color:var(--ink)}
+.wxs.warn small{color:var(--muted)}
+.lockh{margin:0 0 10px}
+#lockBar{padding:0 var(--gut)}
+.lockx{margin:0;font-size:var(--fs-1);line-height:1.55}
+.tflt{margin:0 0 10px}
+.pjw{display:flex;gap:6px;align-items:flex-start;margin:0 0 10px}
+.pjw svg{width:16px;height:16px;flex:none;margin-top:2px}
+.tflt .chip svg{width:15px;height:15px;margin-right:4px;vertical-align:-2px}
+#lockBar:empty{display:none}
+html[data-ui=desktop] #editor #lockBar{grid-column:1;padding:0}
+.lockb .btn{flex:none}
+#form.locked{opacity:.72}
+#form.locked .eye{display:none}
+.tacts{display:flex;gap:6px;align-items:center;flex:none;align-self:center}
+.tacts .btn{white-space:nowrap}
+.tacts .ib{width:40px;height:40px;min-height:40px}
+.bkb{margin:0 0 14px}
+.prv p{margin:0 0 10px;line-height:1.6}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:var(--fs-2);line-height:1.45}
+.chk input{margin-top:3px;width:18px;height:18px;flex:none;accent-color:var(--accent)}
+body.pvopen{overflow:hidden}
+.pvw{position:fixed;inset:0;z-index:70;background:var(--bg);display:flex;flex-direction:column}
+.pvh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--card)}
+.pvh b{display:block;font-size:var(--fs-4,17px)}
+.pvh small{color:var(--muted);font-size:var(--fs-1);word-break:break-all}
+.pvc{padding:10px 16px;border-bottom:1px solid var(--line);background:var(--warn-soft);max-height:34vh;overflow:auto;font-size:var(--fs-2)}
+.pvc>b{display:flex;gap:6px;align-items:center;margin-bottom:6px}
+.pvc>b.ok{color:var(--done,#1f7a4d);margin:0}
+.pvc:has(b.ok){background:var(--card)}
+.pvi>div{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 0;border-top:1px dashed var(--line)}
+.pvi>div span{flex:1;min-width:0}
+.pvi .btn{flex:none;min-height:32px;padding:4px 12px}
+.pvp{flex:1;overflow:auto;padding:14px 12px 20px;display:flex;flex-direction:column;align-items:center;gap:16px;background:#8a9397}
+.pvpw{display:flex;flex-direction:column;align-items:center;gap:4px}
+.pvpw>small{color:#fff;font-size:12px}
+.pvpg{position:relative;overflow:hidden;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.35);flex:none}
+.pvpg.sheets{position:relative!important;left:auto;top:auto;z-index:auto;pointer-events:none}
+.pvf{display:flex;flex-direction:column;gap:8px;padding:10px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--card)}
+.pvf .acts2{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin:0}
+.pvf .acts2 .btn{flex:1 1 140px}
+@media print{.pvw{display:none!important}}
+
+/* ---- v1.5 Motion (Bedtime project) — สั้น ≤0.3 วิ ไม่ขวางการกด ปิดได้ ---- */
+:root{--m-fast:.1s;--m-base:.24s;--m-ease:cubic-bezier(.2,.8,.2,1);--m-out:cubic-bezier(.4,0,1,1)}
+.btn,.ib,.tile,.chip,.wxo,.rcb,.lrow,.sy-set,.seg button,[data-nav]{transition:transform var(--m-fast) var(--m-ease),background-color var(--m-base),border-color var(--m-base),opacity var(--m-base)}
+.btn:active,.ib:active,.tile:active,.chip:active,.wxo:active,.lrow:active,.sy-set:active,.seg button:active,[data-nav]:active{transform:scale(.96)}
+.btn:disabled:active,.wxo:disabled:active{transform:none}
+@keyframes m-up{from{transform:translateY(48px);opacity:0}to{transform:none;opacity:1}}
+@keyframes m-sheet{from{transform:translateY(100%)}to{transform:none}}
+@keyframes m-fade{from{opacity:0}to{opacity:1}}
+@keyframes m-view{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes m-flash{0%{box-shadow:0 0 0 0 rgba(95,211,181,0);background-color:transparent}30%{box-shadow:0 0 0 4px rgba(95,211,181,.45);background-color:rgba(95,211,181,.16)}100%{box-shadow:0 0 0 0 rgba(95,211,181,0);background-color:transparent}}
+@keyframes m-float{0%{transform:translate(-50%,0) scale(.7);opacity:0}20%{transform:translate(-50%,-8px) scale(1.05);opacity:1}100%{transform:translate(-50%,-56px) scale(1);opacity:0}}
+@keyframes m-shackle{0%{transform:translateY(-3px)}60%{transform:translateY(.6px)}100%{transform:none}}
+@keyframes m-pop{0%{transform:scale(.85);opacity:0}100%{transform:none;opacity:1}}
+.modal:not([hidden]){animation:m-fade var(--m-base) ease-out}
+.modal:not([hidden]) .panel{animation:m-up var(--m-base) var(--m-ease)}
+.modal.m-out{animation:m-fade .18s var(--m-out) reverse forwards}
+.modal.m-out .panel{animation:m-up .18s var(--m-out) reverse forwards}
+.pvw{animation:m-sheet .3s var(--m-ease)}
+.pvw.m-out{animation:m-sheet .2s var(--m-out) reverse forwards}
+.shell[data-view=home] #home,.shell[data-view=editor] #editor{animation:m-view .22s var(--m-ease)}
+.m-flash{animation:m-flash 1.2s ease-out 1;border-radius:14px}
+.rcw{position:relative}
+.m-xp{position:absolute;left:50%;top:38%;z-index:3;pointer-events:none;font-weight:700;font-size:26px;color:#ffd36b;text-shadow:0 3px 12px rgba(0,0,0,.55);white-space:nowrap;animation:m-float 1.2s var(--m-ease) forwards}
+.lockb.m-lock{animation:m-pop .25s var(--m-ease)}
+.lockb.m-lock .shk{animation:m-shackle .3s .1s var(--m-ease) both}
+.lkic{flex:none}
+#toast.show{transition:transform var(--m-base) var(--m-ease),opacity var(--m-base)}
+html.nomotion *,html.nomotion *::before,html.nomotion *::after{animation:none!important;transition:none!important}
+html.nomotion .btn:active,html.nomotion .ib:active,html.nomotion .tile:active,html.nomotion .chip:active,html.nomotion .wxo:active,html.nomotion .lrow:active{transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.m-xp{display:none}}
 </style>
 </head>
 <body>
@@ -961,7 +1043,7 @@ function buildSigOnly(r){
   return d;
 }
 function defaults(){
-  const pr=newProject(), a={profile:defaultProfile(),projects:{[pr.id]:pr},reports:{},weather:{},disasters:{},wxAuto:{},rainLog:{},cur:null};
+  const pr=newProject(), a={profile:defaultProfile(),projects:{[pr.id]:pr},reports:{},weather:{},disasters:{},wxAuto:{},rainLog:{},trash:{},cur:null};
   const r=makeReport(pr.id,todayS(),null); a.reports[r.id]=r; a.cur=r.id; return a;
 }
 const projReports=pid=>Object.values(app.reports).filter(r=>r.projectId===pid).sort((a,b)=>a.date.localeCompare(b.date)||a.created-b.created);
@@ -1033,6 +1115,7 @@ function renderForm(){
     growAll(c);
   });
   refreshDL(); renderBar();
+  if(typeof applyLockUI==='function') applyLockUI();
   if(typeof renderJump==='function') renderJump();
   if(curView==='home'&&typeof renderHome==='function') renderHome();
 }
@@ -1070,6 +1153,7 @@ REND.project=b=>{
   b.innerHTML=
    '<label class="fl"><span>เลือกโครงการ (ใช้ชื่อเดิมจากครั้งก่อนได้)</span><select id="projSel">'+opts+'<option value="__new">＋ สร้างโครงการใหม่…</option></select></label>'+
    '<div class="ocr-top"><button class="btn ghost sm" id="pScan" type="button">'+ico('scan')+'อ่านข้อมูลจากเอกสาร (ภาพถ่าย / PDF)</button><small>สัญญาจ้าง · ปร.4–ปร.5 · ใบสั่งจ้าง · หนังสือแจ้งเริ่มงาน</small></div>'+
+   (Object.values(app.reports).filter(x=>x.projectId===pr.id).length>1?'<p class="sm-note pjw">'+ico('info')+'ข้อมูลโครงการใช้ร่วมกันทุกรายงานของโครงการนี้ — แก้ตรงนี้ รายงานวันอื่นเปลี่ยนตามด้วย</p>':'')+
    '<label class="fl"><span>ชื่อโครงการ</span><textarea rows="1" data-b="name" placeholder="ชื่อโครงการ"></textarea></label>'+
    '<div class="g2"><label class="fl"><span>ผู้ว่าจ้าง</span><input data-b="client"></label><label class="fl"><span>ผู้รับจ้าง</span><input data-b="contractor"></label></div>'+
    '<label class="fl"><span>สถานที่ก่อสร้าง</span><input data-b="location" id="pLoc" placeholder="เช่น ม.4 ต.ท่างิ้ว อ.เมืองนครศรีธรรมราช จ.นครศรีธรรมราช"></label>'+
@@ -1142,7 +1226,7 @@ REND.date=b=>{
 const normArea=s=>String(s||'').replace(/^\s*(ต\.|ตำบล|แขวง)\s*/,'').replace(/\s+/g,' ').trim().toLowerCase();
 const guessTambon=loc=>{const m=String(loc||'').match(/(?:ต\.|ตำบล|แขวง)\s*([^\s,]+)/);return m?m[1]:''};
 const projArea=p=>normArea(p&&p.tambon);
-const wxKey=r=>{if(!r||r.wxOwn)return '';const a=areaKey(app.projects[r.projectId]);return a?r.date+'|'+a:''};
+const wxKey=r=>{if(!r||r.wxOwn||r.lock)return '';const a=areaKey(app.projects[r.projectId]);return a?r.date+'|'+a:''};
 const wxCopy=w=>({sel:[...((w&&w.sel)||[])],slots:[...((w&&w.slots)||[])],intensity:(w&&w.intensity)||'',other:(w&&w.other)||'',impact:(w&&w.impact)||''});
 const wxEmpty=w=>!w||(!(w.sel||[]).length&&!String(w.other||'').trim()&&!String(w.impact||'').trim());
 const wxSame=(a,b)=>JSON.stringify(wxCopy(a))===JSON.stringify(wxCopy(b));
@@ -1199,8 +1283,9 @@ REND.weather=b=>{
       const info=!ak?'ต้องระบุหมู่ / ตำบลของโครงการก่อน'
         :md==='field'?(pend?'จะสรุปคำตอบ Rain Check ลงรายงานเวลา '+pad2(cfg.sumAt)+':00 น.'+(dv?'<br>ตอนนี้: '+esc(dv.txt)+' · '+esc(dv.src.join(' + ')):'<br>ยังไม่มีคำตอบในช่วง '+win):dv?esc(dv.txt)+'<br>แหล่ง: '+esc(dv.src.join(' + '))+' · ช่วง '+win:'ไม่มีคำตอบ Rain Check ในช่วง '+win)
         :dv?esc(dv.txt)+'<br>แหล่ง: '+esc(dv.src.join(' + '))+' · ช่วง '+win+(dv.fin?'':' · ข้อมูลชั่วคราว อัปเดตเมื่อซิงค์'):(!ll?'ยังไม่มีพิกัดของ '+esc(area)+' — กด “ใช้ตำแหน่งปัจจุบัน” ในหัวข้อโครงการ':'ยังไม่มีข้อมูลของวันนี้ — แอปจะดึงให้เมื่อซิงค์ / มีอินเทอร์เน็ต');
-      h+='<div class="wxa'+(lock?' on':'')+'"><label class="wxa-l"><input type="checkbox" id="wxAutoChk"'+(lock?' checked':'')+(ak?'':' disabled')+'><span><b>ใช้บันทึกสภาพอากาศรายวันอัตโนมัติ</b><br><small>'+info+'</small></span></label>'+
-         (lock?'<div class="seg wxa-src" id="wxaSrc"><button type="button" data-v="field"'+(mode==='field'?' class="on"':'')+'>Rain Check (หน้างาน)</button><button type="button" data-v="web"'+(mode==='web'?' class="on"':'')+'>ข้อมูลจากเว็บ</button></div>'+(mode==='field'?'<small class="muted">Rain Check ตอบเฉพาะเรื่องฝน — สภาพท้องฟ้า ลม หมอก ความร้อน เลือกเองได้</small>':''):'')+'</div>'; }
+      const opt=(v,ic,t,sm)=>'<button type="button" class="wxo'+((mode||'')===v?' on':'')+'" data-v="'+v+'"'+(v&&!ak?' disabled':'')+'>'+ico(ic)+'<b>'+t+'</b><small>'+sm+'</small></button>';
+      h+='<div class="wxa'+(lock?' on':'')+'"><div class="wxa-3" id="wxaSrc" role="group" aria-label="วิธีบันทึกสภาพอากาศ">'+opt('','pen','เลือกเอง','กดด้านล่าง')+opt('field','rain','Rain Check','คนหน้างานตอบ')+opt('web','cloudsun','พยากรณ์','ดึงจากเว็บ')+'</div>'+
+         '<small>'+(mode?info:(ak?'เลือกสภาพอากาศเองจากปุ่มด้านล่าง':'ระบุหมู่ / ตำบลในหัวข้อ “โครงการ” เพื่อใช้ Rain Check หรือพยากรณ์'))+'</small>'+(mode==='field'?'<small class="muted">Rain Check ตอบเฉพาะเรื่องฝน — ท้องฟ้า ลม หมอก ความร้อน เลือกเองได้</small>':'')+'</div>'; }
     h+='<div class="wgrid'+(lock?' wlock':'')+'">'+WEATHER.map(o=>'<button type="button" class="wopt'+(w.sel.includes(o.k)?' on':'')+'" data-k="'+o.k+'"'+(locked(o.k)?' disabled':'')+'>'+ico(o.i)+'<span>'+o.n+'</span></button>').join('')+'</div>';
     if(w.sel.includes('rain')){
       h+='<div class="sub"><div class="sl-t">'+ico('rain')+'ช่วงเวลาที่ฝนตก (เลือกได้หลายช่วง)</div><div class="chips">'+
@@ -1214,11 +1299,13 @@ REND.weather=b=>{
     const done=()=>{share();save();draw()};
     bind(b,w,share);
     b.querySelectorAll('.wopt').forEach(x=>x.onclick=()=>{if(locked(x.dataset.k))return;toggleIn(w.sel,x.dataset.k);if(mode==='field'){wxaApply(r)}done()});
-    { const c=b.querySelector('#wxAutoChk'); if(c) c.onchange=()=>{
-        if(c.checked){ if(!wxEmpty(r.weather)&&!confirm('แทนที่สภาพอากาศที่กรอกไว้ ด้วยข้อมูลจากบันทึกอัตโนมัติ?')){c.checked=false;return}
-          r.wxAuto=wcfg().src; wxaApply(r); save(); draw(); WxAuto.run(false); toast(r.wxAuto==='field'?'ใช้รายงานหน้างาน (Rain Check) — สรุปลงรายงานเวลา '+pad2(wcfg().sumAt)+':00 น.':'ใช้ข้อมูลสภาพอากาศจากเว็บแล้ว — ช่อง “ผลกระทบ” ยังพิมพ์เองได้'); }
-        else { delete r.wxAuto; save(); draw(); toast('กลับมากรอกสภาพอากาศเอง (ค่าเดิมยังอยู่ แก้ไขได้)'); } }; }
-    { const sg=b.querySelector('#wxaSrc'); if(sg) sg.querySelectorAll('button').forEach(x=>x.onclick=()=>{ if(r.wxAuto===x.dataset.v) return; r.wxAuto=x.dataset.v; if(r.wxAuto==='field'&&wxaPending(r)){ r.weather.sel=(r.weather.sel||[]).filter(k=>!['rain','storm'].includes(k)); r.weather.slots=[]; r.weather.intensity=''; share(); } wxaApply(r); save(); draw(); }); }
+    { const sg=b.querySelector('#wxaSrc'); if(sg) sg.querySelectorAll('button').forEach(x=>x.onclick=()=>{ const v=x.dataset.v, cur=mode||'';
+        if(v===cur) return;
+        if(!v){ delete r.wxAuto; save(); draw(); toast('กลับมาเลือกสภาพอากาศเอง (ค่าเดิมยังอยู่ แก้ไขได้)'); return; }
+        if(!cur&&!wxEmpty(r.weather)&&!confirm('แทนที่สภาพอากาศที่เลือกไว้ ด้วยข้อมูลจาก'+(v==='field'?' Rain Check':'พยากรณ์')+'?')) return;
+        r.wxAuto=v; if(v==='field'&&wxaPending(r)){ r.weather.sel=(r.weather.sel||[]).filter(k=>!['rain','storm'].includes(k)); r.weather.slots=[]; r.weather.intensity=''; share(); }
+        wxaApply(r); save(); draw(); mFlash(b.querySelector('.chips')); if(!cur) WxAuto.run(false);
+        toast(v==='field'?'ใช้ Rain Check — สรุปลงรายงานเวลา '+pad2(wcfg().sumAt)+':00 น.':'ใช้พยากรณ์จากเว็บแล้ว — ช่อง “ผลกระทบ” ยังพิมพ์เองได้'); }); }
     b.querySelectorAll('[data-s]').forEach(x=>x.onclick=()=>{if(lockRain)return;toggleIn(w.slots,x.dataset.s);done()});
     b.querySelectorAll('[data-i]').forEach(x=>x.onclick=()=>{if(lockRain)return;const v=INTENS[+x.dataset.i];w.intensity=w.intensity===v?'':v;done()});
     const on=(id,f)=>{const e=b.querySelector('#'+id);if(e)e.onclick=f};
@@ -1248,7 +1335,7 @@ const RC_SKINS={
 };
 const RC_ICO={sun:'sun',drizzle:'rain',heavy:'storm'};
 Object.assign(P,{flame:'<path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-7 0 2 1 3 2 3 0-3 0-5 1-8z"/>'});
-function wcfg(){const pf=PF();if(!pf.widget||typeof pf.widget!=='object')pf.widget={};const d={skin:'night',size:'24',game:true,autoDefault:false,om:true,src:'web',from:6,to:18,sumAt:17};Object.keys(d).forEach(k=>{if(pf.widget[k]===undefined)pf.widget[k]=d[k]});if(!RC_SKINS[pf.widget.skin])pf.widget.skin='night';if(!['24','22','14'].includes(String(pf.widget.size)))pf.widget.size='24';if(!['web','field'].includes(pf.widget.src))pf.widget.src='web';const h=(v,lo,hi,df)=>{v=parseInt(v,10);return v>=lo&&v<=hi?v:df};pf.widget.from=h(pf.widget.from,0,23,6);pf.widget.to=h(pf.widget.to,1,24,18);if(pf.widget.to<=pf.widget.from)pf.widget.to=Math.min(24,pf.widget.from+1);pf.widget.sumAt=h(pf.widget.sumAt,0,23,17);return pf.widget}
+function wcfg(){const pf=PF();if(!pf.widget||typeof pf.widget!=='object')pf.widget={};const d={skin:'night',size:'24',game:true,autoDefault:false,om:true,src:'web',from:6,to:18,sumAt:17,gps:true,notify:true};Object.keys(d).forEach(k=>{if(pf.widget[k]===undefined)pf.widget[k]=d[k]});if(!RC_SKINS[pf.widget.skin])pf.widget.skin='night';if(!['24','22','14'].includes(String(pf.widget.size)))pf.widget.size='24';if(!['web','field'].includes(pf.widget.src))pf.widget.src='web';const h=(v,lo,hi,df)=>{v=parseInt(v,10);return v>=lo&&v<=hi?v:df};pf.widget.from=h(pf.widget.from,0,23,6);pf.widget.to=h(pf.widget.to,1,24,18);if(pf.widget.to<=pf.widget.from)pf.widget.to=Math.min(24,pf.widget.from+1);pf.widget.sumAt=h(pf.widget.sumAt,0,23,17);return pf.widget}
 const wxaMode=r=>r&&r.wxAuto?(r.wxAuto==='field'||r.wxAuto==='web'?r.wxAuto:'web'):''; /* v1.3.4 เก็บเป็น true = เว็บ */
 const WXA_SRC={web:'ข้อมูลจากเว็บ (Open-Meteo / กรมอุตุฯ)',field:'รายงานหน้างาน (Rain Check) เท่านั้น'};
 const tmdKeys=()=>{try{const j=JSON.parse(localStorage.getItem('dr-tmd')||'{}');return {uid:String(j.uid||''),ukey:String(j.ukey||'')}}catch(e){return {uid:'',ukey:''}}};
@@ -1320,6 +1407,7 @@ function wxaDerive(ak,date,mode){
 }
 const wxaPending=r=>wxaMode(r)==='field'&&r.date===todayS()&&new Date().getHours()<wcfg().sumAt;
 function wxaApply(r){ /* รายงานที่ติ๊กใช้ข้อมูลอัตโนมัติ → เติมช่องสภาพอากาศตามแหล่งที่เลือก (คงช่อง "อื่น ๆ" / "ผลกระทบ") */
+  if(r.lock) return false;                 /* v1.4: รายงานที่ล็อกแล้วห้ามเปลี่ยนเอง */
   const mode=wxaMode(r); if(!mode) return false;
   const ak=areaKey(app.projects[r.projectId]); if(!ak) return false;
   if(wxaPending(r)) return false;          /* Rain Check: สรุปลงรายงานตามเวลาที่ตั้ง (ค่าเริ่มต้น 17:00) */
@@ -1396,7 +1484,13 @@ const WxAuto=(()=>{
     }catch(e){lastErr=String(e.message||e);console.warn('wxAuto',e)}
     finally{busy=false;RcNative.push()}
   }
-  return {run,get err(){return lastErr},get last(){return lastRun}};
+  async function testTmd(){ /* v1.4: ทดสอบ key กรมอุตุฯ แล้วแสดงสถานีใกล้หน้างานที่อ่านได้ */
+    const st=await tmd(); if(!st) return {n:0,near:null};
+    const ll=areaLL(areaKey(PR()))||null; let near=null;
+    if(ll) st.forEach(x=>{const km=kmDist(ll,x);if(!near||km<near.km)near={...x,km}});
+    return {n:st.length,near,withRain:st.filter(x=>x.rain!=null).length};
+  }
+  return {run,testTmd,get err(){return lastErr},get last(){return lastRun}};
 })();
 
 /* ---------- Rain Check : คำตอบ XP สตรีก ---------- */
@@ -1439,13 +1533,15 @@ function rcAdd(v,t,pos,src,quiet){
 }
 async function rcAnswer(v){
   const btns=document.querySelectorAll('[data-rc]'); btns.forEach(b=>b.disabled=true);
-  const pos=await rcGeo();
+  const pos=wcfg().gps===false?null:await rcGeo();
   const before=rcStats().xp; const res=rcAdd(v,Date.now(),pos,'app');
   if(!res){btns.forEach(b=>b.disabled=false);return}
   wxaApplyAll(); save();
   const st=rcStats(), gain=st.xp-before;
   rcFlash={v,gain,edited:res.edited,until:Date.now()+8000};
   if(curView==='home') renderHome(); rerender('weather'); RcNative.push();
+  if(motionOn()){ const card=document.querySelector('#home .rcw'); if(card&&gain>0){const x=document.createElement('span');x.className='m-xp';x.textContent='+'+gain+' XP';card.appendChild(x);setTimeout(()=>x.remove(),1300)}
+    const ch=document.querySelector('#sec-weather .chips'); if(ch&&curView==='editor') mFlash(ch); }
   if(navigator.onLine) setTimeout(()=>WxAuto.run(false),500);
 }
 let rcFlash=null;
@@ -1479,7 +1575,7 @@ function rcCardHTML(size,skinK,o){
 }
 function rcHomeHTML(){
   const cfg=wcfg(), pr=PR(), fl=rcFlash&&rcFlash.until>Date.now()?rcFlash:null;
-  return '<div class="rchome" id="rcHome">'+rcCardHTML(String(cfg.size),cfg.skin,{st:rcStats(),loc:areaLabel(pr),flash:fl})+'</div>';
+  return '<div class="rchome" id="rcHome">'+rcCardHTML('24',cfg.skin,{st:rcStats(),loc:areaLabel(pr),flash:fl})+'</div>';
 }
 function rcBind(root){root.querySelectorAll('[data-rc]').forEach(b=>b.onclick=()=>rcAnswer(b.dataset.rc))}
 
@@ -1493,7 +1589,7 @@ function openWidgetSettings(){
       const st=rcStats(), loc=areaLabel(PR());
       mb.innerHTML=
        '<h4 style="margin-top:0">สกิน (โทนสี)</h4><div class="rcskins">'+Object.entries(RC_SKINS).map(([key,s])=>'<button type="button" class="rcsk'+(cfg.skin===key?' on':'')+'" data-sk="'+key+'" aria-pressed="'+(cfg.skin===key)+'"><span class="sw" style="background:'+s.bg+'"><i style="background:'+s.b.sun[0]+'"></i><i style="background:'+s.b.drizzle[0]+'"></i><i style="background:'+s.b.heavy[0]+'"></i></span><span>'+s.n+'</span></button>').join('')+'</div>'+
-       '<h4>ขนาดการ์ดในหน้าแรก (แถว × ช่อง)</h4><div class="seg" id="rcSize"><button type="button" data-v="24">2×4</button><button type="button" data-v="22">2×2</button><button type="button" data-v="14">1×4</button></div>'+
+       
        '<div class="rcprev"><div>'+rcCardHTML('24',cfg.skin,{st,loc})+'</div><div class="rcprev2"><div>'+rcCardHTML('22',cfg.skin,{st,loc})+'</div><div>'+rcCardHTML('14',cfg.skin,{st,loc})+'</div></div></div>'+
        (APP_PLATFORM==='android'?'<p class="sm-note">วิดเจ็ตบนหน้าจอหลัก: กดค้างที่พื้นที่ว่าง → วิดเจ็ต → Daily Report แล้วเลือกขนาด 2×4 / 2×2 / 1×4 · สกินที่เลือกที่นี่ใช้กับวิดเจ็ตทุกอัน</p>':'<p class="sm-note">วิดเจ็ตบนหน้าจอหลักมีในแอป Android · เวอร์ชันนี้ใช้การ์ดในหน้าแรกแทน</p>')+
        '<h4>บันทึกสภาพอากาศอัตโนมัติ</h4>'+
@@ -1505,11 +1601,13 @@ function openWidgetSettings(){
        '<label class="sw"><span class="ic">'+ico('chart')+'</span><span class="tx">ระบบเกม (XP · สตรีก · คอมโบ)</span><input type="checkbox" id="rcGame"'+(cfg.game!==false?' checked':'')+'><span class="tg"></span></label>'+
        '<label class="sw"><span class="ic">'+ico('cloud')+'</span><span class="tx">รายงานใหม่ ติ๊ก “ใช้บันทึกสภาพอากาศอัตโนมัติ” ให้เลย (ใช้แหล่งข้อมูลเริ่มต้น)</span><input type="checkbox" id="rcAutoDef"'+(cfg.autoDefault?' checked':'')+'><span class="tg"></span></label>'+
        '<label class="sw"><span class="ic">'+ico('cloudsun')+'</span><span class="tx">ดึงพยากรณ์จาก Open-Meteo<br><small class="muted">ฟรีสำหรับใช้งานไม่เชิงพาณิชย์ · ข้อมูลโดย Open-Meteo.com (CC BY 4.0)</small></span><input type="checkbox" id="rcOm"'+(cfg.om!==false?' checked':'')+'><span class="tg"></span></label>'+
+       '<label class="sw"><span class="ic">'+ico('pin')+'</span><span class="tx">เก็บตำแหน่ง (GPS) ตอนตอบ Rain Check<br><small class="muted">ปิดแล้ว คำตอบจะผูกกับหมู่บ้านของโครงการที่เปิดอยู่ ไม่บันทึกพิกัด</small></span><input type="checkbox" id="rcGps"'+(cfg.gps!==false?' checked':'')+'><span class="tg"></span></label>'+
+       (APP_PLATFORM==='android'?'<label class="sw"><span class="ic">'+ico('alert')+'</span><span class="tx">แจ้งเตือนเมื่อถึงเวลาสรุป ('+pad2(cfg.sumAt)+':00 น.)<br><small class="muted">แตะแจ้งเตือนเพื่อเปิดแอป แล้วระบบสรุปลงรายงานให้ · ไม่เตือนวันอาทิตย์</small></span><input type="checkbox" id="rcNtf"'+(cfg.notify!==false?' checked':'')+'><span class="tg"></span></label>':'')+
        '<h4>กรมอุตุนิยมวิทยา (ไม่บังคับ)</h4><p class="sm-note" style="margin-top:0">ใส่ uid / ukey จาก data.tmd.go.th เพื่อใช้ปริมาณฝนที่วัดจริงจากสถานีใกล้ที่สุด · เก็บไว้ในเครื่องนี้เท่านั้น ไม่ซิงค์</p>'+
        '<div class="g2"><label class="fl"><span>uid</span><input class="inp" id="rcUid" autocomplete="off" value="'+esc(k.uid)+'"></label><label class="fl"><span>ukey</span><input class="inp" id="rcKey" autocomplete="off" type="password" value="'+esc(k.ukey)+'"></label></div>'+
+       '<div class="acts2"><button type="button" class="btn line sm" id="rcTmdT">'+ico('check')+'ทดสอบการเชื่อมต่อกรมอุตุฯ</button></div><p class="sm-note" id="rcTmdSt" role="status"></p>'+
        '<div class="acts2"><button type="button" class="btn sm" id="rcRun">'+ico('refresh')+'ดึงข้อมูลสภาพอากาศตอนนี้</button></div><p class="sm-note" id="rcRunSt">'+(WxAuto.last?'ดึงล่าสุด '+new Date(WxAuto.last).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})+' น.':'')+(WxAuto.err?' · '+esc(WxAuto.err):'')+'</p>';
       mb.querySelectorAll('[data-sk]').forEach(b=>b.onclick=()=>{cfg.skin=b.dataset.sk;save();draw();if(curView==='home')renderHome();RcNative.push()});
-      const sz=$('rcSize'); sz.querySelectorAll('button').forEach(b=>{b.classList.toggle('on',String(cfg.size)===b.dataset.v);b.onclick=()=>{cfg.size=b.dataset.v;save();draw();if(curView==='home')renderHome()}});
       $('rcGame').onchange=e=>{cfg.game=e.target.checked;save();draw();if(curView==='home')renderHome();RcNative.push()};
       $('rcAutoDef').onchange=e=>{cfg.autoDefault=e.target.checked;save()};
       $('rcSrc').querySelectorAll('button').forEach(b=>{b.classList.toggle('on',cfg.src===b.dataset.v);b.onclick=()=>{cfg.src=b.dataset.v;save();draw()}});
@@ -1517,6 +1615,14 @@ function openWidgetSettings(){
       $('rcTo').onchange=e=>{cfg.to=+e.target.value;if(cfg.to<=cfg.from)cfg.from=Math.max(0,cfg.to-1);reapply();draw()};
       $('rcSum').onchange=e=>{cfg.sumAt=+e.target.value;reapply()};
       $('rcOm').onchange=e=>{cfg.om=e.target.checked;save()};
+      $('rcGps').onchange=e=>{cfg.gps=e.target.checked;save();RcNative.push()};
+      {const n=$('rcNtf');if(n)n.onchange=async e=>{cfg.notify=e.target.checked;save();await RcNative.push();if(cfg.notify)RcNative.askNotify()}}
+      $('rcTmdT').onclick=async()=>{keys();const o=$('rcTmdSt');const k=tmdKeys();if(!k.uid||!k.ukey){o.textContent='ใส่ uid และ ukey ก่อน';return}
+        o.textContent='กำลังทดสอบ…';
+        try{const r=await WxAuto.testTmd();
+          o.textContent=!r.n?'เชื่อมต่อได้ แต่อ่านข้อมูลสถานีไม่ได้ — รูปแบบข้อมูลอาจเปลี่ยน แจ้ง Bedtime project พร้อมภาพหน้าจอนี้':
+            'เชื่อมต่อได้ · อ่านได้ '+r.n+' สถานี (มีค่าฝน '+r.withRain+')'+(r.near?' · ใกล้หน้างานที่สุด: '+(r.near.name||'ไม่ทราบชื่อ')+' '+Math.round(r.near.km)+' กม. ฝน '+(r.near.rain==null?'—':r.near.rain+' มม.')+(r.near.km>50?' (ไกลเกิน 50 กม. จะไม่ใช้)':''):' · ใส่พิกัดโครงการเพื่อหาสถานีใกล้สุด')}
+        catch(e){o.textContent='เชื่อมต่อไม่สำเร็จ: '+(e.message||e)+' — ตรวจ uid/ukey หรืออินเทอร์เน็ต'}};
       const keys=()=>setTmdKeys($('rcUid').value,$('rcKey').value); $('rcUid').onchange=keys; $('rcKey').onchange=keys;
       $('rcRun').onclick=async()=>{keys();$('rcRunSt').textContent='กำลังดึงข้อมูล…';await WxAuto.run(true);const n=[...new Set(Object.values(app.projects).map(areaKey).filter(Boolean))].filter(a=>!areaLL(a)).length;
         $('rcRunSt').textContent=(WxAuto.err?'ดึงข้อมูลไม่ครบ: '+WxAuto.err:'ดึงข้อมูลแล้ว')+(n?' · มี '+n+' หมู่ที่ยังไม่มีพิกัด (ใส่ในหัวข้อ “โครงการ”)':'')};
@@ -1532,7 +1638,7 @@ const RcNative=(()=>{
     const P=plug(); if(!P||!app) return;
     try{
       const r=await P.drain(); let items=[]; try{items=JSON.parse((r&&r.items)||'[]')}catch(e){}
-      let n=0; items.forEach(x=>{const t=+x.t,v=String(x.v||'');if(!t||!RC_LBL[v])return;const pos=x.lat!=null&&x.lon!=null?{lat:+x.lat,lon:+x.lon,acc:+(x.acc||999)}:null;if(rcAdd(v,t,pos,'widget',true))n++});
+      let n=0; items.forEach(x=>{const t=+x.t,v=String(x.v||'');if(!t||!RC_LBL[v])return;const pos=wcfg().gps!==false&&x.lat!=null&&x.lon!=null?{lat:+x.lat,lon:+x.lon,acc:+(x.acc||999)}:null;if(rcAdd(v,t,pos,'widget',true))n++});
       if(n){wxaApplyAll();save();if(curView==='home')renderHome();rerender('weather')}
     }catch(e){console.warn('RainCheck drain',e)}
   }
@@ -1542,7 +1648,7 @@ const RcNative=(()=>{
       const cfg=wcfg(), t=RC_SKINS[cfg.skin]||RC_SKINS.night, st=rcStats();
       const s={skin:cfg.skin,bg:t.bg,text:t.text,sub:t.sub,accent:t.accent,chip:t.chip,flame:t.flame,
         sunBg:t.b.sun[0],sunFg:t.b.sun[1],drzBg:t.b.drizzle[0],drzFg:t.b.drizzle[1],hvyBg:t.b.heavy[0],hvyFg:t.b.heavy[1],
-        game:cfg.game!==false,loc:areaLabel(PR())||'Daily Report',streak:st.streak,level:st.level,pct:st.pct,mission:st.mission};
+        game:cfg.game!==false,gps:cfg.gps!==false,notify:cfg.notify!==false,sumAt:+cfg.sumAt||17,loc:areaLabel(PR())||'Daily Report',streak:st.streak,level:st.level,pct:st.pct,mission:st.mission};
       await P.setState({json:JSON.stringify(s)});
     }catch(e){console.warn('RainCheck push',e)}
   }
@@ -1551,8 +1657,198 @@ const RcNative=(()=>{
     drain().then(push);
     document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')drain().then(()=>{push();WxAuto.run(false)})});
   }
-  return {init,drain,push,get active(){return !!plug()}};
+  async function askNotify(){const P=plug();if(!P||!P.askNotify)return;try{const r=await P.askNotify();if(r&&r.granted===false)toast('อนุญาตการแจ้งเตือนให้ Daily Report เพื่อรับเตือนเวลาสรุป')}catch(e){}}
+  return {init,drain,push,askNotify,get active(){return !!plug()}};
 })();
+
+
+/* ============ v1.4 — ความปลอดภัยของรายงานและข้อมูล (Bedtime project) ============
+   ถังขยะ 30 วัน · สำเนาที่แก้ชนกัน · ล็อกรายงานที่ลงนาม + ประวัติ · ตัวอย่างก่อนบันทึก PDF + ตรวจความครบ
+   ลบบัญชี · นโยบายความเป็นส่วนตัว · แถบเตือนสำรองข้อมูล */
+const TRASH_DAYS=30;
+/* v1.5 Motion */
+const motionOn=()=>PF().motion!==false&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+function applyMotion(){document.documentElement.classList.toggle('nomotion',PF().motion===false)}
+function mFlash(el){if(!el||!motionOn())return;el.classList.remove('m-flash');void el.offsetWidth;el.classList.add('m-flash');setTimeout(()=>el.classList.remove('m-flash'),1300)}
+function mOut(el,cb,ms){if(!el)return cb&&cb();if(!motionOn())return cb&&cb();el.classList.add('m-out');setTimeout(()=>{el.classList.remove('m-out');cb&&cb()},ms||190)}
+let justLocked=null;
+const deepCopy=o=>JSON.parse(JSON.stringify(o));
+const isLocked=r=>!!(r&&r.lock);
+const whoAmI=()=>{try{return (Sync.user&&Sync.user.email)||'เครื่องนี้'}catch(e){return 'เครื่องนี้'}};
+function histAdd(r,act,note){if(!r)return;if(!Array.isArray(r.hist))r.hist=[];r.hist.push({t:Date.now(),act,note:String(note||'').slice(0,300),by:whoAmI()});if(r.hist.length>60)r.hist.splice(0,r.hist.length-60)}
+const HIST_TH={lock:'ล็อกรายงาน',unlock:'ปลดล็อกเพื่อแก้ไข',pdf:'ส่งออก PDF',restore:'กู้คืนจากถังขยะ',conflict:'ใช้สำเนาที่แก้ชนกัน'};
+const fmtDT=t=>{const d=new Date(t);return thDate(dateOfMs(t),false)+' '+pad2(d.getHours())+':'+pad2(d.getMinutes())+' น.'};
+
+/* ---------- ถังขยะ ---------- */
+function trashReport(r,why){
+  if(!app.trash) app.trash={};
+  const tid=why==='deleted'?r.id:'z'+uid();
+  app.trash[tid]={id:tid,rid:r.id,r:deepCopy(r),at:Date.now(),why:why||'deleted'};
+  if(!why||why==='deleted') delete app.reports[r.id];
+}
+function conflictKeep(rid,obj,who,editedAt){ /* เรียกจากรอบซิงค์: เก็บฉบับที่ "แพ้" ไว้ ไม่ให้หายเงียบ */
+  if(!obj||typeof obj!=='object') return;
+  if(!app.trash) app.trash={};
+  const tid='c'+uid();
+  app.trash[tid]={id:tid,rid,r:deepCopy(obj),at:Date.now(),why:'conflict',who:who||'',edited:editedAt||0};
+  conflictSeen++;
+}
+let conflictSeen=0;
+function trashPurge(){if(!app.trash)return 0;const lim=Date.now()-TRASH_DAYS*864e5;let n=0;Object.keys(app.trash).forEach(k=>{const x=app.trash[k];if(!x||!x.r||x.at<lim){delete app.trash[k];n++}});return n}
+function openTrash(){
+  openModal('ถังขยะ',mb=>{
+    let flt='all';
+    const draw=()=>{
+      const all=Object.values(app.trash||{}).filter(x=>x&&x.r).sort((a,b)=>b.at-a.at);
+      const list=all.filter(x=>flt==='all'||(x.why||'deleted')===flt);
+      const cnt=k=>all.filter(x=>(x.why||'deleted')===k).length;
+      mb.innerHTML='<p class="sm-note" style="margin-top:0">รายงานที่ลบจะอยู่ที่นี่ '+TRASH_DAYS+' วัน แล้วลบถาวรเอง</p>'+
+        '<div class="chips tflt">'+[['all','trash','ทั้งหมด',all.length],['deleted','trash','ลบแล้ว',cnt('deleted')],['replaced','dl','ถูกทับตอนนำเข้า',cnt('replaced')],['conflict','alert','แก้ชนกัน',cnt('conflict')]].map(c=>'<button type="button" class="chip'+(flt===c[0]?' on':'')+'" data-f="'+c[0]+'">'+ico(c[1])+c[2]+' <small>'+c[3]+'</small></button>').join('')+'</div><div id="tList"></div>'+
+        (list.length?'':'<p class="muted">'+(all.length?'ไม่มีรายการประเภทนี้':'ถังขยะว่าง')+'</p>');
+      const box=$('tList');
+      mb.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{flt=b.dataset.f;draw()});
+      list.forEach(x=>{
+        const pr=app.projects[x.r.projectId]||{name:''}, left=Math.max(0,TRASH_DAYS-Math.floor((Date.now()-x.at)/864e5));
+        const row=document.createElement('div'); row.className='lrow';
+        row.innerHTML='<div class="lopen" style="cursor:default"><b></b><small></small></div><span class="tacts"><button class="btn line sm" type="button" data-a="r">'+ico('up')+(x.why==='conflict'?'ใช้ฉบับนี้':'กู้คืน')+'</button><button class="ib danger" type="button" data-a="d" aria-label="ลบถาวร">'+ico('trash')+'</button></span>';
+        row.querySelector('b').textContent=thDate(x.r.date)+' · '+(pr.name||'(ยังไม่ตั้งชื่อโครงการ)');
+        row.querySelector('small').textContent=(x.why==='conflict'?'สำเนาที่แก้ชนกัน · ฉบับของ'+(x.who||'อีกเครื่อง'):x.why==='replaced'?'ฉบับก่อนถูกแทนที่':'ลบเมื่อ '+fmtDT(x.at))+' · ลบถาวรใน '+left+' วัน';
+        row.querySelector('[data-a=r]').onclick=()=>{
+          const cur=app.reports[x.rid];
+          if(cur){
+            if(!confirm('มีรายงานฉบับนี้อยู่แล้ว — แทนที่ด้วยฉบับในถังขยะ?\n(ฉบับปัจจุบันจะย้ายเข้าถังขยะ กู้คืนได้)')) return;
+            trashReport(cur,'replaced');
+          }
+          const r=deepCopy(x.r); r.id=x.rid; app.reports[r.id]=r; histAdd(r,x.why==='conflict'?'conflict':'restore',x.who||'');
+          delete app.trash[x.id]; app.cur=r.id; save(); renderForm(); draw(); toast('กู้คืนรายงานวันที่ '+thDate(r.date,false)+' แล้ว');
+        };
+        row.querySelector('[data-a=d]').onclick=()=>{if(!confirm('ลบถาวร? กู้คืนไม่ได้อีก'))return;delete app.trash[x.id];save();draw()};
+        box.appendChild(row);
+      });
+    };
+    draw();
+  });
+}
+
+/* ---------- ล็อกรายงาน ---------- */
+function sigComplete(r){
+  if(!vis('sign')) return true;
+  try{const S=ensureSigners(r);return SG_ROLES.every(k=>S[k].length&&S[k].every(x=>String(x.name||'').trim()&&x.img))}catch(e){return false}
+}
+function lockReport(r,note){if(!r||r.lock)return;r.lock={t:Date.now(),by:whoAmI()};justLocked=r.id;histAdd(r,'lock',note)}
+function openUnlock(r){
+  openModal('ปลดล็อกเพื่อแก้ไข',mb=>{
+    mb.innerHTML='<p class="sm-note" style="margin-top:0">รายงานนี้ลงนามและส่งออกแล้ว การแก้ไขจะถูกบันทึกไว้ในประวัติพร้อมเหตุผล</p>'+
+      '<label class="fl"><span>เหตุผลที่ต้องแก้ไข (จำเป็น)</span><textarea class="inp" id="ulWhy" rows="3" placeholder="เช่น แก้จำนวนคนงานตามที่ผู้รับจ้างแจ้ง"></textarea></label>'+
+      '<div class="acts2"><button class="btn line sm" id="ulNo" type="button">ยกเลิก</button><button class="btn sm" id="ulGo" type="button">'+ico('pen')+'ปลดล็อก</button></div>';
+    $('ulNo').onclick=closeModal;
+    $('ulGo').onclick=()=>{const w=$('ulWhy').value.trim();if(w.length<4){toast('กรุณาใส่เหตุผลอย่างน้อย 4 ตัวอักษร');return}
+      histAdd(r,'unlock',w); delete r.lock; save(); closeModal(); renderForm(); toast('ปลดล็อกแล้ว — ส่งออก PDF ใหม่เพื่อล็อกอีกครั้ง')};
+  });
+}
+function openHistory(r){
+  openModal('ประวัติของรายงาน',mb=>{
+    const h=(r.hist||[]).slice().reverse();
+    mb.innerHTML=h.length?h.map(x=>'<div class="lrow"><div class="lopen" style="cursor:default"><b>'+esc(HIST_TH[x.act]||x.act)+'</b><small>'+esc(fmtDT(x.t))+' · '+esc(x.by||'')+(x.note?' · '+esc(x.note):'')+'</small></div></div>').join(''):'<p class="muted">ยังไม่มีประวัติ</p>';
+  });
+}
+const recChars=r=>{try{return JSON.stringify(r,(k,v)=>typeof v==='string'&&v.startsWith('data:image/')?'':v).length}catch(e){return 0}};
+function applyLockUI(){
+  const r=R(), form=formEl; if(!form) return;
+  let bar=$('lockBar'); if(!bar){bar=document.createElement('div');bar.id='lockBar';form.parentNode.insertBefore(bar,form)}
+  const big=recChars(r)*3>800000;
+  let h='';
+  if(isLocked(r)) h+='<div class="wxs warn lockb"><svg class="lkic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4.5" y="11" width="15" height="10" rx="2.5"/><path class="shk" d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg><span><b>ล็อกแล้ว</b> · ลงนามและส่งออก PDF เมื่อ '+esc(fmtDT(r.lock.t))+'<br><small>แก้ไขไม่ได้จนกว่าจะปลดล็อก (ต้องระบุเหตุผล)</small></span><button type="button" class="btn line sm" id="lkHist">ประวัติ</button><button type="button" class="btn sm" id="lkOpen">ปลดล็อก</button></div>';
+  else if((r.hist||[]).length) h+='<div class="lockh"><button type="button" class="btn ghost sm" id="lkHist">'+ico('cal')+'ประวัติของรายงาน ('+r.hist.length+')</button></div>';
+  if(big) h+='<div class="wxs warn">'+ico('alert')+'<span>รายงานนี้มีข้อความมากจนใกล้ขีดจำกัดการซิงค์ (1 MB ไม่นับรูป) — ถ้าเกินจะไม่ขึ้นที่อีกเครื่อง ลองแยกรายละเอียดยาว ๆ ไปไว้ในรายงานวันถัดไป</span></div>';
+  bar.innerHTML=h;
+  if(justLocked===r.id){justLocked=null;const lb=bar.querySelector('.lockb');if(lb&&motionOn())lb.classList.add('m-lock')}
+  try{form.inert=isLocked(r)}catch(e){}
+  form.classList.toggle('locked',isLocked(r));
+  const a=$('lkOpen'); if(a) a.onclick=()=>openUnlock(r);
+  const b=$('lkHist'); if(b) b.onclick=()=>openHistory(r);
+}
+
+/* ---------- ตรวจความครบก่อนส่งออก ---------- */
+function pdfChecks(reps){
+  const out=[], pf=PF(), multi=reps.length>1;
+  reps.forEach(r=>{
+    const pr=app.projects[r.projectId]||{}, pre=multi?thDate(r.date,false)+': ':'';
+    const add=(k,t)=>out.push({r,k,t:pre+t});
+    if(!String(pr.name||'').trim()) add('project','ยังไม่ได้ใส่ชื่อโครงการ');
+    if(!String(pr.contractNo||'').trim()) add('project','ยังไม่มีเลขที่สัญญา');
+    if(!String(pr.contractor||'').trim()) add('project','ยังไม่มีชื่อผู้รับจ้าง');
+    if(vis('weather')){ if(wxaPending(r)) add('weather','Rain Check ยังไม่ถึงเวลาสรุป '+pad2(wcfg().sumAt)+':00 น. — สภาพอากาศยังเป็นข้อมูลชั่วคราว');
+      else if(wxEmpty(r.weather)) add('weather','ยังไม่ได้บันทึกสภาพอากาศ') }
+    if(vis('work')&&!r.work.some(w=>String(w.t||'').trim())) add('work','ยังไม่มีรายการงานที่ปฏิบัติ');
+    if(vis('sign')){try{const S=ensureSigners(r);SG_ROLES.forEach(k=>{const lab=(pf.sigLabels&&pf.sigLabels[k])||'ผู้ลงนาม';
+      S[k].forEach((x,i)=>{const n=S[k].length>1?' คนที่ '+(i+1):'';if(!String(x.name||'').trim())add('sign','ยังไม่ใส่ชื่อ '+lab+n);if(!x.img)add('sign','ยังไม่ลงลายมือชื่อ '+lab+n)})})}catch(e){}}
+  });
+  return out;
+}
+function gotoSection(r,k){app.cur=r.id;save();renderForm();showView('editor');setTimeout(()=>{const e=$('sec-'+k);if(e)e.scrollIntoView({block:'start',behavior:'smooth'})},120)}
+
+/* ---------- ตัวอย่างก่อนบันทึก PDF ---------- */
+function pdfPreview(host,landscape,fname,reps){
+  return new Promise(res=>{
+    const W=landscape?1123:794,H=landscape?794:1123;
+    const pages=[...host.querySelectorAll('.pg,.cpg')];
+    const issues=pdfChecks(reps), canLock=reps.every(r=>!isLocked(r)&&sigComplete(r))&&!issues.length;
+    const ov=document.createElement('div'); ov.className='pvw'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-label','ตัวอย่างก่อนบันทึก PDF');
+    ov.innerHTML='<div class="pvh"><div><b>ตัวอย่างก่อนบันทึก PDF</b><small>'+pages.length+' หน้า · A4 '+(landscape?'แนวนอน':'แนวตั้ง')+' · '+esc(fname)+'</small></div><button type="button" class="ib" id="pvX" aria-label="ปิด">'+ico('x')+'</button></div>'+
+      '<div class="pvc">'+(issues.length?'<b>'+ico('alert')+'ตรวจพบ '+issues.length+' จุด</b><div class="pvi">'+issues.slice(0,12).map((x,i)=>'<div><span>'+esc(x.t)+'</span><button type="button" class="btn ghost sm" data-go="'+i+'">ไปแก้</button></div>').join('')+(issues.length>12?'<small>และอีก '+(issues.length-12)+' จุด</small>':'')+'</div>':'<b class="ok">'+ico('ok')+'ข้อมูลครบ พร้อมบันทึก</b>')+'</div>'+
+      '<div class="pvp" id="pvP"></div>'+
+      '<div class="pvf">'+(canLock?'<label class="chk"><input type="checkbox" id="pvLock"'+(PF().autoLock===false?'':' checked')+'> '+ico('ok')+'ล็อกรายงานหลังบันทึก</label>'+
+        (PF().lockSeen?'':'<div class="wxs lockx">'+ico('info')+'<span><b>ล็อกคืออะไร</b> · รายงานที่ลงนามแล้วจะแก้ไม่ได้ เพื่อให้ตรงกับ PDF ที่ส่งไป ถ้าต้องแก้ กด “ปลดล็อก” แล้วใส่เหตุผล ระบบเก็บประวัติไว้ · เปลี่ยนค่าเริ่มต้นได้ที่ ตั้งค่า › ล็อกรายงานหลังบันทึก PDF</span></div>'):'')+
+      (APP_PLATFORM==='windows'?'<p class="sm-note" style="margin:0">ต้องการ PDF ที่ค้นหาข้อความได้: ตั้งค่า › วิธีสร้าง PDF › “พิมพ์ผ่านเบราว์เซอร์” แล้วเลือก Microsoft Print to PDF</p>':'')+
+      '<div class="acts2"><button type="button" class="btn line" id="pvBack">'+ico('pen')+'กลับไปแก้</button><button type="button" class="btn" id="pvGo">'+ico('pdf')+(issues.length?'บันทึก PDF ทั้งที่ยังไม่ครบ':'บันทึก PDF')+'</button></div></div>';
+    document.body.appendChild(ov); document.body.classList.add('pvopen');
+    const box=ov.querySelector('#pvP'), avail=Math.min(box.clientWidth||window.innerWidth,900)-24, s=Math.min(1,avail/W);
+    pages.forEach((p,i)=>{const fr=document.createElement('div');fr.className='pvpg sheets';fr.style.width=Math.round(W*s)+'px';fr.style.height=Math.round(H*s)+'px';
+      const c=p.cloneNode(true); c.removeAttribute('id'); c.style.transform='scale('+s+')'; c.style.transformOrigin='0 0'; c.style.position='absolute'; c.style.left='0'; c.style.top='0';
+      fr.appendChild(c); const n=document.createElement('small'); n.textContent='หน้า '+(i+1)+'/'+pages.length;
+      const w=document.createElement('div'); w.className='pvpw'; w.appendChild(fr); w.appendChild(n); box.appendChild(w)});
+    const done=v=>{ov.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));ov.setAttribute('aria-hidden','true');ov.style.pointerEvents='none';mOut(ov,()=>{ov.remove();if(!document.querySelector('.pvw:not(.m-out)'))document.body.classList.remove('pvopen')},200);res(v)};
+    ov.querySelector('#pvX').onclick=()=>done({go:false});
+    ov.querySelector('#pvBack').onclick=()=>done({go:false});
+    ov.querySelector('#pvGo').onclick=()=>{if(canLock&&!PF().lockSeen){PF().lockSeen=true;save()}};ov.querySelector('#pvGo').addEventListener('click',()=>done({go:true,lock:!!(ov.querySelector('#pvLock')&&ov.querySelector('#pvLock').checked)}));
+    ov.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const x=issues[+b.dataset.go];done({go:false});gotoSection(x.r,x.k)});
+    setTimeout(()=>{const g=ov.querySelector('#pvGo');if(g)g.focus()},50);
+  });
+}
+function afterPdf(reps,fname,lock){
+  reps.forEach(r=>{if(lock&&!isLocked(r))lockReport(r,'ส่งออก '+fname);else histAdd(r,'pdf',fname)});
+  save(); if(curView==='editor'||lock) renderForm();
+}
+
+/* ---------- แถบเตือนสำรองข้อมูล (ไม่ได้เข้าสู่ระบบ) ---------- */
+function backupDue(){
+  try{if(Sync.user)return null}catch(e){}
+  const n=Object.keys(app.reports).length, lb=PF().lastBackup, days=lb?dayDiff(lb,todayS()):null;
+  if(!lb&&n>=3) return 'ยังไม่เคยสำรองข้อมูล — ถ้าเครื่องหาย หรือถอนแอป ข้อมูลจะหายทั้งหมด';
+  if(lb&&days>=7) return 'ไม่ได้สำรองข้อมูลมา '+days+' วัน';
+  return null;
+}
+function backupBannerHTML(){const t=backupDue();return t?'<div class="wxs warn bkb">'+ico('alert')+'<span><b>'+esc(t)+'</b><br><small>ส่งออกไฟล์ .json เก็บไว้ หรือเข้าสู่ระบบเพื่อซิงค์อัตโนมัติ</small></span><button type="button" class="btn sm" id="bkNow">'+ico('dl')+'สำรองตอนนี้</button></div>':''}
+function doBackup(){
+  const blob=new Blob([JSON.stringify({format:'daily-report-v1',app})],{type:'application/json'});
+  return saveFile('daily-report-backup-'+todayS()+'.json',blob).then(ok=>{
+    if(!ok) return false;
+    PF().lastBackup=todayS();save();toast('ส่งออกไฟล์สำรองแล้ว — เก็บไฟล์ .json ไว้ในที่ปลอดภัย');if(curView==='home')renderHome();return true;
+  });
+}
+
+/* ---------- นโยบายความเป็นส่วนตัว ---------- */
+function openPrivacy(){
+  openModal('ความเป็นส่วนตัวของข้อมูล',mb=>{
+    mb.innerHTML='<div class="prv">'+
+      '<p><b>ข้อมูลที่แอปเก็บ</b> รายงานประจำวัน ข้อมูลโครงการ รูปภาพ ลายมือชื่อ ชื่อผู้ลงนาม และอีเมลที่ใช้เข้าสู่ระบบ</p>'+
+      '<p><b>ตำแหน่ง (GPS)</b> เก็บเมื่อคุณกด “ใช้ตำแหน่งปัจจุบัน” ในหัวข้อโครงการ และเมื่อตอบ Rain Check (ปิดได้ใน ตั้งค่า › วิดเจ็ต Rain Check) ใช้หาว่าอยู่หมู่บ้านไหน เพื่อรวมสภาพอากาศกลาง</p>'+
+      '<p><b>ที่เก็บ</b> เก็บในเครื่องนี้ ถ้าเข้าสู่ระบบ จะซิงค์ไปที่บัญชีของคุณบน Google Firebase ซึ่งอ่านได้เฉพาะบัญชีของคุณ</p>'+
+      '<p><b>ส่งให้บริการภายนอก</b> พิกัดของหมู่บ้านถูกส่งไปที่ Open-Meteo และกรมอุตุนิยมวิทยา (ถ้าใส่ key) เพื่อขอข้อมูลสภาพอากาศ · ไม่มีโฆษณา ไม่ขายข้อมูล</p>'+
+      '<p><b>ลบข้อมูล</b> ลบรายงานได้ทีละฉบับ (อยู่ในถังขยะ '+TRASH_DAYS+' วัน) · ลบบัญชีและข้อมูลบนเซิร์ฟเวอร์ทั้งหมดได้ที่ บัญชีและการซิงค์ › ลบบัญชี</p></div>';
+  });
+}
 
 /* --- กำลังคน --- */
 REND.workforce=b=>{
@@ -1744,8 +2040,9 @@ REND.sign=b=>{
 
 /* ============ หน้าต่างย่อย ============ */
 const modal=$('modal');
-function openModal(title,build){$('mt').textContent=title;const mb=$('mbody');mb.innerHTML='';modal.hidden=false;build(mb)}
-function closeModal(){modal.hidden=true;$('mbody').innerHTML=''}
+let mTok=0;
+function openModal(title,build){mTok++;modal.classList.remove('m-out');$('mt').textContent=title;const mb=$('mbody');mb.innerHTML='';modal.hidden=false;build(mb)}
+function closeModal(){if(modal.hidden)return;const tk=++mTok;mOut(modal,()=>{if(tk!==mTok)return;modal.hidden=true;$('mbody').innerHTML=''},180)}
 $('mclose').innerHTML=ico('x'); $('mclose').onclick=closeModal;
 modal.addEventListener('mousedown',e=>{if(e.target===modal)closeModal()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)closeModal()});
@@ -1790,18 +2087,21 @@ function openSettings(){
      '<h4>รูปแบบหน้าจอ (Mobile UI / Desktop UI)</h4><div class="uisw" id="uiSwSet">'+uiSwHTML()+'</div><p class="sm-note">มือถือ: เมนูลอยด้านล่าง แนวตั้ง · คอมพิวเตอร์: แถบเมนูด้านข้างและแผงสรุปด้านขวา (เปิดบนมือถือจะย่อให้พอดีจอ)</p>'+
      '<h4>แบบอักษร (ใช้กับหน้าจอและ PDF)</h4><div class="seg" id="segFont"><button type="button" data-v="plex">ทันสมัย<br><small>IBM Plex Sans Thai</small></button><button type="button" data-v="sarabun">ฟอนต์ราชการ (สารบรรณ)<br><small>TH Sarabun New</small></button></div>'+
      '<p class="sm-note">ถ้าเครื่องมีฟอนต์ TH Sarabun New ติดตั้งอยู่ ระบบจะใช้ตัวนั้น ถ้าไม่มีจะใช้ Sarabun ที่โหลดจากเว็บ (หน้าตาใกล้เคียงกัน ต้องต่ออินเทอร์เน็ตครั้งแรก) ระบบขยายขนาดตัวอักษรให้อัตโนมัติเพราะฟอนต์ราชการมีขนาดเล็กกว่า</p>'+
-     '<h4>วิธีสร้าง PDF</h4><div class="seg" id="segPdf"><button type="button" data-v="auto">ภาพคมชัด (แนะนำ)<br><small>ดาวน์โหลดไฟล์ทันที</small></button><button type="button" data-v="print">พิมพ์ผ่านเบราว์เซอร์<br><small>ตัวอักษรคมที่สุด เลือกข้อความได้</small></button></div>'+
-     '<p class="sm-note">แบบ “พิมพ์ผ่านเบราว์เซอร์” จะเปิดหน้าต่างพิมพ์ ให้เลือกปลายทางเป็น Save as PDF / บันทึกเป็น PDF (ขนาดกระดาษ A4 ไม่ต้องตั้งขอบ)</p>'+
+     (APP_PLATFORM==='android'?'':'<h4>วิธีสร้าง PDF</h4><div class="seg" id="segPdf"><button type="button" data-v="auto">ภาพคมชัด (แนะนำ)<br><small>ดาวน์โหลดไฟล์ทันที</small></button><button type="button" data-v="print">พิมพ์ผ่านเบราว์เซอร์<br><small>ตัวอักษรคมที่สุด เลือกข้อความได้</small></button></div>'+
+     '<p class="sm-note">แบบ “พิมพ์ผ่านเบราว์เซอร์” จะเปิดหน้าต่างพิมพ์ ให้เลือกปลายทางเป็น Save as PDF / บันทึกเป็น PDF (ขนาดกระดาษ A4 ไม่ต้องตั้งขอบ)</p>')+
+     '<h4>การเคลื่อนไหว (แอนิเมชัน)</h4><div class="seg" id="segMotion"><button type="button" data-v="on">เปิด<br><small>ปุ่มยุบเมื่อกด · หน้าต่างเลื่อน</small></button><button type="button" data-v="off">ปิด<br><small>นิ่ง เหมาะกับเครื่องช้า</small></button></div>'+
+     '<h4>ล็อกรายงานหลังบันทึก PDF</h4><div class="seg" id="segLock"><button type="button" data-v="on">ล็อกให้เสมอ<br><small>แก้ต้องปลดล็อก + เหตุผล</small></button><button type="button" data-v="off">ไม่ล็อกเอง<br><small>เลือกทีละครั้งตอนบันทึก</small></button></div>'+
      '<h4>แสดง / ซ่อนหัวข้อ</h4><p class="muted" style="margin-top:0">หัวข้อที่ปิดไว้จะไม่แสดงทั้งในฟอร์มและใน PDF</p>'+
      SECTIONS.map(s=>'<label class="sw"><span class="ic">'+ico(s.i)+'</span><span class="tx">'+s.n+'</span><input type="checkbox" data-k="'+s.k+'"'+(vis(s.k)?' checked':'')+'><span class="tg"></span></label>').join('')+
      '<h4>ตำแหน่งลายเซ็นใน PDF</h4><div class="seg" id="segSig"><button type="button" data-v="before">ก่อนภาพประกอบ</button><button type="button" data-v="after">ท้ายเอกสาร</button></div>'+
      '<h4>จำนวนภาพต่อแถวใน PDF</h4><div class="seg" id="segCol"><button type="button" data-v="1">1 ภาพ</button><button type="button" data-v="2">2 ภาพ</button><button type="button" data-v="3">3 ภาพ</button></div>'+
+     '<h4>ความเป็นส่วนตัว</h4><button class="btn line block sy-set" id="setPriv" type="button">'+ico('eyeoff')+'<span>ข้อมูลที่แอปเก็บ และการลบข้อมูล</span></button>'+
      '<h4>เกี่ยวกับแอป</h4><button class="btn line block sy-set" id="setAbout" type="button">'+ico('info')+'<span>Daily Report '+verTxt()+'</span><span class="upd-dot" data-upd-dot hidden>มีอัปเดต</span></button>';
-    $('setAcct').onclick=openAccount; Sync.paintBadges(); $('setWidget').onclick=openWidgetSettings;
+    $('setAcct').onclick=openAccount; Sync.paintBadges(); $('setWidget').onclick=openWidgetSettings; $('setPriv').onclick=openPrivacy;
     $('setAbout').onclick=openAbout; Upd.paint();
     mb.querySelectorAll('input[data-k]').forEach(i=>i.onchange=()=>{pf.sections[i.dataset.k]=i.checked;save();renderForm()});
     const seg=(id,get,set)=>{const w=$(id);const m=()=>w.querySelectorAll('button').forEach(b=>b.classList.toggle('on',String(get())===b.dataset.v));m();w.querySelectorAll('button').forEach(b=>b.onclick=()=>{set(b.dataset.v);save();m()})};
-    seg('segFont',()=>pf.font||'plex',v=>{pf.font=v;applyFont();_fontCss=null}); seg('segPdf',()=>pf.pdfMode||'auto',v=>{pf.pdfMode=v}); seg('segSig',()=>pf.sigPos,v=>pf.sigPos=v); seg('segCol',()=>pf.photoCols,v=>pf.photoCols=+v);
+    seg('segFont',()=>pf.font||'plex',v=>{pf.font=v;applyFont();_fontCss=null}); if($('segPdf'))seg('segPdf',()=>pf.pdfMode||'auto',v=>{pf.pdfMode=v}); seg('segLock',()=>pf.autoLock===false?'off':'on',v=>{pf.autoLock=v==='on'}); seg('segMotion',()=>pf.motion===false?'off':'on',v=>{pf.motion=v==='on';applyMotion()}); seg('segSig',()=>pf.sigPos,v=>pf.sigPos=v); seg('segCol',()=>pf.photoCols,v=>pf.photoCols=+v);
   });
 }
 
@@ -1906,6 +2206,7 @@ function openReports(){
   openModal('รายงานของฉัน',mb=>{
     const all=Object.values(app.reports).sort((a,b)=>b.date.localeCompare(a.date)||b.created-a.created);
     mb.innerHTML='<button class="btn block" id="rNew" type="button">'+ico('plus')+'สร้างรายงานฉบับใหม่</button><div style="margin-top:12px" id="rList"></div>'+
+     '<button class="btn ghost sm" id="rTrash" type="button">'+ico('trash')+'ถังขยะ ('+Object.values(app.trash||{}).filter(x=>x&&x.r).length+')</button>'+
      '<h4>พื้นที่เก็บข้อมูลในเครื่องนี้</h4><div class="stbox" id="stBox">กำลังตรวจสอบ…</div>'+
      '<h4>สำรอง / ย้ายข้อมูล</h4><div class="acts"><button class="btn line" id="rExp" type="button">'+ico('dl')+'ส่งออกข้อมูลทั้งหมดเป็นไฟล์ .json</button><button class="btn line" id="rImp" type="button">'+ico('ul')+'นำเข้าจากไฟล์ .json</button><input type="file" id="rFile" accept=".json,application/json" hidden></div>';
     const box=$('rList');
@@ -1916,15 +2217,15 @@ function openReports(){
       row.querySelector('small').textContent=(pr.name||'(ยังไม่ตั้งชื่อโครงการ)')+' · '+r.work.length+' งาน · '+r.photos.length+' ภาพ';
       row.querySelector('.lopen').onclick=()=>{app.cur=r.id;save();closeModal();renderForm();showView('editor')};
       row.querySelector('.ib').onclick=()=>{
-        if(!confirm('ลบรายงานวันที่ '+thDate(r.date,false)+' ?')) return;
-        delete app.reports[r.id];
+        if(!confirm('ย้ายรายงานวันที่ '+thDate(r.date,false)+' ไปถังขยะ?\n(กู้คืนได้ภายใน '+TRASH_DAYS+' วัน)'+(r.lock?'\n\n⚠ รายงานนี้ลงนามและล็อกแล้ว':''))) return;
+        trashReport(r,'deleted');
         if(!Object.keys(app.reports).length){const n=makeReport(r.projectId,todayS(),null);app.reports[n.id]=n}
         if(!app.reports[app.cur]) app.cur=Object.values(app.reports).sort((a,b)=>b.date.localeCompare(a.date))[0].id;
         save();renderForm();openReports();
       };
       box.appendChild(row);
     });
-    $('rNew').onclick=newReportFlow; fillStorage();
+    $('rNew').onclick=newReportFlow; fillStorage(); $('rTrash').onclick=openTrash;
     $('rExp').onclick=()=>{
       const blob=new Blob([JSON.stringify({format:'daily-report-v1',app})],{type:'application/json'});
       saveFile('daily-report-backup-'+todayS()+'.json',blob).then(ok=>{
@@ -1939,7 +2240,7 @@ function openReports(){
         const j=cleanData(JSON.parse(await f.text())), src=j.app||j;
         if(!src.reports||!src.projects) throw new Error('bad');
         if(!confirm('นำเข้า '+Object.keys(src.reports).length+' รายงาน? (รายงานที่ id ซ้ำกันจะถูกแทนที่ ข้อมูลอื่นยังอยู่)')) return;
-        Object.assign(app.projects,src.projects); Object.assign(app.reports,src.reports); if(src.weather&&typeof src.weather==='object'){if(!app.weather)app.weather={};Object.keys(src.weather).forEach(k=>{if(!BADK.has(k)&&!app.weather[k])app.weather[k]=src.weather[k]})} if(src.disasters&&typeof src.disasters==='object'){if(!app.disasters)app.disasters={};Object.keys(src.disasters).forEach(k=>{if(!BADK.has(k)&&!app.disasters[k])app.disasters[k]=src.disasters[k]})} ['wxAuto','rainLog'].forEach(c=>{if(src[c]&&typeof src[c]==='object'){if(!app[c])app[c]={};Object.keys(src[c]).forEach(k=>{if(!BADK.has(k)&&!app[c][k])app[c][k]=src[c][k]})}}); migrateSigners(); wxApplyAll(); dzApplyAll(); wxaApplyAll();
+        Object.assign(app.projects,src.projects); Object.keys(src.reports).forEach(k=>{const o=app.reports[k];if(o&&JSON.stringify(o)!==JSON.stringify(src.reports[k]))trashReport(o,'replaced')}); Object.assign(app.reports,src.reports); if(src.trash&&typeof src.trash==='object'){if(!app.trash)app.trash={};Object.keys(src.trash).forEach(k=>{if(!BADK.has(k)&&!app.trash[k])app.trash[k]=src.trash[k]})} if(src.weather&&typeof src.weather==='object'){if(!app.weather)app.weather={};Object.keys(src.weather).forEach(k=>{if(!BADK.has(k)&&!app.weather[k])app.weather[k]=src.weather[k]})} if(src.disasters&&typeof src.disasters==='object'){if(!app.disasters)app.disasters={};Object.keys(src.disasters).forEach(k=>{if(!BADK.has(k)&&!app.disasters[k])app.disasters[k]=src.disasters[k]})} ['wxAuto','rainLog'].forEach(c=>{if(src[c]&&typeof src[c]==='object'){if(!app[c])app[c]={};Object.keys(src[c]).forEach(k=>{if(!BADK.has(k)&&!app[c][k])app[c][k]=src[c][k]})}}); migrateSigners(); wxApplyAll(); dzApplyAll(); wxaApplyAll();
         if(src.profile&&!PF().org&&!PF().logo){app.profile={...defaultProfile(),...src.profile,sections:{...defaultProfile().sections,...(src.profile.sections||{})}}}
         if(!app.reports[app.cur]) app.cur=Object.keys(app.reports)[0];
         save();closeModal();renderForm();toast('นำเข้าข้อมูลแล้ว');
@@ -3120,8 +3421,13 @@ async function renderPageCanvas(el,w,h,ctx){
   segmentThai(el);
   return html2canvas(el,{scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false,width:w,height:h,windowWidth:w,scrollX:0,scrollY:0,onclone:async d=>{try{await d.fonts.ready}catch(x){}}});
 }
-async function savePages(host,landscape,fname){
-  if((PF().pdfMode||'auto')==='print'||!window.jspdf){
+async function savePages(host,landscape,fname,reps){
+  reps=(reps||[R()]).filter(Boolean);
+  const pv=await pdfPreview(host,landscape,fname,reps);
+  if(!pv.go){host.remove();setSt('ok','ยกเลิกการบันทึก PDF');return}
+  const usePrint=((PF().pdfMode||'auto')==='print'&&APP_PLATFORM!=='android')||!window.jspdf;
+  if(usePrint){
+    afterPdf(reps,fname,pv.lock);
     const st=document.createElement('style');st.id='pgstyle';st.textContent='@page{size:A4 '+(landscape?'landscape':'portrait')+';margin:0}';document.head.appendChild(st);
     const oldT=document.title; document.title=fname.replace(/\.pdf$/i,'');
     document.body.classList.add('printing');
@@ -3135,9 +3441,10 @@ async function savePages(host,landscape,fname){
     setSt('wait','สร้าง PDF หน้า '+(k+1)+'/'+pgs.length+'…');
     const c=await renderPageCanvas(pgs[k],w,h,ctx);
     if(k)pdf.addPage();
-    pdf.addImage(c.toDataURL('image/jpeg',0.93),'JPEG',0,0,landscape?297:210,landscape?210:297);
+    pdf.addImage(c.toDataURL('image/jpeg',0.88),'JPEG',0,0,landscape?297:210,landscape?210:297);
   }
-  await saveFile(fname,pdf.output('blob')); host.remove(); setSt('ok','สร้าง PDF แล้ว '+hhmm());
+  const ok=await saveFile(fname,pdf.output('blob')); host.remove(); setSt('ok','สร้าง PDF แล้ว '+hhmm());
+  if(ok!==false) afterPdf(reps,fname,pv.lock);
 }
 async function runExport(btn,lab,label,job){
   const old=lab?lab.textContent:'';
@@ -3148,7 +3455,7 @@ async function runExport(btn,lab,label,job){
   finally{window.scrollTo(sx,sy);btn.disabled=false;if(lab)lab.textContent=old}
 }
 $('pdfbtn').addEventListener('click',()=>runExport($('pdfbtn'),$('pdflabel'),'กำลังสร้าง PDF...',async()=>{
-  const host=await buildSheets(); await savePages(host,false,'daily-report-'+R().date+'.pdf');
+  const host=await buildSheets(); await savePages(host,false,'daily-report-'+R().date+'.pdf',[R()]);
 }));
 
 /* ============ PDF แบบตาราง (คลาสสิก) แนวนอน ============ */
@@ -3330,7 +3637,7 @@ function openClassic(preset){
       runExport($('clsbtn'),null,'',async()=>{
         toast('กำลังสร้าง PDF แบบตาราง...');
         const host=await buildClassic(o);
-        await savePages(host,true,'daily-log-table-'+reps[0].date+(reps.length>1?'_to_'+reps[reps.length-1].date:'')+'.pdf');
+        await savePages(host,true,'daily-log-table-'+reps[0].date+(reps.length>1?'_to_'+reps[reps.length-1].date:'')+'.pdf',reps);
       });
     };
   });
@@ -3448,8 +3755,8 @@ function renderHome(){
   const cards=[
     {i:'today',t:'รายงานวันนี้',s:ex?'เปิดรายงานที่บันทึกไว้':'สร้างรายงานของวันนี้',f:openToday},
     {i:'cal',t:'ปฏิทินรายงาน',s:'ดูย้อนหลังรายวัน',f:()=>openCalendar()},
-    {i:'table',t:'PDF แบบตาราง',s:'แนวนอน คลาสสิก',f:()=>openClassic()},
-    {i:'pdf',t:'PDF แบบการ์ด',s:'แนวตั้ง ทันสมัย',f:()=>$('pdfbtn').click()},
+    {i:'table',t:'PDF แบบตาราง',s:'สรุปหลายวัน · แนวนอน',f:()=>openClassic()},
+    {i:'pdf',t:'PDF แบบการ์ด',s:'รายงานรายวัน · แนวตั้ง',f:()=>$('pdfbtn').click()},
     {i:'sheet',t:'ปร.4 / BOQ',s:'น้ำหนักงานตามมูลค่า',f:()=>openBoq(pid)},
     {i:'chart',t:'ภาพรวม S-Curve',s:'แผน เทียบ ผลงานจริง',f:()=>openSCurve(pid)},
     {i:'alert',t:'ประกาศภัยพิบัติ',s:(()=>{const n=Object.values(app.disasters||{}).filter(dzActive).length;return n?'มีผลอยู่ '+n+' ประกาศ':'เขตช่วยเหลือผู้ประสบภัย'})(),f:openDisasters}
@@ -3467,13 +3774,14 @@ function renderHome(){
       '<b class="hs-num">'+(a==null?'—':fmtN(a,2)+'%')+'</b>'+
       '<div class="hs-bar"><i style="width:'+Math.min(100,a||0)+'%"></i>'+(pl!=null?'<u style="left:calc('+Math.min(100,pl)+'% - 1px)"></u>':'')+'</div>'+
       '<div class="hs-stats"><div><small>แผนงานสะสม</small><b>'+(pl==null?'—':fmtN(pl,2)+'%')+'</b></div><div><small>ผลต่าง</small><b'+(d==null?'':' style="color:'+(d>=0?'var(--done)':'var(--warn)')+'"')+'>'+(d==null?'—':(d>=0?'+':'')+fmtN(d,2)+'%')+'</b></div><div><small>ระยะเวลาสัญญา</small><b>'+esc(dayTxt)+'</b>'+(dayRem?'<small>'+esc(dayRem)+'</small>':'')+'</div></div></div>'+
-    rcHomeHTML()+
+    backupBannerHTML()+rcHomeHTML()+
     '<div class="tiles">'+cards.map(c=>'<button type="button" class="tile"><div class="tile-top"><span class="hc-i">'+ico(c.i)+'</span><span class="ar">'+ico('arrowur')+'</span></div><div><b>'+esc(c.t)+'</b><small>'+esc(c.s)+'</small></div></button>').join('')+'</div>'+
     '<div class="hhist-wrap"><div class="hhist-h"><h2>ประวัติรายงาน</h2><button type="button" id="h-all">ดูทั้งหมด</button></div><div class="hhist" id="hhist">'+histHTML()+'</div></div>'+
     '<button type="button" class="h-ver" id="h-ver">Daily Report '+esc(verTxt())+' · '+esc(PLAT_TH[APP_PLATFORM])+'<span class="upd-dot" data-upd-dot hidden>มีอัปเดต</span></button>'+
    '</div>';
   h.querySelectorAll('.tile').forEach((c,i)=>c.onclick=cards[i].f);
   { const rc=$('rcHome'); if(rc){ rcBind(rc); if(rcFlash&&rcFlash.until>Date.now()) setTimeout(()=>{if(curView==='home'&&rcFlash&&rcFlash.until<=Date.now()+50)renderHome()},Math.max(0,rcFlash.until-Date.now()+60)); } }
+  {const b=$('bkNow');if(b)b.onclick=()=>doBackup()}
   $('h-acct').onclick=openAccount; Sync.paintBadges();
   $('h-ver').onclick=openAbout; {const u=$('h-upd');if(u)u.onclick=openAbout} Upd.paint();
   $('h-menu').onclick=openSettings; $('h-date').onclick=()=>openCalendar(); $('h-all').onclick=openReports;
@@ -3521,6 +3829,7 @@ function dzLine(d){
 }
 const dzRemoveLine=(txt,line)=>txt.split('\n').filter(x=>x!==line).join('\n').replace(/^\n+/,'');
 function dzApply(r){
+  if(r&&r.lock) return false;
   if(!app.disasters) app.disasters={};
   const p=app.projects[r.projectId]; if(!p) return false;
   let txt=String(r.issues||''), ch=false;
@@ -3731,6 +4040,25 @@ const Sync=(()=>{
     set('wait','เข้าสู่ระบบแล้ว · กำลังซิงค์…');
     await pass(true);
   }
+  async function deleteAccount(pw,prog){ /* v1.4: ลบข้อมูลบนเซิร์ฟเวอร์ทั้งหมด แล้วลบบัญชี (ต้องยืนยันรหัสผ่าน) */
+    if(!auth) throw new SErr('ยังไม่ได้เข้าสู่ระบบ','AUTH',401);
+    const email=auth.email;
+    const j=await authCall('signInWithPassword',{email,password:pw,returnSecureToken:true});
+    await takeTok(j,email); clearTimeout(timer); busy=true;
+    try{
+      let n=0;
+      for(const coll of ['recs','imgs']){
+        for(let guard=0;guard<500;guard++){
+          const t=await token();
+          const res=await http(base()+'/users/'+auth.uid+'/'+coll+'?pageSize=200&mask.fieldPaths=n',{headers:{'Authorization':'Bearer '+t}});
+          const docs=(res&&res.documents)||[]; if(!docs.length) break;
+          await fs(':commit',{writes:docs.map(d=>({delete:d.name}))}); n+=docs.length; if(prog) prog(n);
+        }
+      }
+      await http(AUTH+'delete?key='+encodeURIComponent(cfg.apiKey),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({idToken:auth.id})});
+      return n;
+    }finally{busy=false}
+  }
   async function resetPw(email){await authCall('sendOobCode',{requestType:'PASSWORD_RESET',email:String(email||'').trim()})}
   async function logout(wipe){
     clearTimeout(timer);
@@ -3765,6 +4093,7 @@ const Sync=(()=>{
     for(const id of Object.keys(app.disasters||{})) m.set('d_'+id,app.disasters[id]);
     for(const id of Object.keys(app.wxAuto||{})) m.set('a_'+id,app.wxAuto[id]);
     for(const id of Object.keys(app.rainLog||{})) m.set('k_'+id,app.rainLog[id]);
+    for(const id of Object.keys(app.trash||{})) m.set('x_'+id,app.trash[id]);
     return m;
   }
   function isPristine(){
@@ -3776,8 +4105,8 @@ const Sync=(()=>{
   }
   function applyRec(key,obj){
     if(key==='pf'){if(obj){const ui=PF().uiMode;app.profile=normProfile(obj,ui)}return}
-    if(!app.weather) app.weather={}; if(!app.disasters) app.disasters={}; if(!app.wxAuto) app.wxAuto={}; if(!app.rainLog) app.rainLog={};
-    const coll=key.startsWith('p_')?app.projects:key.startsWith('r_')?app.reports:key.startsWith('w_')?app.weather:key.startsWith('d_')?app.disasters:key.startsWith('a_')?app.wxAuto:key.startsWith('k_')?app.rainLog:null; if(!coll) return;
+    if(!app.weather) app.weather={}; if(!app.disasters) app.disasters={}; if(!app.wxAuto) app.wxAuto={}; if(!app.rainLog) app.rainLog={}; if(!app.trash) app.trash={};
+    const coll=key.startsWith('p_')?app.projects:key.startsWith('r_')?app.reports:key.startsWith('w_')?app.weather:key.startsWith('d_')?app.disasters:key.startsWith('a_')?app.wxAuto:key.startsWith('k_')?app.rainLog:key.startsWith('x_')?app.trash:null; if(!coll) return;
     const id=key.slice(2); if(BADK.has(id)) return;
     if(!obj){delete coll[id];return}
     if(key.startsWith('r_')){if(!obj.projectId||typeof obj.date!=='string') return; obj.id=id}
@@ -3846,7 +4175,7 @@ const Sync=(()=>{
         return {key:(f.key&&f.key.stringValue)||'',j:(f.j&&f.j.stringValue)||'',del:!!(f.del&&f.del.booleanValue),u,ms:Date.parse(u)||0}}).filter(x=>x.key);
       let maxMs=Date.parse(meta.cur)||0;
       if(fresh&&isPristine()&&rows.some(x=>x.key.startsWith('r_')&&!x.del)){
-        app.projects={};app.reports={};app.weather={};app.disasters={};app.wxAuto={};app.rainLog={};dirty.clear();loc=new Map();
+        app.projects={};app.reports={};app.weather={};app.disasters={};app.wxAuto={};app.rainLog={};app.trash={};dirty.clear();loc=new Map();
       }
       if(fresh){rows.forEach(x=>{if(dirty.has(x.key)&&!meta.r[x.key])meta.r[x.key]={h:'',d:0}})}  // เครื่องใหม่: ถ้าชนกัน ให้ข้อมูลบนเซิร์ฟเวอร์ชนะ
       const changed=[];
@@ -3854,7 +4183,11 @@ const Sync=(()=>{
         if(x.ms>maxMs) maxMs=x.ms;
         const m=meta.r[x.key];
         if(m&&m.s===x.u) continue;
-        if(dirty.has(x.key)||gone.has(x.key)){const ld=m&&m.d!=null?m.d:0;if(ld>x.ms)continue}
+        const both=dirty.has(x.key)&&x.key.startsWith('r_')&&snap.get(x.key)&&snap.get(x.key).j!==x.j; /* v1.4: แก้พร้อมกันสองเครื่อง */
+        if(dirty.has(x.key)||gone.has(x.key)){const ld=m&&m.d!=null?m.d:0;if(ld>x.ms){
+          if(both&&!x.del){try{conflictKeep(x.key.slice(2),cleanData(await deser(x.j)),'อีกเครื่อง',x.ms);again=true}catch(e){}}
+          continue}}
+        if(both&&loc.get(x.key)) conflictKeep(x.key.slice(2),loc.get(x.key),'เครื่องนี้',m&&m.d||0);
         let obj=null;
         if(!x.del){try{obj=cleanData(await deser(x.j))}catch(e){console.warn('skip',x.key,e);continue}}
         applyRec(x.key,obj); dirty.delete(x.key); gone.delete(x.key);
@@ -3866,6 +4199,8 @@ const Sync=(()=>{
         changed.forEach(k=>{const o=loc.get(k);if(o){const j=ser(o);meta.r[k].h=h53(j)+j.length.toString(36)}else meta.r[k].h='DEL'});
         await dbSet('app',app); await saveMeta(); refreshUI(changed);
       }
+      if(conflictSeen){const n=conflictSeen;conflictSeen=0;await dbSet('app',app);again=true;
+        setTimeout(()=>toast('พบรายงานที่ถูกแก้พร้อมกันจากสองเครื่อง '+n+' ฉบับ — เก็บอีกฉบับไว้ในถังขยะแล้ว (รายงานของฉัน › ถังขยะ)'),1800)}
       /* 3) ส่งของที่แก้ในเครื่องขึ้นเซิร์ฟเวอร์ */
       if(gone.size>10&&gone.size>Object.keys(meta.r).length*0.5){
         gone.clear(); toast('ข้ามการลบรายการจำนวนมากบนเซิร์ฟเวอร์เพื่อความปลอดภัย — ถ้าตั้งใจลบ ให้ลบทีละรายการ');
@@ -3926,7 +4261,7 @@ const Sync=(()=>{
     cfg=c||parseCfg(JSON.stringify(SYNC_DEFAULT)); await dbSet('sync:cfg',c);
     set(auth?'wait':'off',configured()?(auth?'กำลังซิงค์…':'ยังไม่ได้เข้าสู่ระบบ'):'ยังไม่ได้ตั้งค่าเซิร์ฟเวอร์ซิงค์');
   }
-  return {start,login,logout,resetPw,pass,changed,setCfg,thMsg,paintBadges,
+  return {start,login,logout,resetPw,deleteAccount,pass,changed,setCfg,thMsg,paintBadges,
     get state(){return st},get user(){return auth&&{email:auth.email,uid:auth.uid}},get configured(){return configured()},
     get cfg(){return cfg},get builtIn(){return !!parseCfg(JSON.stringify(SYNC_DEFAULT))},get last(){return meta&&meta.last},
     on(f){listeners.add(f);return()=>listeners.delete(f)}};
@@ -3947,9 +4282,19 @@ function openAccount(){
           '<div class="acts"><button class="btn" id="syNow" type="button">'+ico('refresh')+'ซิงค์ตอนนี้</button>'+
           '<button class="btn line" id="syOut" type="button">'+ico('logout')+'ออกจากระบบ (เก็บข้อมูลไว้ในเครื่องนี้)</button>'+
           '<button class="btn line danger" id="syWipe" type="button">'+ico('trash')+'ออกจากระบบและล้างข้อมูลในเครื่องนี้</button></div>'+
+          '<details class="sy-admin"><summary>ลบบัญชีและข้อมูลบนเซิร์ฟเวอร์</summary><p class="sm-note">ลบรายงาน รูป และบัญชี '+esc(u.email)+' ออกจากเซิร์ฟเวอร์ถาวร ทุกเครื่องที่เข้าสู่ระบบบัญชีนี้จะไม่ได้รับข้อมูลอีก · ข้อมูลในเครื่องนี้ยังอยู่ (ส่งออกสำรองไว้ก่อนได้)</p>'+
+          '<input class="inp" id="syDelPw" type="password" autocomplete="current-password" placeholder="ยืนยันด้วยรหัสผ่าน"><p class="sm-note" id="syDelMsg" role="alert" style="color:var(--warn)"></p><button class="btn line danger" id="syDel" type="button">'+ico('trash')+'ลบบัญชีถาวร</button></details>'+
+          '<button class="btn ghost sm" id="syPriv" type="button">'+ico('info')+'ความเป็นส่วนตัวของข้อมูล</button>'+
           '<p class="sm-note">ใช้เครื่องร่วมกับผู้อื่น? เลือก “ล้างข้อมูลในเครื่องนี้” — ข้อมูลยังอยู่ครบบนเซิร์ฟเวอร์ เข้าสู่ระบบใหม่เมื่อไรก็ดึงกลับมาได้</p>'+admin+
           '<p class="sm-note">Daily Report '+verTxt()+'</p>';
         $('syNow').onclick=()=>Sync.pass();
+        $('syPriv').onclick=openPrivacy;
+        $('syDel').onclick=async()=>{const pw=$('syDelPw').value, m=t=>{$('syDelMsg').textContent=t};
+          if(pw.length<6) return m('กรุณาใส่รหัสผ่านเพื่อยืนยัน');
+          if(!confirm('ลบบัญชี '+u.email+' และข้อมูลทั้งหมดบนเซิร์ฟเวอร์ถาวร?\nกู้คืนไม่ได้'))return;
+          $('syDel').disabled=true; m('กำลังลบ…');
+          try{const n=await Sync.deleteAccount(pw,k=>m('กำลังลบ… '+k+' รายการ'));await Sync.logout(false);closeModal();toast('ลบบัญชีและข้อมูลบนเซิร์ฟเวอร์แล้ว ('+n+' รายการ) — ข้อมูลในเครื่องนี้ยังอยู่')}
+          catch(err){$('syDel').disabled=false;m(Sync.thMsg(err))}};
         $('syOut').onclick=async()=>{if(!confirm('ออกจากระบบ? ข้อมูลในเครื่องนี้ยังอยู่ แต่จะไม่ซิงค์จนกว่าจะเข้าสู่ระบบอีกครั้ง'))return;await Sync.logout(false);draw()};
         $('syWipe').onclick=async()=>{if(!confirm('ออกจากระบบและลบข้อมูลรายงานทั้งหมดออกจากเครื่องนี้?\n(ข้อมูลที่ซิงค์แล้วยังอยู่บนเซิร์ฟเวอร์ — ถ้าเพิ่งแก้ไขขณะออฟไลน์ ให้กด “ซิงค์ตอนนี้” ก่อน)'))return;await Sync.logout(true);draw()};
       }else{
@@ -4089,14 +4434,14 @@ async function init(){
   askPersist();
   Sync.start();
   Upd.auto();
-  if(!app.wxAuto) app.wxAuto={}; if(!app.rainLog) app.rainLog={};
+  if(!app.wxAuto) app.wxAuto={}; if(!app.rainLog) app.rainLog={}; if(!app.trash) app.trash={};
+  if(trashPurge()) save();
+  applyMotion();
   try{RcNative.init()}catch(e){}
   setInterval(()=>{try{if(wxaApplyAll()){save();rerender('weather');if(curView==='home')renderHome()}}catch(e){}},5*60000);
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){try{if(wxaApplyAll()){save();rerender('weather')}}catch(e){}}});
   setTimeout(()=>{try{WxAuto.run(false)}catch(e){}},2500);
   window.addEventListener('online',()=>{try{WxAuto.run(false)}catch(e){}});
-  const n=Object.keys(app.reports).length, lb=PF().lastBackup, days=lb?dayDiff(lb,todayS()):null;
-  if(((!lb&&n>=3)||(lb&&days>=7))&&!Sync.user) setTimeout(()=>toast('ยังไม่ได้สำรองข้อมูล'+(lb?' มา '+days+' วัน':'')+' — กด “รายงาน” แล้วส่งออกไฟล์ .json ไว้'),1500);
 }
 init();
 </script>

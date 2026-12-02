@@ -113,6 +113,12 @@ console.log('เวอร์ชัน', ver, '· รุ่น', build, '· อ�
 // ไฟล์เว็บเวอร์ชันสำหรับคอมพิวเตอร์ (ไฟล์เดียว เปิดด้วย Chrome) ที่ฝังค่าเซิร์ฟเวอร์แล้ว
 fs.mkdirSync(P('dist'), { recursive: true });
 fs.writeFileSync(P('dist/daily-report.html'), h);
+// v1.4: หน้าเว็บขอลบบัญชี (สำหรับลิงก์ใน Google Play) — ใช้ค่าเซิร์ฟเวอร์ชุดเดียวกับแอป
+if (fs.existsSync(P('src/delete-account.html'))) {
+  const dh = fs.readFileSync(P('src/delete-account.html'), 'utf8');
+  if (!dh.includes(SYNC_LINE)) throw new Error('ไม่พบจุดตั้งค่าซิงค์ใน delete-account.html');
+  fs.writeFileSync(P('dist/delete-account.html'), dh.replace(SYNC_LINE, 'const SYNC_DEFAULT=' + JSON.stringify(fb) + ';'));
+}
 function rep(a, b, all = false) {
   const hit = typeof a === 'string' ? h.includes(a) : a.test(h);
   if (!hit) throw new Error('ไม่พบข้อความที่จะแทนที่: ' + String(a).slice(0, 90));

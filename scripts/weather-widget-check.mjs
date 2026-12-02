@@ -54,12 +54,12 @@ for (const [w, h] of [[390, 844], [360, 640], [1366, 850]]) {
   await page.evaluate(() => WxAuto.run(true));
   await page.waitForFunction(() => Object.keys(app.wxAuto || {}).length > 0, null, { timeout: 10000 });
   await page.evaluate(() => { openToday() });
-  await page.waitForSelector('#wxAutoChk', { timeout: 10000 });
+  await page.waitForSelector('#wxaSrc [data-v=web]', { timeout: 10000 });
   page.once('dialog', d => d.accept());
-  await page.evaluate(() => { const c = $('wxAutoChk'); c.scrollIntoView({ block: 'center' }); c.click() });
+  await page.evaluate(() => { const c = document.querySelector('#wxaSrc [data-v=web]'); c.scrollIntoView({ block: 'center' }); c.click() });
   await page.waitForTimeout(400);
   const wx = await page.evaluate(() => ({ auto: !!R().wxAuto, w: R().weather, txt: (document.querySelector('.wxa small') || {}).textContent || '' }));
-  ok(`ติ๊กใช้ข้อมูลอัตโนมัติ → เติมช่องสภาพอากาศ ${w}px`, wx.auto && wx.w.sel.includes('rain') && wx.w.slots.includes('p'), JSON.stringify(wx.w));
+  ok(`กด “พยากรณ์” → เติมช่องสภาพอากาศ ${w}px`, wx.auto && wx.w.sel.includes('rain') && wx.w.slots.includes('p'), JSON.stringify(wx.w));
   // v1.3.5: แหล่ง Rain Check อย่างเดียว · ช่วงเวลา · สรุปตามเวลาที่ตั้ง (ไม่ผสมกับข้อมูลเว็บ)
   const fld = await page.evaluate(() => {
     const r = R(), ak = areaKey(PR()), base = new Date(todayS() + 'T00:00:00').getTime();

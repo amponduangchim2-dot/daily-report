@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://identitytoolkit.googleapis.com https://firestore.googleapis.com">
+<meta name="robots" content="noindex">
+<title>ลบบัญชี Daily Report</title>
+<style>
+  body{margin:0;font-family:"IBM Plex Sans Thai","Sarabun",system-ui,sans-serif;background:#0d1414;color:#e8eeee;line-height:1.6}
+  main{max-width:520px;margin:0 auto;padding:28px 20px 48px}
+  h1{font-size:24px;margin:0 0 6px}
+  p{margin:0 0 12px;color:#b9c4c4}
+  .card{background:#151f1f;border:1px solid #263434;border-radius:18px;padding:18px;margin:18px 0}
+  label{display:block;font-size:14px;margin:10px 0 4px;color:#b9c4c4}
+  input{box-sizing:border-box;width:100%;font:inherit;padding:12px 14px;border-radius:12px;border:1px solid #2c3d3d;background:#0d1414;color:#fff}
+  button{margin-top:16px;width:100%;font:inherit;font-weight:600;padding:13px;border:0;border-radius:999px;background:#c0392b;color:#fff;cursor:pointer}
+  button:disabled{opacity:.5}
+  #msg{margin-top:12px;min-height:1.6em;color:#f0b35f}
+  ul{padding-left:20px;color:#b9c4c4}
+</style>
+</head>
+<body>
+<main>
+  <h1>ลบบัญชีและข้อมูล Daily Report</h1>
+  <p>หน้านี้ลบบัญชีที่ใช้ซิงค์ และข้อมูลทั้งหมดของบัญชีบนเซิร์ฟเวอร์ถาวร:</p>
+  <ul><li>รายงานประจำวัน โครงการ สภาพอากาศ คำตอบ Rain Check</li><li>รูปภาพและลายมือชื่อที่ซิงค์ไว้</li><li>บัญชีอีเมลสำหรับเข้าสู่ระบบ</li></ul>
+  <p>ข้อมูลที่เก็บอยู่ในมือถือ/คอมพิวเตอร์ของคุณเองจะไม่ถูกลบ (ถอนการติดตั้งแอปเพื่อลบ) · ในแอปทำได้ที่ บัญชีและการซิงค์ › ลบบัญชีและข้อมูลบนเซิร์ฟเวอร์</p>
+  <div class="card">
+    <form id="f" onsubmit="return false">
+      <label for="em">อีเมลที่ใช้เข้าสู่ระบบ</label><input id="em" type="email" autocomplete="username" required>
+      <label for="pw">รหัสผ่าน</label><input id="pw" type="password" autocomplete="current-password" required>
+      <button id="go" type="submit">ลบบัญชีถาวร</button>
+      <div id="msg" role="alert"></div>
+    </form>
+  </div>
+  <p style="font-size:13px">ลืมรหัสผ่าน: เปิดแอป › บัญชีและการซิงค์ › ลืมรหัสผ่าน แล้วกลับมาที่หน้านี้</p>
+</main>
+<script>
+const SYNC_DEFAULT={apiKey:'',projectId:''};
+const $=id=>document.getElementById(id), msg=t=>{$('msg').textContent=t};
+const TH={INVALID_LOGIN_CREDENTIALS:'อีเมลหรือรหัสผ่านไม่ถูกต้อง',EMAIL_NOT_FOUND:'ไม่พบบัญชีนี้',INVALID_PASSWORD:'รหัสผ่านไม่ถูกต้อง',TOO_MANY_ATTEMPTS_TRY_LATER:'ลองผิดหลายครั้งเกินไป กรุณารอสักครู่',USER_DISABLED:'บัญชีนี้ถูกปิดใช้งาน'};
+async function call(url,opt){const r=await fetch(url,opt);const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}
+  if(!r.ok){const e=Array.isArray(j)?j[0]:j;const m=(e&&e.error&&(e.error.message||e.error.status))||('HTTP '+r.status);throw new Error(TH[m.split(' ')[0]]||m)}return j}
+$('go').onclick=async()=>{
+  const c=SYNC_DEFAULT; if(!c.apiKey||!c.projectId) return msg('หน้านี้ยังไม่ได้ตั้งค่าเซิร์ฟเวอร์ — ใช้เมนูลบบัญชีในแอปแทน');
+  const email=$('em').value.trim(), password=$('pw').value;
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)||password.length<6) return msg('กรุณาใส่อีเมลและรหัสผ่านให้ถูกต้อง');
+  if(!confirm('ลบบัญชี '+email+' และข้อมูลทั้งหมดบนเซิร์ฟเวอร์ถาวร? กู้คืนไม่ได้')) return;
+  $('go').disabled=true; msg('กำลังตรวจสอบบัญชี…');
+  try{
+    const a=await call('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='+encodeURIComponent(c.apiKey),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password,returnSecureToken:true})});
+    const H={'Authorization':'Bearer '+a.idToken,'Content-Type':'application/json'};
+    const base='https://firestore.googleapis.com/v1/projects/'+c.projectId+'/databases/(default)/documents';
+    let n=0;
+    for(const coll of ['recs','imgs']){
+      for(let g=0;g<500;g++){
+        const res=await call(base+'/users/'+a.localId+'/'+coll+'?pageSize=200&mask.fieldPaths=n',{headers:H});
+        const docs=(res&&res.documents)||[]; if(!docs.length) break;
+        await call(base+':commit',{method:'POST',headers:H,body:JSON.stringify({writes:docs.map(d=>({delete:d.name}))})});
+        n+=docs.length; msg('กำลังลบข้อมูล… '+n+' รายการ');
+      }
+    }
+    await call('https://identitytoolkit.googleapis.com/v1/accounts:delete?key='+encodeURIComponent(c.apiKey),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({idToken:a.idToken})});
+    $('f').reset(); msg('ลบบัญชีและข้อมูลบนเซิร์ฟเวอร์แล้ว ('+n+' รายการ)');
+  }catch(e){$('go').disabled=false;msg('ลบไม่สำเร็จ: '+(e.message||e))}
+};
+</script>
+</body>
+</html>

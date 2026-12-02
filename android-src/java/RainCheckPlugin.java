@@ -8,7 +8,8 @@ import com.getcapacitor.annotation.CapacitorPlugin;
 
 /** สะพานระหว่างหน้าแอป (JS) กับวิดเจ็ต Rain Check
  *  drain()          → คำตอบที่กดจากวิดเจ็ต (JSON array) แล้วล้างคิว
- *  setState({json}) → สกิน สตรีก เลเวล ภารกิจ แล้ววาดวิดเจ็ตใหม่ */
+ *  setState({json}) → สกิน สตรีก เลเวล ภารกิจ แล้ววาดวิดเจ็ตใหม่ + ตั้งเวลาแจ้งเตือนสรุป
+ *  askNotify()      → ขอสิทธิ์แจ้งเตือน (Android 13+) */
 @CapacitorPlugin(name = "RainCheck")
 public class RainCheckPlugin extends Plugin {
     @PluginMethod
@@ -23,6 +24,19 @@ public class RainCheckPlugin extends Plugin {
         String j = call.getString("json", "{}");
         RainCheckStore.setState(getContext(), j);
         RainCheckWidget.updateAll(getContext());
+        RainCheckNotify.schedule(getContext());
         call.resolve();
+    }
+
+    /** v1.4: ขอสิทธิ์แจ้งเตือน (Android 13+) เมื่อผู้ใช้เปิด "เตือนเวลาสรุป" */
+    @PluginMethod
+    public void askNotify(PluginCall call) {
+        JSObject r = new JSObject();
+        boolean ok = RainCheckNotify.allowed(getContext());
+        if (!ok && android.os.Build.VERSION.SDK_INT >= 33 && getActivity() != null) {
+            getActivity().requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 7802);
+        }
+        r.put("granted", ok);
+        call.resolve(r);
     }
 }

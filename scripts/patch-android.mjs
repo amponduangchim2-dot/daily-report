@@ -17,6 +17,12 @@ if(RC_ON&&!/RainCheckWidget24/.test(m)){
     '            <meta-data android:name="android.appwidget.provider" android:resource="@xml/rc_widget_'+n+'_info" />\n        </receiver>\n';
   m=m.replace('</application>',rcv('24','Rain Check 2×4')+rcv('22','Rain Check 2×2')+rcv('14','Rain Check 1×4')+'    </application>');
 }
+// v1.4: แจ้งเตือนเวลาสรุป Rain Check (17:00) — ตั้งเวลาใหม่หลังเปิดเครื่อง/อัปเดตแอป
+if(RC_ON&&!/RainCheckNotify/.test(m)){
+  m=m.replace('</application>','        <receiver android:name=".RainCheckNotify" android:exported="false">\n            <intent-filter><action android:name="android.intent.action.BOOT_COMPLETED" /><action android:name="android.intent.action.MY_PACKAGE_REPLACED" /></intent-filter>\n        </receiver>\n    </application>');
+  if(!/POST_NOTIFICATIONS/.test(m)) m=m.replace('</manifest>','    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n</manifest>');
+  if(!/RECEIVE_BOOT_COMPLETED/.test(m)) m=m.replace('</manifest>','    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />\n</manifest>');
+}
 fs.writeFileSync(mf,m);
 if(RC_ON){
   const appId=JSON.parse(fs.readFileSync('capacitor.config.json','utf8')).appId;

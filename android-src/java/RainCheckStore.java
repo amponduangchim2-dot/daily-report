@@ -32,7 +32,7 @@ public final class RainCheckStore {
             JSONObject o = new JSONObject();
             o.put("t", t);
             o.put("v", v);
-            Location l = lastLocation(c);
+            Location l = state(c).optBoolean("gps", true) ? lastLocation(c) : null;   // v1.4: ผู้ใช้ปิดการเก็บตำแหน่งได้
             if (l != null) {
                 o.put("lat", l.getLatitude());
                 o.put("lon", l.getLongitude());
@@ -40,7 +40,7 @@ public final class RainCheckStore {
             }
             q.put(o);
             while (q.length() > MAX_QUEUE) q.remove(0);
-            sp(c).edit().putString("queue", q.toString()).putLong("lastT", t).putString("lastV", v).apply();
+            sp(c).edit().putString("queue", q.toString()).putLong("lastT", t).putString("lastV", v).putLong("forceAsk", -1L).apply();
         } catch (Exception e) {
             sp(c).edit().putLong("lastT", t).putString("lastV", v).apply();
         }
@@ -62,6 +62,15 @@ public final class RainCheckStore {
         } catch (Exception e) {
             return new JSONObject();
         }
+    }
+
+    /** รอบ 30 นาทีที่ผู้ใช้แตะ "แก้คำตอบ" — แสดงปุ่มถามอีกครั้งจนจบรอบนั้น */
+    public static void forceAsk(Context c, long slot) {
+        sp(c).edit().putLong("forceAsk", slot).apply();
+    }
+
+    public static long forceAsk(Context c) {
+        return sp(c).getLong("forceAsk", -1L);
     }
 
     public static long lastT(Context c) {
