@@ -150,6 +150,18 @@ for (const [w, h] of [[390, 844], [360, 640], [1366, 850]]) {
   ok('ไม่มี pageerror ' + w + 'px', !errs.length, errs.join(' | '));
   await ctx.close();
 }
+// ---- มือถือจริง (isMobile): หน้ากระดาษที่ซ่อนไว้ต้องไม่ดันความกว้างจอ ทั้งแบบการ์ดและแบบตาราง ----
+for (const kind of ['card', 'classic']) {
+  const ctx = await browser.newContext({ viewport: { width: 412, height: 915 }, deviceScaleFactor: 2.6, isMobile: true, hasTouch: true });
+  await ctx.route(/(cdnjs|jsdelivr|googleapis|github|open-meteo|tmd\.go)\./, r => r.abort());
+  const page = await ctx.newPage(); page.on('dialog', d => d.accept());
+  await page.goto(URL0); await page.waitForFunction(() => typeof app !== 'undefined' && app);
+  await page.evaluate(k => { PF().pdfMode = 'print'; window.print = () => {}; if (k === 'card') { showView('editor'); $('pdfbtn').click() } else { openClassic(); setTimeout(() => $('cGo').click(), 300) } }, kind);
+  await page.waitForSelector('.pvw:not(.m-out)', { timeout: 15000 }); await page.waitForTimeout(500);
+  const m = await page.evaluate(() => { const f = document.querySelector('.pvpg'); return { iw: innerWidth, fw: f.getBoundingClientRect().width, go: document.querySelector('#pvGo').getBoundingClientRect().right } });
+  ok('ตัวอย่าง PDF พอดีจอมือถือ (' + kind + ')', m.iw === 412 && m.fw <= 412 && m.go <= 412, JSON.stringify(m));
+  await ctx.close();
+}
 await browser.close();
 console.log(res.join('\n'));
 console.log(fail ? 'ไม่ผ่าน ' + fail + ' ข้อ' : 'ผ่านทั้งหมด');
