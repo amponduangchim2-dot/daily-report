@@ -21,6 +21,10 @@ import java.util.Calendar;
  *  คลาสย่อย 3 ขนาด: 2×4 / 2×2 / 1×4 (ใช้ id ของ view ชุดเดียวกันทุก layout) */
 public abstract class RainCheckWidget extends AppWidgetProvider {
     public static final String ACTION_ANSWER = "th.ac.nstru.dailyreport.RC_ANSWER";
+    /** v1.3.6: รีเฟรชตรงรอบ :00 / :30 และเมื่อแตะวิดเจ็ตตอน "ตอบแล้ว" */
+    public static final String ACTION_REFRESH = "th.ac.nstru.dailyreport.RC_REFRESH";
+    public static final String ACTION_REASK = "th.ac.nstru.dailyreport.RC_REASK";
+    private static final long SLOT = 1800000L;
     private static final Class<?>[] ALL = {RainCheckWidget24.class, RainCheckWidget22.class, RainCheckWidget14.class};
 
     protected abstract int layout();
@@ -28,6 +32,12 @@ public abstract class RainCheckWidget extends AppWidgetProvider {
     @Override
     public void onUpdate(Context c, AppWidgetManager m, int[] ids) {
         for (int id : ids) m.updateAppWidget(id, build(c, layout(), getClass()));
+        scheduleNext(c);
+    }
+
+    @Override
+    public void onEnabled(Context c) {
+        scheduleNext(c);
     }
 
     @Override
@@ -43,6 +53,26 @@ public abstract class RainCheckWidget extends AppWidgetProvider {
                 }
                 updateAll(c);
             }
+        } else if (i != null && ACTION_REFRESH.equals(i.getAction())) {
+            updateAll(c);
+        } else if (i != null && ACTION_REASK.equals(i.getAction())) {
+            RainCheckStore.forceAsk(c, System.currentTimeMillis() / SLOT);   // แตะ "ตอบแล้ว" = แก้คำตอบรอบนี้
+            updateAll(c);
+        }
+    }
+
+    /** ปลุกวิดเจ็ตตอนขึ้นรอบใหม่ (:00 / :30) — ไม่ใช้ alarm แบบตรงเวลา จึงไม่ต้องขอสิทธิ์พิเศษ และไม่ปลุกเครื่องกลางดึก
+     *  เครื่องหลับอยู่ → อัปเดตทันทีที่เปิดจอ */
+    static void scheduleNext(Context c) {
+        try {
+            android.app.AlarmManager am = (android.app.AlarmManager) c.getSystemService(Context.ALARM_SERVICE);
+            if (am == null) return;
+            Intent i = new Intent(c, RainCheckWidget24.class);
+            i.setAction(ACTION_REFRESH);
+            PendingIntent pi = PendingIntent.getBroadcast(c, 77, i, flags());
+            long next = (System.currentTimeMillis() / SLOT + 1) * SLOT + 1000L;
+            am.setWindow(android.app.AlarmManager.RTC, next, 60000L, pi);
+        } catch (Exception ignored) {
         }
     }
 
@@ -54,6 +84,7 @@ public abstract class RainCheckWidget extends AppWidgetProvider {
             int lay = k == RainCheckWidget22.class ? R.layout.rc_widget_22 : k == RainCheckWidget14.class ? R.layout.rc_widget_14 : R.layout.rc_widget_24;
             for (int id : ids) m.updateAppWidget(id, build(c, lay, k));
         }
+        scheduleNext(c);
     }
 
     static String label(String v) {
@@ -163,7 +194,7 @@ public abstract class RainCheckWidget extends AppWidgetProvider {
 
         long lastT = RainCheckStore.lastT(c);
         long now = System.currentTimeMillis();
-        boolean answered = lastT > 0 && lastT / 1800000L == now / 1800000L;
+        boolean answered = lastT > 0 && lastT / SLOT == now / SLOT && RainCheckStore.forceAsk(c) != now / SLOT;
         rv.setViewVisibility(R.id.rc_ask, answered ? View.GONE : View.VISIBLE);
         rv.setViewVisibility(R.id.rc_done, answered ? View.VISIBLE : View.GONE);
         if (k != RainCheckWidget14.class) rv.setViewVisibility(R.id.rc_q, answered ? View.GONE : View.VISIBLE);
@@ -178,8 +209,11 @@ public abstract class RainCheckWidget extends AppWidgetProvider {
             rv.setInt(R.id.rc_d_bg, "setColorFilter", b);
             txt(c, rv, R.id.rc_d_big, "OK", z.big, f, true);
             txt(c, rv, R.id.rc_d_title, "บันทึกแล้ว · " + label(v), z.title, outside ? tx : f, true);
-            txt(c, rv, R.id.rc_d_sub, "ถามใหม่ " + hm + " น.", z.sub, outside ? sub : f, false);
-            rv.setOnClickPendingIntent(R.id.rc_done, openApp(c));
+            txt(c, rv, R.id.rc_d_sub, "ถามใหม่ " + hm + " น. · แตะเพื่อแก้", z.sub, outside ? sub : f, false);
+            Intent re = new Intent(c, k);
+            re.setAction(ACTION_REASK);
+            re.setData(Uri.parse("rc://reask/" + k.getSimpleName()));
+            rv.setOnClickPendingIntent(R.id.rc_done, PendingIntent.getBroadcast(c, 60 + base, re, flags()));
         }
         rv.setOnClickPendingIntent(R.id.rc_loc, openApp(c));
         return rv;

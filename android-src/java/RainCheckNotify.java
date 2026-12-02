@@ -28,6 +28,10 @@ public class RainCheckNotify extends BroadcastReceiver {
             show(c);
         }
         schedule(c);   // BOOT_COMPLETED / MY_PACKAGE_REPLACED / หลังแจ้งเตือน → ตั้งรอบถัดไป
+        if (!ACTION.equals(a)) {
+            // v1.5.1: เปิดเครื่องใหม่ / อัปเดตแอป → Android ล้าง alarm ทั้งหมด ต้องตั้งรอบรีเฟรชวิดเจ็ตใหม่ด้วย
+            try { RainCheckWidget.updateAll(c); RainCheckWidget.scheduleNext(c); } catch (Exception ignored) { }
+        }
     }
 
     static int flags() {
