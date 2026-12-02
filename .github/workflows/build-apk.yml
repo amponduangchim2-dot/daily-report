@@ -92,7 +92,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: web-html
-          path: dist/daily-report.html
+          path: |
+            dist/daily-report.html
+            dist/delete-account.html
 
   windows:
     runs-on: windows-latest
