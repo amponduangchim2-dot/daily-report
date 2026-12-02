@@ -1,6 +1,6 @@
 # APP_PROFILE — Daily Report (บันทึกควบคุมงานประจำวัน)
 
-อัปเดตล่าสุด: 1 ธ.ค. 2569 · เวอร์ชัน 1.5.0 (Bedtime project)
+อัปเดตล่าสุด: 1 ธ.ค. 2569 · เวอร์ชัน 1.5.1 (Bedtime project)
 
 ## ไฟล์และการ build
 - ไฟล์หลัก: `src/daily-report.html` (HTML ไฟล์เดียว)
@@ -67,3 +67,6 @@
 - ตัวช่วย: `motionOn()` · `applyMotion()` (html.nomotion) · `mFlash(el)` · `mOut(el,cb,ms)` · `closeModal` ปิดแบบหน่วง 180ms ใช้ `mTok` กันเปิดใหม่ทันทีแล้วหาย
 - ปิดได้: `profile.motion=false` (ตั้งค่า › การเคลื่อนไหว) และ `prefers-reduced-motion` · หน้าตัวอย่าง PDF ที่กำลังปิดจะลบ id ภายในทันที (กันซ้ำกับอันใหม่)
 - วิดเจ็ตหน้าจอ Android ไม่มีแอนิเมชัน (RemoteViews จำกัด)
+- v1.5.1: ระหว่าง `pdfPreview` ตั้ง host หน้ากระดาษเป็น `position:fixed` (ไม่ให้หน้ากว้าง 794/1123px ดันความกว้างจอ WebView) แล้วคืนค่าก่อนสร้าง PDF · ทดสอบด้วย isMobile ใน v14-check
+- เวลาอัปโหลดขึ้น GitHub: เข้าโฟลเดอร์ปลายทางก่อนกด Upload (เคยอัปโหลด build-www.mjs ผิดไปไว้ชั้นนอก)
+- v1.5.1: `RainCheckNotify` (BOOT_COMPLETED / MY_PACKAGE_REPLACED) เรียก `RainCheckWidget.updateAll` + `scheduleNext` ด้วย · พบว่า RainCheckWidget.java ของ v1.3.6 ไม่เคยถูก commit จนถึง v1.5.0 — ก่อนออกเวอร์ชันให้ clone repo แล้ว cmp ทุกไฟล์กับชุดที่ส่ง
