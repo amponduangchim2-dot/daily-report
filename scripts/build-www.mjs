@@ -146,7 +146,7 @@ if (ocrLocal) rep("const OCR_LOCAL='';", "const OCR_LOCAL='ocr/';");
 // บันทึกไฟล์ผ่านหน้าต่างแชร์ของ Android
 rep('async function saveFile(filename,blob){', 'async function saveFile(filename,blob){\n  if(window.NativeBridge&&NativeBridge.active){try{return await NativeBridge.save(filename,blob)}catch(e){console.error(e);alert(\'บันทึกไฟล์ไม่สำเร็จ: \'+(e&&e.message||e));return false}}');
 // โหมดพิมพ์ (window.print) ใช้ไม่ได้ใน WebView → บังคับใช้การสร้าง PDF ในแอป
-rep("if((PF().pdfMode||'auto')==='print'||!window.jspdf){", "if(((PF().pdfMode||'auto')==='print'&&!(window.NativeBridge&&NativeBridge.active))||!window.jspdf){");
+rep("const usePrint=((PF().pdfMode||'auto')==='print'&&APP_PLATFORM!=='android')||!window.jspdf;", "const usePrint=((PF().pdfMode||'auto')==='print'&&APP_PLATFORM!=='android'&&!(window.NativeBridge&&NativeBridge.active))||!window.jspdf;");
 
 // นโยบายความปลอดภัยของหน้า (CSP) + สะพาน Android
 const SYNC_HOSTS = 'https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://api.github.com';
