@@ -1793,6 +1793,7 @@ function pdfPreview(host,landscape,fname,reps){
   return new Promise(res=>{
     const W=landscape?1123:794,H=landscape?794:1123;
     const pages=[...host.querySelectorAll('.pg,.cpg')];
+    const prevPos=host.style.position; host.style.position='fixed'; {const tt=$('toast');if(tt)tt.classList.remove('show')} /* หน้ากระดาษที่ซ่อนไว้ (กว้าง 794/1123px) ห้ามดันความกว้างจอมือถือ */
     const issues=pdfChecks(reps), canLock=reps.every(r=>!isLocked(r)&&sigComplete(r))&&!issues.length;
     const ov=document.createElement('div'); ov.className='pvw'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-label','ตัวอย่างก่อนบันทึก PDF');
     ov.innerHTML='<div class="pvh"><div><b>ตัวอย่างก่อนบันทึก PDF</b><small>'+pages.length+' หน้า · A4 '+(landscape?'แนวนอน':'แนวตั้ง')+' · '+esc(fname)+'</small></div><button type="button" class="ib" id="pvX" aria-label="ปิด">'+ico('x')+'</button></div>'+
@@ -1803,12 +1804,13 @@ function pdfPreview(host,landscape,fname,reps){
       (APP_PLATFORM==='windows'?'<p class="sm-note" style="margin:0">ต้องการ PDF ที่ค้นหาข้อความได้: ตั้งค่า › วิธีสร้าง PDF › “พิมพ์ผ่านเบราว์เซอร์” แล้วเลือก Microsoft Print to PDF</p>':'')+
       '<div class="acts2"><button type="button" class="btn line" id="pvBack">'+ico('pen')+'กลับไปแก้</button><button type="button" class="btn" id="pvGo">'+ico('pdf')+(issues.length?'บันทึก PDF ทั้งที่ยังไม่ครบ':'บันทึก PDF')+'</button></div></div>';
     document.body.appendChild(ov); document.body.classList.add('pvopen');
-    const box=ov.querySelector('#pvP'), avail=Math.min(box.clientWidth||window.innerWidth,900)-24, s=Math.min(1,avail/W);
+    const vw=Math.min(window.innerWidth,document.documentElement.clientWidth||1e4,(window.visualViewport&&visualViewport.width)||1e4,screen.width||1e4);
+    const box=ov.querySelector('#pvP'), avail=Math.min(box.clientWidth||vw,vw,900)-24, s=Math.min(1,avail/W);
     pages.forEach((p,i)=>{const fr=document.createElement('div');fr.className='pvpg sheets';fr.style.width=Math.round(W*s)+'px';fr.style.height=Math.round(H*s)+'px';
       const c=p.cloneNode(true); c.removeAttribute('id'); c.style.transform='scale('+s+')'; c.style.transformOrigin='0 0'; c.style.position='absolute'; c.style.left='0'; c.style.top='0';
       fr.appendChild(c); const n=document.createElement('small'); n.textContent='หน้า '+(i+1)+'/'+pages.length;
       const w=document.createElement('div'); w.className='pvpw'; w.appendChild(fr); w.appendChild(n); box.appendChild(w)});
-    const done=v=>{ov.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));ov.setAttribute('aria-hidden','true');ov.style.pointerEvents='none';mOut(ov,()=>{ov.remove();if(!document.querySelector('.pvw:not(.m-out)'))document.body.classList.remove('pvopen')},200);res(v)};
+    const done=v=>{host.style.position=prevPos;ov.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));ov.setAttribute('aria-hidden','true');ov.style.pointerEvents='none';mOut(ov,()=>{ov.remove();if(!document.querySelector('.pvw:not(.m-out)'))document.body.classList.remove('pvopen')},200);res(v)};
     ov.querySelector('#pvX').onclick=()=>done({go:false});
     ov.querySelector('#pvBack').onclick=()=>done({go:false});
     ov.querySelector('#pvGo').onclick=()=>{if(canLock&&!PF().lockSeen){PF().lockSeen=true;save()}};ov.querySelector('#pvGo').addEventListener('click',()=>done({go:true,lock:!!(ov.querySelector('#pvLock')&&ov.querySelector('#pvLock').checked)}));
