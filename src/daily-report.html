@@ -10,7 +10,7 @@
 <title>บันทึกควบคุมงานประจำวัน (Daily Report)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@300;400;500;600&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 /* =====================================================================
    DESIGN SYSTEM v2  ·  มืด + เขียวเทอร์ควอยซ์ / กรมท่า
@@ -30,7 +30,7 @@
   --r-s:12px; --r-m:16px; --r-l:24px; --r-p:999px;
   --h-ctl:48px; --h-sm:40px; --h-chip:36px;
   --gut:20px;
-  --font:'IBM Plex Sans Thai','Noto Sans Thai','Sarabun','Tahoma',sans-serif;
+  --font-h:'Anuphan','IBM Plex Sans Thai',sans-serif;--font:'IBM Plex Sans Thai','Noto Sans Thai','Sarabun','Tahoma',sans-serif;
   --fz:1;
   --fs-1:calc(12px*var(--fz)); --fs-2:calc(13px*var(--fz)); --fs-3:calc(15px*var(--fz)); --fs-4:calc(17px*var(--fz));
   --fs-5:calc(20px*var(--fz)); --fs-6:calc(24px*var(--fz)); --fs-7:calc(30px*var(--fz)); --fs-8:calc(40px*var(--fz));
@@ -801,6 +801,24 @@ body.pvopen{overflow:hidden}
 html.nomotion *,html.nomotion *::before,html.nomotion *::after{animation:none!important;transition:none!important}
 html.nomotion .btn:active,html.nomotion .ib:active,html.nomotion .tile:active,html.nomotion .chip:active,html.nomotion .wxo:active,html.nomotion .lrow:active{transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.m-xp{display:none}}
+
+/* ---- v1.6: ฟอนต์ Anuphan (หัวเรื่อง/ตัวเลข) + motion ลื่นขึ้น (Bedtime project) ---- */
+:is(h1,h2,h3,h4,#mt,.hero-h,.hs-num,.tile b,.pvh b,.rcw .rcq,.lockb b):not(.sheets *):not(.pvpg *):not(.pg *):not(.cpg *){font-family:var(--font-h);letter-spacing:-.005em}
+:root{--m-fast:.14s;--m-base:.34s;--m-ease:cubic-bezier(.22,1,.36,1);--m-spring:cubic-bezier(.34,1.56,.64,1);--m-out:cubic-bezier(.55,0,.75,.2)}
+.btn,.ib,.tile,.chip,.wxo,.rcb,.lrow,.sy-set,.seg button,[data-nav]{transition:transform .32s var(--m-spring),background-color .24s ease,border-color .24s ease,opacity .2s ease,box-shadow .24s ease}
+.btn:active,.ib:active,.tile:active,.chip:active,.wxo:active,.lrow:active,.sy-set:active,.seg button:active,[data-nav]:active{transform:scale(.965);transition-duration:.08s;transition-timing-function:ease-out}
+@keyframes m-up{from{transform:translateY(28px) scale(.985);opacity:0}to{transform:none;opacity:1}}
+@keyframes m-in{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+.modal:not([hidden]) .panel{animation:m-up .38s var(--m-ease)}
+.modal.m-enter .panel #mbody>*{animation:m-in .36s var(--m-ease) both}
+.modal.m-enter .panel #mbody>*:nth-child(2){animation-delay:.03s}.modal.m-enter .panel #mbody>*:nth-child(3){animation-delay:.06s}.modal.m-enter .panel #mbody>*:nth-child(4){animation-delay:.09s}.modal.m-enter .panel #mbody>*:nth-child(5){animation-delay:.12s}.modal.m-enter .panel #mbody>*:nth-child(n+6){animation-delay:.15s}
+.pvw{animation:m-sheet .42s var(--m-ease)}
+.pvw.m-out{animation:m-sheet .26s var(--m-out) reverse forwards}
+.shell[data-view=home] #home,.shell[data-view=editor] #editor{animation:m-view .36s var(--m-ease)}
+#home.m-enter .tiles>*{animation:m-in .42s var(--m-ease) both}
+#home.m-enter .tiles>*:nth-child(2){animation-delay:.04s}#home.m-enter .tiles>*:nth-child(3){animation-delay:.08s}#home.m-enter .tiles>*:nth-child(4){animation-delay:.12s}#home.m-enter .tiles>*:nth-child(5){animation-delay:.16s}#home.m-enter .tiles>*:nth-child(n+6){animation-delay:.2s}
+#toast{transition:transform .42s var(--m-spring),opacity .24s ease}
+.wxo.on{transition:background-color .3s ease,border-color .3s ease,transform .32s var(--m-spring)}
 </style>
 </head>
 <body>
@@ -2043,7 +2061,7 @@ REND.sign=b=>{
 /* ============ หน้าต่างย่อย ============ */
 const modal=$('modal');
 let mTok=0;
-function openModal(title,build){mTok++;modal.classList.remove('m-out');$('mt').textContent=title;const mb=$('mbody');mb.innerHTML='';modal.hidden=false;build(mb)}
+function openModal(title,build){mTok++;modal.classList.remove('m-out');modal.classList.add('m-enter');clearTimeout(openModal._t);openModal._t=setTimeout(()=>modal.classList.remove('m-enter'),700);$('mt').textContent=title;const mb=$('mbody');mb.innerHTML='';modal.hidden=false;build(mb)}
 function closeModal(){if(modal.hidden)return;const tk=++mTok;mOut(modal,()=>{if(tk!==mTok)return;modal.hidden=true;$('mbody').innerHTML=''},180)}
 $('mclose').innerHTML=ico('x'); $('mclose').onclick=closeModal;
 modal.addEventListener('mousedown',e=>{if(e.target===modal)closeModal()});
@@ -3694,7 +3712,7 @@ window.addEventListener('scroll',()=>{
 },{passive:true});
 function showView(v){
   curView=v; $('shell').dataset.view=v;
-  if(v==='home') renderHome();
+  if(v==='home'){ renderHome(); const h=$('home'); h.classList.add('m-enter'); clearTimeout(showView._t); showView._t=setTimeout(()=>h.classList.remove('m-enter'),700); }
   if(v==='editor') growAll($('form'));
   syncNav(); window.scrollTo(0,0);
 }
