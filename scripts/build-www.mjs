@@ -66,6 +66,11 @@ for (const [w, n] of Object.entries(plex)) {
   fs.copyFileSync(need(P('fonts-src', `IBMPlexSansThai-${n}.ttf`)), P('www/fonts', `plex-${w}.ttf`));
   plexCss += `@font-face{font-family:'IBM Plex Sans Thai';font-style:normal;font-weight:${w};font-display:swap;src:url(@@fonts/plex-${w}.ttf) format('truetype')}\n`;
 }
+// v1.6: Anuphan สำหรับหัวเรื่อง/ตัวเลข (OFL — fonts-src/Anuphan-OFL.txt)
+for (const [w, n] of Object.entries({ 400: 'Regular', 500: 'Medium', 600: 'SemiBold', 700: 'Bold' })) {
+  fs.copyFileSync(need(P('fonts-src', `Anuphan-${n}.ttf`)), P('www/fonts', `anuphan-${w}.ttf`));
+  plexCss += `@font-face{font-family:'Anuphan';font-style:normal;font-weight:${w};font-display:swap;src:url(@@fonts/anuphan-${w}.ttf) format('truetype')}\n`;
+}
 const TH = 'U+0E01-0E5B,U+200C-200D,U+25CC';
 const LA = 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD';
 let sarCss = '';
