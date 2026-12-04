@@ -1,6 +1,6 @@
 # APP_PROFILE — Daily Report (บันทึกควบคุมงานประจำวัน)
 
-อัปเดตล่าสุด: 1 ธ.ค. 2569 · เวอร์ชัน 1.5.1 (Bedtime project)
+อัปเดตล่าสุด: 1 ธ.ค. 2569 · เวอร์ชัน 1.6.0 (Bedtime project)
 
 ## ไฟล์และการ build
 - ไฟล์หลัก: `src/daily-report.html` (HTML ไฟล์เดียว)
@@ -70,3 +70,8 @@
 - v1.5.1: ระหว่าง `pdfPreview` ตั้ง host หน้ากระดาษเป็น `position:fixed` (ไม่ให้หน้ากว้าง 794/1123px ดันความกว้างจอ WebView) แล้วคืนค่าก่อนสร้าง PDF · ทดสอบด้วย isMobile ใน v14-check
 - เวลาอัปโหลดขึ้น GitHub: เข้าโฟลเดอร์ปลายทางก่อนกด Upload (เคยอัปโหลด build-www.mjs ผิดไปไว้ชั้นนอก)
 - v1.5.1: `RainCheckNotify` (BOOT_COMPLETED / MY_PACKAGE_REPLACED) เรียก `RainCheckWidget.updateAll` + `scheduleNext` ด้วย · พบว่า RainCheckWidget.java ของ v1.3.6 ไม่เคยถูก commit จนถึง v1.5.0 — ก่อนออกเวอร์ชันให้ clone repo แล้ว cmp ทุกไฟล์กับชุดที่ส่ง
+
+## v1.6 ฟอนต์ + motion
+- ฟอนต์: `--font-h` = Anuphan (หัวเรื่อง h1–h4, #mt, .hero-h, .hs-num, .tile b ฯลฯ) — ยกเว้นในหน้ากระดาษ PDF (.sheets/.pg/.cpg/.pvpg) · ไฟล์ fonts-src/Anuphan-{Regular,Medium,SemiBold,Bold}.ttf (OFL) · build-www คัดลอกเป็น www/fonts/anuphan-*.ttf
+- motion: `--m-ease` cubic-bezier(.22,1,.36,1) · `--m-spring` (.34,1.56,.64,1) สำหรับปล่อยปุ่ม · หน้าต่าง .38s + เนื้อหาทยอย (class `m-enter` 700ms) · การ์ดหน้าแรกทยอย (#home.m-enter)
+- ผู้ใช้ทดลองแล้ว **ไม่เอา** โทน Pantone Classic Blue/Ice Water และธีมสว่างพื้นครีม (2026-12-04) — ชุดทดลองเก็บไว้ที่ /tmp เท่านั้น ไม่อยู่ใน repo
